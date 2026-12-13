@@ -96,3 +96,5 @@ public/robots.txt
 # macOs
 .DS_Store
 .ssr/
+
+/qa-seo/
