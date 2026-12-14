@@ -39,7 +39,8 @@ export async function auditTools(browser, origin, out) {
   try{
     for(const route of generators){
       await run(route,'Edit accented input, compare visible result and real clipboard; favorite toggles',async()=>{
-        const input=page.getByLabel('Texto para convertir',{exact:true});
+        const input=page.locator('[aria-label="Texto para convertir"][data-browser-ready="true"]');
+        await input.waitFor({state:'visible'});
         const card=page.locator('.lp-font-card').first();
         const sample=card.locator('.lp-font-sample');
         await input.fill('Prueba Ñ 42');
@@ -252,10 +253,14 @@ export async function auditTools(browser, origin, out) {
       await copy(page.getByRole('button',{name:'Copiar Corazones suaves',exact:true}),decorated);
       await page.getByLabel('Añadir decoración alrededor del nombre').uncheck();
       assert.ok(!(await first.inputValue()).includes('♡'));
+      await page.locator('#style-theme').selectOption('minimal');
+      assert.ok(await page.locator('[data-style-result="sans"]').count());
       await page.locator('#style-theme').selectOption('retro');
       assert.ok(await page.locator('[data-style-result="monospace"]').count());
+      await page.locator('#style-theme').selectOption('dark');
+      assert.ok(await page.locator('[data-style-result="serif-bold"]').count());
       await page.locator('#style-title').fill('');assert.equal(await page.locator('[data-style-result]').count(),0);
-      return {themesChecked:2,copy:true,emptyInput:true};
+      return {themesChecked:4,copy:true,emptyInput:true};
     });
     await run('/letras-elegantes','Compare formal compositions and export vector design',async()=>{
       await page.locator('#style-title').fill('Luna');await page.locator('#style-detail').fill('2026');
