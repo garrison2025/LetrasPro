@@ -314,7 +314,45 @@ export async function auditTools(browser, origin, out) {
       await page.locator('#rare-text').fill('');assert.equal(await page.getByRole('button',{name:'Copiar códigos Unicode',exact:true}).isDisabled(),true);
       return {exactCopy:true,unicodeInspection:true,emptyInput:true};
     });
+    await run('/nicks-para-free-fire','Ready name themes and editing',async()=>{
+      const ideas=page.locator('[data-nick-ideas]');assert.equal(await ideas.locator('[data-ready-nick]').count(),6);
+      await ideas.locator('#nick-idea-theme').selectOption('dark');assert.equal(await ideas.locator('[data-ready-nick]').count(),4);
+      await copy(ideas.getByRole('button',{name:'Copiar nombre Niebla',exact:true}),'༺ Niebla ༻');
+      await ideas.getByRole('button',{name:'Editar nombre Niebla',exact:true}).click();assert.equal(await page.locator('#profile-workbench-name').inputValue(),'Niebla');
+      return {copy:true,edit:true};
+    });
+    await run('/letras-cursivas','Spanish alphabet copy and script selection',async()=>{
+      assert.equal(await page.locator('[data-alphabet-glyph]').count(),64);
+      const glyph=page.locator('[data-alphabet-glyph="Ñ"]');await copy(glyph,await glyph.textContent());
+      const before=await page.locator('[data-alphabet-glyph="A"]').textContent();
+      await page.getByLabel('Estilo del abecedario').selectOption('script-bold');
+      assert.notEqual(await page.locator('[data-alphabet-glyph="A"]').textContent(),before);
+      return {alphabet:64,copy:true,styleChanged:true};
+    });
+    await run('/letras-cholas','Name copy, alphabet and licensed vector export',async()=>{
+      await page.locator('#cholas-text').fill('Luna 1998');const value=await page.locator('[data-cholas-result="fraktur"]').inputValue();
+      await copy(page.getByRole('button',{name:'Copiar Gótica',exact:true}),value);
+      assert.equal(await page.locator('[data-alphabet-glyph]').count(),64);
+      const glyph=page.locator('[data-alphabet-glyph="9"]');await copy(glyph,await glyph.textContent());
+      const panel=page.locator('.lp-outline-studio');await panel.locator('summary').click();await panel.getByRole('button',{name:'Usar texto del conversor',exact:true}).click();
+      await panel.locator('.lp-outline-preview svg path').first().waitFor({timeout:15000});
+      const pending=page.waitForEvent('download',{timeout:15000});await panel.getByRole('button',{name:'Descargar diseño SVG',exact:true}).click();
+      const file=path.join(out,'cholas.svg');await(await pending).saveAs(file);const svg=await fs.readFile(file,'utf8');assert.ok(svg.includes('<path d=')&&!svg.includes('<text'));
+      const pngPending=page.waitForEvent('download',{timeout:15000});await panel.getByRole('button',{name:'Descargar diseño PNG',exact:true}).click();const pngFile=path.join(out,'cholas.png');await(await pngPending).saveAs(pngFile);const png=await fs.readFile(pngFile);assert.equal(png.readUInt32BE(16),2400);assert.equal(png.readUInt32BE(20),1200);
+      return {alphabet:64,copy:true,svg:true,png:true};
+    });
+    await run('/letras-decoradas','Editable frames and line composition',async()=>{
+      await page.locator('#decorated-first').fill('Luna');await page.locator('#decorated-second').fill('Sol');await page.locator('#decorated-first-style').selectOption('plain');await page.locator('#decorated-second-style').selectOption('sans-bold');
+      await page.locator('#decorated-separator').selectOption('\n');await page.locator('#decorated-left').fill('[');await page.locator('#decorated-right').fill(']');await page.getByLabel('Decorar cada línea por separado').check();
+      const expected='[Luna]\n[𝗦𝗼𝗹]';assert.equal(await page.locator('#decorated-result').inputValue(),expected);await copy(page.getByRole('button',{name:'Copiar decoración',exact:true}),expected);await copy(page.getByRole('button',{name:'Copiar original',exact:true}),'Luna\nSol');
+      return {styles:true,frames:true,lineMode:true,copy:true};
+    });
+    await run('/letras-negritas','Partial bold with original clipboard',async()=>{
+      assert.equal(await page.locator('[data-bold-result]').count(),4);await page.getByLabel('Resaltar solo un fragmento').check();await page.locator('#bold-before').fill('Oferta: ');await page.locator('#bold-text').fill('Luna');await page.locator('#bold-after').fill(' 2026');
+      const expected='Oferta: 𝗟𝘂𝗻𝗮 2026';assert.equal(await page.locator('[data-bold-result="sans-bold"]').inputValue(),expected);await copy(page.getByRole('button',{name:'Copiar Negrita sin serif',exact:true}),expected);await copy(page.getByRole('button',{name:'Copiar original',exact:true}),'Oferta: Luna 2026');
+      return {styles:4,partial:true,copy:true};
+    });
   }finally{await context.close();}
-  assert.equal(checks.length,28);
+  assert.equal(checks.length,33);
   return checks;
 }
