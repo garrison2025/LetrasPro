@@ -5,33 +5,33 @@ export const TOOL_DIRECTORY = [
     "items": [
       {
         "path": "/letras-para-instagram",
-        "label": "Instagram",
-        "description": "Nombre visible y biografía"
+        "label": "Letras para Instagram",
+        "description": "Edita tu bio por líneas y decora solo el nombre visible"
       },
       {
         "path": "/nicks-para-free-fire",
-        "label": "Free Fire",
-        "description": "Nicks y marcos de símbolos"
+        "label": "Nicks para Free Fire",
+        "description": "Combina nombre, clan y marcos de símbolos"
       },
       {
         "path": "/letras-para-whatsapp",
-        "label": "WhatsApp",
-        "description": "Mensajes y texto decorativo"
+        "label": "Letras para WhatsApp",
+        "description": "Texto decorativo y ocho formatos nativos"
       },
       {
         "path": "/letras-para-tiktok",
-        "label": "TikTok",
-        "description": "Nombre visible y descripción"
+        "label": "Letras para TikTok",
+        "description": "Prepara el nombre visible y la descripción por líneas"
       },
       {
         "path": "/letras-para-discord",
-        "label": "Discord",
-        "description": "Apodos y nombres de comunidad"
+        "label": "Letras para Discord",
+        "description": "Apodos y editor de Markdown para mensajes"
       },
       {
         "path": "/letras-facebook",
-        "label": "Facebook",
-        "description": "Títulos de publicaciones"
+        "label": "Letras para Facebook",
+        "description": "Negritas Unicode y títulos de publicaciones"
       },
       {
         "path": "/letras-amino",
@@ -46,7 +46,7 @@ export const TOOL_DIRECTORY = [
       {
         "path": "/letras-cursivas",
         "label": "Letras cursivas",
-        "description": "Compara trazos de escritura"
+        "description": "Compara cursivas elegantes con tildes y ñ"
       },
       {
         "path": "/letras-goticas",
@@ -81,12 +81,12 @@ export const TOOL_DIRECTORY = [
       {
         "path": "/generador-de-texto-curvo",
         "label": "Texto curvo",
-        "description": "Ajusta el arco de las letras"
+        "description": "Texto arqueado o circular, con radio y espaciado"
       },
       {
         "path": "/moldes-de-letras-para-imprimir",
         "label": "Moldes para imprimir",
-        "description": "Prepara letras en A4"
+        "description": "Abecedario y números en hojas A4 para imprimir"
       }
     ]
   },
@@ -101,12 +101,12 @@ export const TOOL_DIRECTORY = [
       {
         "path": "/texto-glitch",
         "label": "Texto glitch",
-        "description": "Ajusta la distorsión"
+        "description": "Genera y limpia marcas glitch"
       },
       {
         "path": "/letras-grandes",
         "label": "Letras grandes",
-        "description": "Arte ASCII de varias líneas"
+        "description": "Contorno ASCII, píxeles y bloques Unicode"
       },
       {
         "path": "/repetidor-de-texto",
