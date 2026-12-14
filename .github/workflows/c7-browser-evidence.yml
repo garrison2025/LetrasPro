@@ -18,6 +18,7 @@ on:
       - recovery/aesthetic-elegant
       - recovery/crown-nicks
       - recovery/rare-name-design
+      - recovery/final-production-evidence
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'
@@ -63,6 +64,12 @@ jobs:
       - name: Live production HTTP checks (advisory)
         continue-on-error: true
         run: npm run check:deployment -- https://conversordeletrasbonitas.org/
+      - name: Print exact static audit and drift evidence (one-off branch)
+        run: |
+          python3 tools/seo_audit.py --site-dir dist --route-layout flat-html --base-url https://conversordeletrasbonitas.org --output qa-browser/seo-static.json --fail-on never
+          python3 tools/seo_drift.py --baseline tests/seo-baseline.static.json --current qa-browser/seo-static.json --output qa-browser/seo-drift.json
+          python3 -c 'import json; print("STATIC_EVIDENCE=" + json.dumps(json.load(open("qa-browser/seo-static.json")),ensure_ascii=False,separators=(",",":")))'
+          python3 -c 'import json; print("DRIFT_EVIDENCE=" + json.dumps(json.load(open("qa-browser/seo-drift.json")),ensure_ascii=False,separators=(",",":")))'
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
