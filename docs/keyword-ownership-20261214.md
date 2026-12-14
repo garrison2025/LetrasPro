@@ -117,3 +117,7 @@ Source: previously recorded user-supplied Semrush Mexico samples in small-letter
 | /terminos-y-condiciones | Terms |
 
 Retain existing canonicals, H1s and URLs. Crown-specific queries override general Free Fire only when crown intent is explicit; small letters with explicit superscript/size intent belong to the small-letter tool. No new generic name route or lettering clone. Do not claim the 557 unclassified historical query rows have been mapped without the original row-level export. GSC query-by-page and recent comparison periods remain necessary to verify cannibalization and recovery. Production deployment of PR65 must be checked independently.
+
+### Production verification — 2026-12-14
+
+PR65 and PR66 are deployed in production release 3230a6058e03; [run 49214452729](https://github.com/garrison2025/LetrasPro/actions/runs/49214452729) passed all 39 live canonical URLs and three negative HTTP probes. Sitemap includes all 39 routes. The route-level ownership decisions are implemented. Historical 557 unclassified query rows and recent GSC query-by-page attribution remain open because the raw export was not recovered. No claim of ranking recovery.
