@@ -4,9 +4,13 @@ on:
     branches:
       - recovery/c7-editorial-ui
       - recovery/postlaunch-quality
+      - recovery/pwa-live-validation
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - '.github/workflows/c7-browser-evidence.yml'
+      - 'scripts/navigation-policy.mjs'
+      - 'scripts/finalize-build.mjs'
+      - 'scripts/check-offline.mjs'
   workflow_dispatch:
 jobs:
   evidence:
@@ -28,6 +32,9 @@ jobs:
         env:
           LP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/letraspro-qa/node_modules/playwright/index.mjs
         run: node scripts/qa-c7-browser.mjs
+      - name: Live production HTTP checks (advisory)
+        continue-on-error: true
+        run: npm run check:deployment -- https://conversordeletrasbonitas.org/
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
