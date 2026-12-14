@@ -8,7 +8,7 @@ const AboutPage: React.FC = () => {
 const canonicalUrl = "https://conversordeletrasbonitas.org/sobre-nosotros";
 
   return (
-    <div className="pt-20 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="lp-info pt-20 pb-20 px-4 sm:px-6 lg:px-8">
       <Helmet>
         <title>Sobre Nosotros - Conversor de Letras Bonitas</title>
         <meta name="description" content="Conoce al equipo detrás de ConversorDeLetrasBonitas.org, nuestra misión y compromiso con las herramientas de texto gratuitas." />

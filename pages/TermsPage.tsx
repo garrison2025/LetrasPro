@@ -6,7 +6,7 @@ const TermsPage: React.FC = () => {
 const canonicalUrl = "https://conversordeletrasbonitas.org/terminos-y-condiciones";
 
   return (
-    <div className="pt-16 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="lp-info pt-16 pb-20 px-4 sm:px-6 lg:px-8">
       <Helmet>
         <title>Términos y Condiciones - Conversor de Letras Bonitas</title>
         <meta name="description" content="Lea los términos y condiciones de uso de ConversorDeLetrasBonitas.org. Reglas sobre el uso de nuestra herramienta y propiedad intelectual." />

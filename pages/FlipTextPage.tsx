@@ -19,7 +19,7 @@ const FlipTextPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-20 pb-20 px-4 sm:px-6 lg:px-8 dark:bg-slate-900 min-h-screen transition-colors duration-300">
+    <div className="lp-tool lp-tool-flip pt-20 pb-20 px-4 sm:px-6 lg:px-8 dark:bg-slate-900 min-h-screen transition-colors duration-300">
       <Helmet>
         <title>Texto al Revés y Volteado (Flip Text) - LetrasPro</title>
         <meta name="description" content="Escribe al revés o voltea tus textos boca abajo (uʍop ǝpısdn). Generador de letras invertidas para Facebook y Twitter." />
@@ -31,6 +31,7 @@ const FlipTextPage: React.FC = () => {
           <div className="inline-flex items-center gap-2 bg-secondary-100 text-secondary-700 dark:bg-secondary-900/30 dark:text-secondary-300 px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wide mb-6">
             <RefreshCcw size={16} /> Girar Texto
           </div>
+          <div className="lp-section-index">LABORATORIO / 04 · LETRASPRO</div>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">
             Texto al Revés
           </h1>
@@ -55,7 +56,7 @@ const FlipTextPage: React.FC = () => {
            </button>
         </div>
 
-        <div className="google-anno-skip grid md:grid-cols-2 gap-6 items-stretch">
+        <div className="google-anno-skip lp-tool-workbench grid md:grid-cols-2 gap-6 items-stretch">
            {/* Input */}
            <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col h-64 md:h-80 transition-colors duration-300">
               <div className="flex justify-between items-center mb-4">

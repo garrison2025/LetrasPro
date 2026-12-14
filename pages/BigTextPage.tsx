@@ -19,7 +19,7 @@ const BigTextPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-20 pb-20 px-4 sm:px-6 lg:px-8 dark:bg-slate-900 min-h-screen transition-colors duration-300">
+    <div className="lp-tool lp-tool-ascii pt-20 pb-20 px-4 sm:px-6 lg:px-8 dark:bg-slate-900 min-h-screen transition-colors duration-300">
       <Helmet>
         <title>Letras Grandes ASCII (Big Text Art) - LetrasPro</title>
         <meta name="description" content="Generador de letras gigantes hechas con símbolos. Crea carteles ASCII grandes para copiar y pegar en comentarios de Facebook o YouTube." />
@@ -31,6 +31,7 @@ const BigTextPage: React.FC = () => {
            <div className="inline-flex items-center gap-2 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300 px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wide mb-6">
             <Type size={16} /> Arte ASCII
           </div>
+          <div className="lp-section-index">LABORATORIO / 05 · LETRASPRO</div>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">
             Letras Gigantes
           </h1>
@@ -39,7 +40,7 @@ const BigTextPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="google-anno-skip space-y-6">
+        <div className="google-anno-skip lp-tool-workbench space-y-6">
           <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
              <label htmlFor="big-text-input" className="block text-sm font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">Tu Texto</label>
              <div className="flex gap-2">

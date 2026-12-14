@@ -39,7 +39,7 @@ export default function CurvedTextPage() {
     catch (e) { setError(e instanceof Error ? e.message : 'No se pudo crear el PNG.'); }
     finally { setBusy(false); }
   };
-  return <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 text-slate-900 dark:text-white">
+  return <div className="lp-tool lp-tool-curve max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 text-slate-900 dark:text-white">
     <Helmet>
       <title>Generador de Texto Curvo Online Gratis | PNG y SVG</title>
       <meta name="description" content="Crea texto curvo, arqueado o en semicírculo online. Ajusta la curva, el tamaño y el color, previsualiza y descarga tu diseño en PNG transparente o SVG." />
@@ -47,10 +47,11 @@ export default function CurvedTextPage() {
     </Helmet>
     <div className="mb-8">
       <p className="text-violet-700 dark:text-violet-300 text-sm font-bold mb-2">Texto creativo • Exportación gratuita</p>
-      <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Generador de Texto Curvo</h1>
+      <div className="lp-section-index">TALLER / 03 · LETRASPRO</div>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Generador de Texto Curvo</h1>
       <p className="max-w-3xl text-lg text-slate-700 dark:text-slate-300">Escribe un título y convierte tu texto en un arco hacia arriba o hacia abajo. Cambia la curvatura, el color y el tamaño para diseños de insignias, invitaciones y encabezados.</p>
     </div>
-    <div className="google-anno-skip grid lg:grid-cols-[350px_minmax(0,1fr)] gap-6 items-start">
+    <div className="google-anno-skip lp-tool-workbench grid lg:grid-cols-[350px_minmax(0,1fr)] gap-6 items-start">
       <section aria-label="Editar texto curvo" className="p-5 sm:p-6 bg-white dark:bg-slate-800 rounded-2xl border dark:border-slate-700 shadow-sm space-y-5">
         <div><label htmlFor="curve-text" className="block font-bold text-sm mb-2">Texto para curvar</label><input id="curve-text" className={field} maxLength={42} value={text} onChange={e => setText(e.target.value)} placeholder="Mi título" /></div>
         <fieldset><legend className="font-bold text-sm mb-2">Dirección de la curva</legend><div className="grid grid-cols-2 gap-2">
