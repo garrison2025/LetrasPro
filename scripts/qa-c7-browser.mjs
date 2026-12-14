@@ -33,7 +33,7 @@ try {
     const page=await context.newPage();
     let errors=[];
     page.on('pageerror', e=>errors.push(String(e)));
-    page.on('console', m=>{if(m.type()==='warning' && m.text().includes('React recovery'))errors.push(m.text());});
+    page.on('console', m=>{if(m.text().includes('React recovery'))errors.push(m.text());});
     for(const route of routes) {
       errors=[];
       const item={route,width:viewport.width};
@@ -46,7 +46,9 @@ try {
         item.h1=await page.locator('h1').count();
         item.overflow=await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth));
         item.errors=[...errors];
-        item.pass=item.status===200&&item.h1===1&&item.overflow<=1&&!item.errors.length;
+        item.logoDecoded=await page.locator('.lp-brand-logo').first().evaluate(img=>img.complete&&img.naturalWidth>0);
+        item.firstResultTop=await page.locator('.lp-font-card').first().evaluate(el=>Math.round(el.getBoundingClientRect().top)).catch(()=>null);
+        item.pass=item.status===200&&item.h1===1&&item.overflow<=1&&!item.errors.length&&item.logoDecoded;
         if((screenshotRoutes.has(route)||!item.pass)&&viewport.width!==320) {
           const filename=(route==='/'?'home':route.slice(1).replaceAll('/','-'))+'-'+viewport.width+'.png';
           await page.screenshot({path:path.join(out,filename),animations:'disabled'});
@@ -66,7 +68,7 @@ try {
         check.copied=await page.evaluate(()=>navigator.clipboard.readText());
         assert.equal(check.copied.normalize('NFC'),'★ Luna ñ ★');
         await page.waitForTimeout(400);
-        check.preview=await card.locator('.lp-font-sample').innerText();
+        check.preview=await card.locator('.lp-font-sample').textContent();
         assert.equal(check.preview.normalize('NFC'),check.copied.normalize('NFC'));
         check.pass=true;
       }catch(e){check.pass=false;check.error=String(e);}
@@ -91,7 +93,8 @@ for(const url of [
       if(r.status>=300&&r.status<400&&location){current=new URL(location,current).href;await r.body?.cancel();continue;}
       const html=await r.text();
       result.canonical=html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)?.[1]||null;
-      result.final=current;break;
+      result.final=current; result.brand=html.includes('/logo.svg?v=5'); result.editorial=html.includes('lp-workspace');
+      if(new URL(current).hostname==='conversordeletrasbonitas.org'){try{const v=await fetch(new URL('/app-version.json',current),{cache:'no-store',signal:AbortSignal.timeout(10000)});result.release=await v.json();}catch(e){result.releaseError=String(e);}} break;
     }
   }catch(e){result.error=String(e);}
   report.domains.push(result);

@@ -263,3 +263,26 @@ button:focus-visible, a:focus-visible {
 .lp-brand-logo { display:block; width:36px; height:36px; flex:none; border-radius:8px; }
 .lp-brand-pro { color:#783447; }
 .dark .lp-brand-pro { color:#e7b8c7; }
+
+/* Post-release compact mobile editor */
+.lp-output-count { font-size:11px; line-height:1.4; color:var(--lp-muted); margin-top:9px; overflow-wrap:anywhere; }
+.lp-font-sample { white-space:pre-wrap; user-select:text; cursor:text; }
+.lp-font-card .lp-copy-button:active { transform:scale(.97); }
+.lp-font-card .lp-copy-button:focus-visible,.lp-advanced-toggle:focus-visible { outline:2px solid var(--lp-wine); outline-offset:3px; }
+.lp-advanced-toggle { display:none; }
+.lp-filterbar > .overflow-x-auto { max-width:100%; width:100%; }
+@media(max-width:600px){
+ .lp-generator-hero #respuesta-rapida { font-size:13px; line-height:1.4; }
+ .lp-generator-hero h1 { margin-bottom:7px; }
+ .lp-editor { margin-bottom:12px; }
+ .lp-editor-inner { padding:12px; }
+ .lp-text-entry { min-height:84px; font-size:24px; }
+ .lp-advanced-toggle { display:inline-flex; min-height:40px; align-items:center; font-size:13px; font-weight:650; color:var(--lp-ink); }
+ .lp-symbol-controls:not(.lp-symbol-open) { display:none; }
+ .lp-editor-actions { margin-top:0!important; padding-top:8px!important; gap:8px!important; }
+ .lp-platform-preview { margin:8px 0; padding:9px; }
+ .lp-platform-sample { margin:4px 0; padding:6px; }
+ .lp-gallery-heading { margin-bottom:10px; }
+ .lp-copy-button { min-height:44px; }
+}
+@media(prefers-reduced-motion:reduce){.lp-font-card,.lp-copy-button,.lp-brand-logo { transition:none!important; transform:none!important; }}

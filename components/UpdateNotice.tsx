@@ -10,7 +10,10 @@ const UpdateNotice: React.FC = () => {
 
   useEffect(() => {
     let active = true;
+    let registration: ServiceWorkerRegistration | undefined;
+    const checkUpdate = () => { if (registration && typeof navigator !== 'undefined' && navigator.onLine !== false) void registration.update().catch(() => undefined); };
     const updateSW = registerSW({
+      onRegisteredSW(_url, value) { registration = value; },
       // Avoid downloading the offline cache while the initial page is loading.
       immediate: false,
       async onNeedRefresh() {
@@ -26,7 +29,10 @@ const UpdateNotice: React.FC = () => {
         reportDiagnostic('offline');
       },
     });
-    return () => { active = false; };
+    const onVisible = () => { if (document.visibilityState === 'visible') checkUpdate(); };
+    if (typeof window !== 'undefined') window.addEventListener('online', checkUpdate);
+    if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisible);
+    return () => { active = false; if (typeof window !== 'undefined') window.removeEventListener('online', checkUpdate); if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisible); };
   }, []);
 
   if (!update) return null;

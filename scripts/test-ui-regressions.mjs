@@ -363,7 +363,7 @@ test('homepage style shortcuts preserve attribution, reset conflicting tones and
     assert.equal(count(), '259 estilos encontrados');
     await act(async () => navigate('/letras-cursivas'));
     assert.equal(button(renderer, 'Cursivas'), undefined, 'Do not add homepage controls to other pages');
-    assert.equal(renderer.root.findAllByProps({ 'aria-label': 'Solo favoritos' }).length, 0);
+    assert.equal(renderer.root.findAllByProps({ 'aria-label': 'Solo favoritos' }).length, 1);
   } finally { await act(async () => renderer.unmount()); }
 });
 
@@ -668,4 +668,10 @@ test('editorial platform previews and decoration remain scoped to the current ro
     assert.equal(select().props.value, 'none');
     assert.ok(!JSON.stringify(renderer.toJSON()).includes('Vista de biografía'));
   } finally { await act(async () => renderer.unmount()); }
+});
+
+
+test('result text contains no hidden tooltip text and card background does not copy', async () => {
+  const renderer = await mount(React.createElement(FontCard, { font:FONTS[0], rawText:'Café', originalText:'Café', displaySegments:[{content:'Café',isCombined:true,isFallback:false}],isFavorite:false,viewMode:'list',onToggleFavorite(){},getCurrentText:()=> 'Café',onCopy(){ assert.fail('Unexpected copy'); } }));
+  try { const card=renderer.root.findByType('article'); assert.equal(card.props.onClick,undefined); const sample=renderer.root.findByProps({role:'img','aria-label':'Café'}); assert.equal(sample.findAllByType('span')[0].children.join(''),'Café'); assert.ok(JSON.stringify(renderer.toJSON()).includes('unidades UTF-16')); } finally { await act(async()=>renderer.unmount()); }
 });
