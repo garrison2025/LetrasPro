@@ -6,6 +6,7 @@ import { FONTS, convertText, getDisplaySegments } from '../services/fontMaps';
 import { applyDecoration, DECORATORS } from '../services/decorators';
 import { BIO_TEMPLATES } from '../data/bioTemplates';
 import { USAGE_GUIDES } from '../data/usageGuides';
+import { TOOL_DIRECTORY } from '../data/toolDirectory';
 import { GENERATOR_ANSWERS } from '../data/generatorAnswers';
 import { EDITORIAL_ID, EDITORIAL_NAME, ORGANIZATION_ID, UNICODE_FONT_FAQ, WEBSITE_ID } from '../data/siteIdentity';
 import FontCard, { FontCardIcons, ViewMode } from '../components/FontCard';
@@ -740,6 +741,16 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
 
           </div>
         </div>
+
+        {config.path === '/' && <section className="lp-tool-directory" aria-labelledby="tool-directory-title" data-tool-directory="true">
+          <h2 id="tool-directory-title">Encuentra la herramienta para tu idea</h2>
+          <p>Elige según el resultado que necesitas: texto para copiar, una composición gráfica o un archivo para imprimir.</p>
+          <div className="lp-directory-grid">{TOOL_DIRECTORY.map(group => <section key={group.title}>
+            <h3>{group.title}</h3>
+            <ul>{group.items.map(item => <li key={item.path}><Link to={item.path}><span>{item.label}</span><small>{item.description}</small><ArrowRight size={14} aria-hidden="true" /></Link></li>)}</ul>
+          </section>)}</div>
+          <Link className="lp-directory-blog" to="/blog">Guías y ejemplos del blog <ArrowRight size={15} aria-hidden="true" /></Link>
+        </section>}
 
         {/* SEO & UX: Internal Linking Mesh & Interactive Rating */}
         <div className="mt-24 space-y-20 animate-fade-in">

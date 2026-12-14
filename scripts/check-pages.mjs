@@ -171,6 +171,11 @@ for (const url of urls) {
   crawlLinks.set(route, [...html.matchAll(/<a[^>]+href="(\/[^"?#]*)/g)].map(match => match[1]));
 }
 assert.equal(urls.length, 32);
+const homeHtml = fs.readFileSync('dist/index.html', 'utf8');
+assert.match(homeHtml, /data-tool-directory="true"/, 'Homepage exposes the tool directory in initial HTML');
+for (const route of urls.map(url => new URL(url).pathname).filter(route => route !== '/' && !route.startsWith('/blog') && !['/sobre-nosotros','/contacto','/politica-de-privacidad','/terminos-y-condiciones'].includes(route))) {
+  assert.ok(crawlLinks.get('/').includes(route), `Direct homepage tool link: ${route}`);
+}
 const reached = new Set();
 const pending = ['/'];
 while (pending.length) {
