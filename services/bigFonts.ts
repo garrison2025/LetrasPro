@@ -44,20 +44,360 @@ const BLOCK_FONT: Record<string, string[]> = {
   ' ': ["   ", "   ", "   ", "   ", "   ", "   "]
 };
 
-export const generateBigText = (text: string): string => {
+export type BigTextStyle = 'outline' | 'pixel' | 'solid';
+const PIXEL_FONT: Record<string, number[]> = {
+  "0": [
+    14,
+    17,
+    19,
+    21,
+    25,
+    17,
+    14
+  ],
+  "1": [
+    4,
+    12,
+    4,
+    4,
+    4,
+    4,
+    14
+  ],
+  "2": [
+    14,
+    17,
+    1,
+    2,
+    4,
+    8,
+    31
+  ],
+  "3": [
+    30,
+    1,
+    1,
+    14,
+    1,
+    1,
+    30
+  ],
+  "4": [
+    2,
+    6,
+    10,
+    18,
+    31,
+    2,
+    2
+  ],
+  "5": [
+    31,
+    16,
+    16,
+    30,
+    1,
+    1,
+    30
+  ],
+  "6": [
+    14,
+    16,
+    16,
+    30,
+    17,
+    17,
+    14
+  ],
+  "7": [
+    31,
+    1,
+    2,
+    4,
+    8,
+    8,
+    8
+  ],
+  "8": [
+    14,
+    17,
+    17,
+    14,
+    17,
+    17,
+    14
+  ],
+  "9": [
+    14,
+    17,
+    17,
+    15,
+    1,
+    1,
+    14
+  ],
+  "A": [
+    14,
+    17,
+    17,
+    31,
+    17,
+    17,
+    17
+  ],
+  "B": [
+    30,
+    17,
+    17,
+    30,
+    17,
+    17,
+    30
+  ],
+  "C": [
+    14,
+    17,
+    16,
+    16,
+    16,
+    17,
+    14
+  ],
+  "D": [
+    30,
+    17,
+    17,
+    17,
+    17,
+    17,
+    30
+  ],
+  "E": [
+    31,
+    16,
+    16,
+    30,
+    16,
+    16,
+    31
+  ],
+  "F": [
+    31,
+    16,
+    16,
+    30,
+    16,
+    16,
+    16
+  ],
+  "G": [
+    14,
+    17,
+    16,
+    23,
+    17,
+    17,
+    14
+  ],
+  "H": [
+    17,
+    17,
+    17,
+    31,
+    17,
+    17,
+    17
+  ],
+  "I": [
+    31,
+    4,
+    4,
+    4,
+    4,
+    4,
+    31
+  ],
+  "J": [
+    7,
+    2,
+    2,
+    2,
+    18,
+    18,
+    12
+  ],
+  "K": [
+    17,
+    18,
+    20,
+    24,
+    20,
+    18,
+    17
+  ],
+  "L": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    31
+  ],
+  "M": [
+    17,
+    27,
+    21,
+    21,
+    17,
+    17,
+    17
+  ],
+  "N": [
+    17,
+    25,
+    21,
+    19,
+    17,
+    17,
+    17
+  ],
+  "O": [
+    14,
+    17,
+    17,
+    17,
+    17,
+    17,
+    14
+  ],
+  "P": [
+    30,
+    17,
+    17,
+    30,
+    16,
+    16,
+    16
+  ],
+  "Q": [
+    14,
+    17,
+    17,
+    17,
+    21,
+    18,
+    13
+  ],
+  "R": [
+    30,
+    17,
+    17,
+    30,
+    20,
+    18,
+    17
+  ],
+  "S": [
+    15,
+    16,
+    16,
+    14,
+    1,
+    1,
+    30
+  ],
+  "T": [
+    31,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "U": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    14
+  ],
+  "V": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    10,
+    4
+  ],
+  "W": [
+    17,
+    17,
+    17,
+    21,
+    21,
+    27,
+    17
+  ],
+  "X": [
+    17,
+    17,
+    10,
+    4,
+    10,
+    17,
+    17
+  ],
+  "Y": [
+    17,
+    17,
+    10,
+    4,
+    4,
+    4,
+    4
+  ],
+  "Z": [
+    31,
+    1,
+    2,
+    4,
+    8,
+    16,
+    31
+  ],
+  " ": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+};
+export const generateBigText = (text: string, style: BigTextStyle = 'outline', gap = 1): string => {
   if (!text) return '';
   const chars = splitCharacters(text.toUpperCase());
   const accented = chars.some(char => /^[ÁÉÍÓÚÜÑ]$/.test(char));
-  const result = Array.from({ length: accented ? 7 : 6 }, () => '');
+  const height = style === 'outline' ? 6 : 7;
+  const spacing = ' '.repeat(Math.max(1, Math.min(4, Math.trunc(gap) || 1)));
+  const result = Array.from({ length: height + (accented ? 1 : 0) }, () => '');
   for (const char of chars) {
     const base = /^[ÁÉÍÓÚÜÑ]$/.test(char) ? char.normalize('NFD')[0] : char;
-    const letters = BLOCK_FONT[base] || ['   ', '   ', char, '   ', '   ', '   '];
+    const ink = style === 'solid' ? '█' : '#';
+    const pixels = PIXEL_FONT[base];
+    const letters = style === 'outline' ? BLOCK_FONT[base] || ['   ', '   ', char, '   ', '   ', '   '] : pixels ? pixels.map(row => Array.from({length:5},(_,column)=>row & (1 << (4-column)) ? ink : ' ').join('')) : Array.from({length:height},(_,row)=>row===3?char:'   ');
     const width = Math.max(...letters.map(line => line.length));
     if (accented) {
       const mark = char === 'Ñ' ? '~~~' : char === 'Ü' ? '. .' : /^[ÁÉÍÓÚ]$/.test(char) ? '/' : '';
-      result[0] += mark.padStart(Math.floor((width + mark.length) / 2)).padEnd(width) + ' ';
+      result[0] += mark.padStart(Math.floor((width + mark.length) / 2)).padEnd(width) + spacing;
     }
-    for (let i = 0; i < 6; i++) result[i + (accented ? 1 : 0)] += letters[i].padEnd(width) + ' ';
+    for (let i = 0; i < height; i++) result[i + (accented ? 1 : 0)] += letters[i].padEnd(width) + spacing;
   }
   return result.join('\n');
 };

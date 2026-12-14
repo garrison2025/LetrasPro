@@ -5,9 +5,11 @@ import { downloadPng, downloadSvg, escapeSvg } from '../services/visualExport';
 import { useFittedSvg } from '../hooks/useFittedSvg';
 
 type Direction = 'arriba' | 'abajo';
+const CURVE_FONTS={sans:'Arial, Helvetica, sans-serif',serif:'Georgia, serif',mono:'monospace',script:'cursive'} as const;
+type CurveFont=keyof typeof CURVE_FONTS;
 const field = 'w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-violet-500';
 
-function makeCurvedSvg(text: string, direction: Direction, curve: number, size: number, color: string, guide: boolean): string {
+function makeCurvedSvg(text: string, direction: Direction, curve: number, size: number, color: string, guide: boolean, font: CurveFont, spacing: number): string {
   const safeText = escapeSvg(text.trim() || 'TEXTO CURVO');
   const safeColor = /^#[0-9a-f]{6}$/i.test(color) ? color : '#7c3aed';
   const y = direction === 'arriba' ? 338 : 152;
@@ -17,7 +19,7 @@ function makeCurvedSvg(text: string, direction: Direction, curve: number, size: 
   const fontSize = Math.min(size, 1180 / Math.max(10, Array.from(text).length * 0.9));
   return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-label="Texto decorativo curvo">' +
     '<defs><path id="curva" d="' + path + '"/></defs>' + guidePath +
-    '<text font-family="Arial, Helvetica, sans-serif" font-size="' + fontSize + '" font-weight="800" fill="' + safeColor + '" letter-spacing="1">' +
+    '<text font-family="' + CURVE_FONTS[font] + '" font-size="' + fontSize + '" font-weight="800" fill="' + safeColor + '" letter-spacing="' + spacing + '">' +
     '<textPath href="#curva" startOffset="50%" text-anchor="middle">' + safeText + '</textPath></text></svg>';
 }
 
@@ -28,9 +30,11 @@ export default function CurvedTextPage() {
   const [size, setSize] = useState(65);
   const [color, setColor] = useState('#7c3aed');
   const [guide, setGuide] = useState(false);
+  const [font,setFont]=useState<CurveFont>('sans');
+  const [spacing,setSpacing]=useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const source = useMemo(() => makeCurvedSvg(text, direction, curve, size, color, guide), [text, direction, curve, size, color, guide]);
+  const source = useMemo(() => makeCurvedSvg(text, direction, curve, size, color, guide, font, spacing), [text, direction, curve, size, color, guide, font, spacing]);
   const { previewRef, svg, fittedSize, measured } = useFittedSvg(source, 710);
   const filename = 'texto-curvo-' + (text || 'titulo');
   const exportPng = async () => {
@@ -61,6 +65,8 @@ export default function CurvedTextPage() {
         <div><label htmlFor="curve-angle" className="block font-bold text-sm mb-2">Curvatura: {curve}</label><input id="curve-angle" className="w-full accent-violet-700" type="range" min="0" max="180" step="5" value={curve} onChange={e => setCurve(Number(e.target.value))} /></div>
         <div><label htmlFor="curve-size" className="block font-bold text-sm mb-2">Tamaño: {size}px<span className="font-normal" role="status">{measured && fittedSize < size - 0.1 ? ` · ajustado a ${Number(fittedSize.toFixed(1))}px` : ''}</span></label><input id="curve-size" className="w-full accent-violet-700" type="range" min="24" max="90" step="1" value={size} onChange={e => setSize(Number(e.target.value))} /></div>
         <div className="flex items-center gap-4"><label htmlFor="curve-color" className="font-bold text-sm">Color</label><input id="curve-color" type="color" className="w-14 h-11 cursor-pointer" value={color} onChange={e => setColor(e.target.value)} /></div>
+        <div><label htmlFor="curve-font" className="block font-bold text-sm mb-2">Tipografía</label><select id="curve-font" className={field} value={font} onChange={e=>setFont(e.target.value as CurveFont)}><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="mono">Monoespaciada</option><option value="script">Cursiva del sistema</option></select></div>
+        <div><label htmlFor="curve-spacing" className="block font-bold text-sm mb-2">Espaciado entre letras: {spacing}px</label><input id="curve-spacing" className="w-full accent-violet-700" type="range" min="0" max="8" step="1" value={spacing} onChange={e=>setSpacing(Number(e.target.value))}/></div>
         <label className="flex gap-3 items-center text-sm font-medium"><input type="checkbox" className="size-5 accent-violet-700" checked={guide} onChange={e => setGuide(e.target.checked)} /> Mostrar línea guía en el diseño</label>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" disabled={busy} onClick={() => void exportPng()} className="rounded-xl bg-violet-700 text-white font-bold px-4 py-3 disabled:opacity-50">{busy ? 'Exportando…' : 'Descargar PNG'}</button>
@@ -71,7 +77,7 @@ export default function CurvedTextPage() {
       <section aria-label="Vista previa del texto curvo" className="p-5 sm:p-7 bg-slate-100 dark:bg-slate-800 border dark:border-slate-700 rounded-2xl">
         <h2 className="font-bold mb-3">Vista previa en tiempo real</h2>
         <div className="rounded-xl bg-white min-h-44 overflow-hidden" style={{ backgroundImage: 'linear-gradient(90deg,#f1f5f9 1px,transparent 1px),linear-gradient(#f1f5f9 1px,transparent 1px)', backgroundSize: '20px 20px' }}><div ref={previewRef} className="graphic-preview w-full" dangerouslySetInnerHTML={{ __html: svg }} /></div>
-        <p className="text-sm text-slate-600 dark:text-slate-300 mt-4">El PNG se guarda sin fondo. Si quieres seguir editando la curva, descarga el SVG para usarlo en un editor vectorial.</p>
+        <p className="text-sm text-slate-600 dark:text-slate-300 mt-4">El PNG se guarda sin fondo. Si quieres seguir editando la curva, descarga el SVG para usarlo en un editor vectorial. El SVG usa las tipografías disponibles en el dispositivo donde se abre.</p>
       </section>
     </div>
     <section className="prose prose-slate dark:prose-invert max-w-3xl mt-12">

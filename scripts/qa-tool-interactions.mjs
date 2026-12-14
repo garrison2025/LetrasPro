@@ -146,12 +146,20 @@ export async function auditTools(browser, origin, out) {
       const result=await page.getByRole('region',{name:'Vista previa de arte ASCII'}).locator('pre').textContent();
       assert.ok(result&&result.split('\n').length>=3);
       await copy(page.getByRole('button',{name:'Copiar arte ASCII'}),result);
-      return {lines:result.split('\n').length};
+      await page.locator('#big-text-style').selectOption('pixel');
+      const pixel=await page.getByRole('region',{name:'Vista previa de arte ASCII'}).locator('pre').textContent();assert.ok(pixel.includes('#')&&pixel!==result);
+      await page.locator('#big-text-gap').focus();await page.locator('#big-text-gap').press('End');
+      const spaced=await page.getByRole('region',{name:'Vista previa de arte ASCII'}).locator('pre').textContent();assert.ok(spaced.split('\n')[0].length>pixel.split('\n')[0].length);
+      await copy(page.getByRole('button',{name:'Copiar arte ASCII'}),spaced);
+      await page.locator('#big-text-style').selectOption('solid');
+      const solid=await page.getByRole('region',{name:'Vista previa de arte ASCII'}).locator('pre').textContent();assert.ok(solid.includes('█'));
+      await copy(page.getByRole('button',{name:'Copiar arte ASCII'}),solid);
+      return {lines:result.split('\n').length,stylesChecked:3,spacingChecked:true};
     });
     for(const [route,edit,expected,w,h] of [
-      ['/moldes-de-letras-para-imprimir',async()=>{await page.locator('#molde-mode').selectOption('word');await page.locator('#molde-word').fill('LUNA');},'LUNA',794,1123],
-      ['/generador-de-firmas-bonitas',async()=>{await page.locator('#firma-name').fill('Ana Luna');},'Ana Luna',900,400],
-      ['/generador-de-texto-curvo',async()=>{await page.locator('#curve-text').fill('LUNA');await page.getByRole('button',{name:'Arco inferior'}).click();},'LUNA',900,500]
+      ['/moldes-de-letras-para-imprimir',async()=>{await page.locator('#molde-mode').selectOption('word');await page.locator('#molde-word').fill('LUNA');await page.locator('#molde-font').selectOption('serif');await page.locator('#molde-stroke').focus();await page.locator('#molde-stroke').press('End');},'LUNA',794,1123],
+      ['/generador-de-firmas-bonitas',async()=>{await page.locator('#firma-name').fill('Ana Luna');await page.locator('#firma-spacing').focus();await page.locator('#firma-spacing').press('End');},'Ana Luna',900,400],
+      ['/generador-de-texto-curvo',async()=>{await page.locator('#curve-text').fill('LUNA');await page.getByRole('button',{name:'Arco inferior'}).click();await page.locator('#curve-font').selectOption('serif');await page.locator('#curve-spacing').focus();await page.locator('#curve-spacing').press('End');},'LUNA',900,500]
     ]){
       await run(route,'Edit graphic, download and inspect SVG and PNG bytes',async()=>{
         await edit();await page.waitForTimeout(300);
@@ -164,6 +172,9 @@ export async function auditTools(browser, origin, out) {
         };
         const svg=(await download('Descargar SVG','svg')).toString('utf8');
         assert.ok(svg.includes('<svg')&&svg.includes(expected),'SVG includes edited input');
+        if(route==='/moldes-de-letras-para-imprimir'){assert.ok(svg.includes('font-family="Georgia, serif"'));assert.ok(svg.includes('stroke-width="6"'));}
+        if(route==='/generador-de-firmas-bonitas')assert.ok(svg.includes('letter-spacing="8"'));
+        if(route==='/generador-de-texto-curvo'){assert.ok(svg.includes('font-family="Georgia, serif"'));assert.ok(svg.includes('letter-spacing="8"'));}
         const png=await download('Descargar PNG','png');
         assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
         // The production exporter intentionally rasterizes at 2x, capped at 3200 × 4200.

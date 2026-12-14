@@ -19,7 +19,7 @@ const styles: { id: SignatureStyle; name: string; detail: string }[] = [
 ];
 const field = 'w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-violet-500';
 
-function buildSignature(name: string, style: SignatureStyle, color: string, size: number, underline: boolean): string {
+function buildSignature(name: string, style: SignatureStyle, color: string, size: number, underline: boolean, spacing: number): string {
   const safeName = escapeSvg(name.trim() || 'Tu nombre');
   const safeColor = /^#[0-9a-f]{6}$/i.test(color) ? color : '#172554';
   const computedSize = Math.min(size, 1180 / Math.max(7, Array.from(name).length));
@@ -28,7 +28,7 @@ function buildSignature(name: string, style: SignatureStyle, color: string, size
   const stroke = underline ? '<path d="M170 286 C320 311 585 305 730 276" fill="none" stroke="' + safeColor + '" stroke-width="3" stroke-linecap="round"/>' : '';
   return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-label="Firma artística tipográfica">' +
     '<text x="450" y="227" text-anchor="middle" font-family="' + fonts[style] + '" font-style="' + italic + '" font-weight="' + weight +
-    '" font-size="' + computedSize + '" letter-spacing="1" fill="' + safeColor + '">' + safeName + '</text>' + stroke + '</svg>';
+    '" font-size="' + computedSize + '" letter-spacing="' + spacing + '" fill="' + safeColor + '">' + safeName + '</text>' + stroke + '</svg>';
 }
 
 export default function SignaturePage() {
@@ -37,9 +37,10 @@ export default function SignaturePage() {
   const [color, setColor] = useState('#172554');
   const [size, setSize] = useState(96);
   const [underline, setUnderline] = useState(true);
+  const [spacing,setSpacing]=useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const source = useMemo(() => buildSignature(name, style, color, size, underline), [name, style, color, size, underline]);
+  const source = useMemo(() => buildSignature(name, style, color, size, underline, spacing), [name, style, color, size, underline, spacing]);
   const { previewRef, svg, fittedSize, measured } = useFittedSvg(source, 780);
   const filename = 'firma-bonita-' + (name || 'mi-nombre');
   const savePng = async () => {
@@ -71,6 +72,7 @@ export default function SignaturePage() {
         </fieldset>
         <div className="flex items-center gap-4"><label htmlFor="firma-color" className="text-sm font-bold">Color de tinta</label><input id="firma-color" type="color" className="w-14 h-11 rounded-lg cursor-pointer" value={color} onChange={e => setColor(e.target.value)} /></div>
         <div><label htmlFor="firma-size" className="text-sm font-bold block mb-2">Tamaño: {size}px<span className="font-normal" role="status">{measured && fittedSize < size - 0.1 ? ` · ajustado a ${Number(fittedSize.toFixed(1))}px` : ''}</span></label><input id="firma-size" className="w-full accent-violet-700" type="range" min="48" max="150" step="2" value={size} onChange={e => setSize(Number(e.target.value))} /></div>
+        <div><label htmlFor="firma-spacing" className="text-sm font-bold block mb-2">Espaciado entre letras: {spacing}px</label><input id="firma-spacing" type="range" min="0" max="8" step="1" value={spacing} onChange={e=>setSpacing(Number(e.target.value))} className="w-full accent-violet-700"/></div>
         <label className="flex gap-3 text-sm items-center font-medium"><input className="size-5 accent-violet-700" type="checkbox" checked={underline} onChange={e => setUnderline(e.target.checked)} /> Añadir trazo debajo</label>
         <div className="flex flex-wrap gap-3">
           <button type="button" className="flex-1 rounded-xl bg-violet-700 text-white font-bold py-3 px-4 hover:bg-violet-800 disabled:opacity-50" disabled={busy} onClick={() => void savePng()}>{busy ? 'Exportando…' : 'Descargar PNG'}</button>

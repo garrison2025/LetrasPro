@@ -10,6 +10,7 @@ on:
       - recovery/tool-interaction-audit
       - recovery/platform-workbench
       - recovery/discord-glitch-tools
+      - recovery/graphic-layout-tools
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'
