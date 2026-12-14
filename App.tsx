@@ -30,6 +30,9 @@ const CurvedTextPage = lazy(() => import('./pages/CurvedTextPage'));
 const SmallLettersPage = lazy(() => import('./pages/SmallLettersPage'));
 const SymbolsPage = lazy(() => import('./pages/SymbolsPage'));
 const RareLettersPage = lazy(() => import('./pages/RareLettersPage'));
+const CholasPage = lazy(() => import('./pages/CholasPage'));
+const DecoratedPage = lazy(() => import('./pages/DecoratedPage'));
+const BoldPage = lazy(() => import('./pages/BoldPage'));
 const StyleComposerPage = lazy(() => import('./pages/StyleComposerPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
@@ -87,6 +90,9 @@ function App({ isStatic = false, helmetContext }: { isStatic?: boolean; helmetCo
                     <Route path="/letras-elegantes" element={<StyleComposerPage key="elegant" elegant />} />
 
                     <Route path="/letras-raras" element={<RareLettersPage />} />
+                    <Route path="/letras-cholas" element={<CholasPage />} />
+                    <Route path="/letras-decoradas" element={<DecoratedPage />} />
+                    <Route path="/letras-negritas" element={<BoldPage />} />
 
                     {/* Blog Pages */}
                     <Route path="/blog" element={<BlogIndexPage />} />

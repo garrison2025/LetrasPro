@@ -18,6 +18,7 @@ import ProfileWorkbench from '../components/ProfileWorkbench';
 import CrownNickBuilder from '../components/CrownNickBuilder';
 import NameDesignBuilder from '../components/NameDesignBuilder';
 import OutlineStudio from '../components/OutlineStudio';
+import GlyphAlphabet from '../components/GlyphAlphabet';
 import { DESIGN_ROUTES } from '../data/designFonts';
 import { Trash2, Search, LayoutList, Instagram, Wand2, Star, ShieldCheck, AlertCircle, Info, Hash, Type, MessageCircle, Zap, Palette, Smartphone, Check, ChevronDown, Eye, PenTool, Moon, Gamepad2, List, TrendingUp, Bold, Layers, Home, ChevronRight, ArrowUp, Skull, Crosshair, CheckCircle, MessageSquare, User, DownloadCloud, Users, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 import { useDebounce } from '../hooks/useDebounce';
@@ -606,6 +607,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
             {['/letras-para-instagram','/letras-para-tiktok','/nicks-para-free-fire'].includes(config.path) && <ProfileWorkbench key={config.path} route={config.path} input={inputText} styles={availableStyles} />}
             {config.path==='/'&&<NameDesignBuilder input={inputText}/>}
             {config.path==='/nicks-para-free-fire'&&<CrownNickBuilder input={inputText}/>}
+            {config.path==='/letras-cursivas'&&<GlyphAlphabet choices={[['script-fine','Cursiva fina'],['script-bold','Cursiva gruesa'],['serif-italic','Serif inclinada']]} title="Abecedario de letras cursivas" />}
             {DESIGN_ROUTES[config.path] && <OutlineStudio key={config.path} route={config.path} input={inputText}/>}
             {config.path === '/letras-para-whatsapp' && <NativeMessageFormat key="whatsapp" text={inputText} />}
             {config.path === '/letras-para-discord' && <details className="lp-profile-workbench"><summary>Editor Markdown para Discord</summary><NativeMessageFormat key="discord" platform="Discord" text={inputText}/></details>}

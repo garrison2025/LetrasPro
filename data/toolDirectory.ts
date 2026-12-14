@@ -43,6 +43,9 @@ export const TOOL_DIRECTORY = [
   {
     "title": "Colecciones de letras",
     "items": [
+      {"path":"/letras-cholas","label":"Letras cholas","description":"Abecedario, números y diseño de inspiración chola"},
+      {"path":"/letras-decoradas","label":"Decorador de texto","description":"Marcos libres y dos estilos en una composición"},
+      {"path":"/letras-negritas","label":"Letras negritas","description":"Resalta todo o parte del mensaje"},
       {"path":"/letras-raras","label":"Letras raras","description":"Compara estilos inusuales e inspecciona sus códigos Unicode"},
       {"path":"/letras-aesthetic","label":"Letras aesthetic","description":"Combina estilos y símbolos coquette, minimalistas, retro u oscuros"},
       {"path":"/letras-elegantes","label":"Letras elegantes","description":"Diseña títulos e invitaciones con texto Unicode y tipografías reales"},

@@ -1,5 +1,8 @@
 // Only existing, locally implemented tool capabilities. No compatibility or rating claims.
 export const UTILITY_ENTITIES: Record<string, {name:string; features:string[]}> = {
+  '/letras-cholas': {name:"Letras cholas",features:["Comparar variantes góticas y cursivas","Copiar letras y números individualmente","Consultar abecedarios","Diseñar con tipografías locales y exportar PNG o SVG"]},
+  '/letras-decoradas': {name:"Letras decoradas",features:["Editar marcos izquierdo y derecho","Combinar dos estilos de letra","Decorar cada línea o el bloque","Copiar composición u original"]},
+  '/letras-negritas': {name:"Letras negritas",features:["Comparar cuatro estilos de negrita Unicode","Resaltar una parte del mensaje","Conservar texto antes y después","Copiar resultado u original"]},
   '/letras-raras': {name:'Letras Raras',features:['Comparar ocho estilos Unicode','Inspeccionar puntos de código de cada resultado','Copiar resultado o códigos','Mantener texto original']},
   '/simbolos/coronas': {name:'Símbolos de Corona',features:['Copiar coronas y piezas de ajedrez','Elegir posición de la corona','Combinar nick, clan y letras pequeñas','Copiar composición y consultar códigos Unicode']},
   '/letras-aesthetic': {name:'Letras Aesthetic',features:['Combinar texto y símbolos por estética','Comparar composiciones','Copiar texto Unicode','Contadores de texto']},

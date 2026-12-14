@@ -42,7 +42,10 @@ const STATIC_PATHS = [
   '/letras-aesthetic',
   '/letras-elegantes',
   '/simbolos/coronas',
-  '/letras-raras'
+  '/letras-raras',
+  '/letras-cholas',
+  '/letras-decoradas',
+  '/letras-negritas'
 ];
 
 const getBlogSlugs = () => {

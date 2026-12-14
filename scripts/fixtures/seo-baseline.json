@@ -231,6 +231,27 @@
     "canonical": "https://conversordeletrasbonitas.org/letras-raras"
   },
   {
+    "route": "/letras-cholas",
+    "title": "Letras Cholas para Copiar y Pegar | Abecedario y Números",
+    "h1": "Letras Cholas para Copiar y Pegar",
+    "description": "Compara letras de inspiración chola y gótica, consulta el abecedario y los números, copia variantes Unicode y prepara diseños gráficos en PNG o SVG.",
+    "canonical": "https://conversordeletrasbonitas.org/letras-cholas"
+  },
+  {
+    "route": "/letras-decoradas",
+    "title": "Decorador de Texto | Letras Decoradas para Copiar y Pegar",
+    "h1": "Decorador de Texto y Letras Decoradas",
+    "description": "Decora nombres y textos con marcos editables, dos estilos de letra y símbolos. Elige una composición por línea o un marco completo y copia tu texto.",
+    "canonical": "https://conversordeletrasbonitas.org/letras-decoradas"
+  },
+  {
+    "route": "/letras-negritas",
+    "title": "Letras Negritas para Copiar y Pegar | Texto en Negrita",
+    "h1": "Letras Negritas para Copiar y Pegar",
+    "description": "Convierte texto a negrita Unicode con o sin serif y en cursiva. Resalta solo una parte del mensaje, compara cuatro estilos y conserva el original.",
+    "canonical": "https://conversordeletrasbonitas.org/letras-negritas"
+  },
+  {
     "route": "/blog/guia-definitiva-conversor-letras-bonitas-instagram-facebook",
     "title": "Cómo usar Letras Bonitas en Instagram y Facebook - Blog LetrasPro",
     "description": "Domina el arte de la tipografía digital. Aprende a cambiar la fuente de tu biografía, posts y comentarios utilizando un conversor de letras bonitas. Trucos, consejos de diseño y estrategias para ganar seguidores.",

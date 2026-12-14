@@ -738,3 +738,17 @@ test('Free Fire ready ideas are scoped, themed and contain exact visible values'
   assert.deepEqual(rows().map(row=>row.children.join('')),['Nexo','Aura','Vértice','Pulso']);
  }finally{await act(async()=>nick.unmount());await act(async()=>ig.unmount());}
 });
+
+
+test('new specialist tools preserve separate workflows and exact composition',async()=>{
+ const {decorateText,boldText,styleText}=await load('services/specialtyText.ts');
+ assert.equal(decorateText('Luna','Sol','plain','sans-bold','\n','[',']',true).result,'[Luna]\n[𝗦𝗼𝗹]');
+ assert.equal(decorateText('','', 'plain','plain',' ','[',']',false).result,'');
+ assert.equal(boldText('Antes: ','Luna',' 2026','sans-bold'),'Antes: 𝗟𝘂𝗻𝗮 2026');
+ assert.equal(styleText('0123456789','fraktur'),'0123456789');
+ for(const [file,marker,count] of [['CholasPage','data-alphabet-glyph',64],['BoldPage','data-bold-result',4]]){
+  const {default:Page}=await load('pages/'+file+'.tsx');
+  const renderer=await mount(React.createElement(MemoryRouter,null,React.createElement(Page)));
+  try{assert.equal(renderer.root.findAll(node=>typeof node.props[marker]==='string').length,count);}finally{await act(async()=>renderer.unmount());}
+ }
+});
