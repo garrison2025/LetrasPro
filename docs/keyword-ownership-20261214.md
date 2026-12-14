@@ -51,3 +51,69 @@ Improve existing homepage directory labels and workflows to match actual shipped
 
 ## Data still needed
 GSC last 28 days and prior 28 days: exact query filter then Pages export for Instagram, IG, cursivas, TikTok and generic homepage synonyms; selected canonical and index eligibility of target pages. Semrush Mexico organic positions for letrabox.com, conversordeletras.app and ultratextgen.com/es/ (query, landing URL, volume, KD, CPC, rank and estimated traffic). Do not claim current ranking recovery or cannibalization based on six-month aggregates.
+
+## Implemented ownership decisions (PRs 62–65; merged through 0af342b)
+
+The previous exclusive groups above are retained as historical evidence; the candidate statuses are superseded by the following decisions. These are editorial target owners, not observed Google query-to-page attribution.
+
+| Mexico query sample | Volume | KD | Competitor position | Canonical owner |
+|---|---:|---:|---:|---|
+| mayusculas pequeñas | 5400 | 26 | 7 | /letras-pequenas |
+| letras mayusculas pequeñas | 2400 | 22 | 6 | /letras-pequenas |
+| letras pequeñas para arriba del nick | 1900 | 27 | 7 | /letras-pequenas |
+| corazon para copiar y pegar | 3600 | 27 | 6 | /simbolos/corazones |
+| corazones para copiar y pegar | 6600 | 33 | not recorded | /simbolos/corazones |
+| letras aesthetic | 40500 | 21 | 11 | /letras-aesthetic |
+| letras elegantes | 4400 | 29 | 3 | /letras-elegantes |
+| simbolos de corona para free fire | 1000 | 16 | 5 | /simbolos/coronas |
+| letras raras para copiar y pegar | 1900 | 19 | 6 | /letras-raras |
+| nombres para copiar y pegar | 1000 | 12 | 1 | / |
+| generador de lettering | 2900 | 26 | 2 | external portfolio site generadordelettering.org; no duplicate route |
+
+Source: previously recorded user-supplied Semrush Mexico samples in small-letters-symbols.md, aesthetic-elegant.md, crown-nicks.md and rare-name-design.md. Competitor ranks refer to those snapshots; no current rank or CPC inferred. Keyword volumes must not be summed as unique audience.
+
+### Final route-intent map (39 canonical pages)
+
+| Route | Primary task / ownership |
+|---|---|
+| / | Generic conversion, beautiful letters, generic name composition |
+| /letras-cursivas | Cursive conversion and local-font cursive design |
+| /letras-goticas | Gothic and fraktur styles |
+| /letras-graffiti | Graffiti styles and graphical design |
+| /letras-tatuajes | Tattoo phrases and visual references |
+| /letras-tattoo | Tattoo initials and dates |
+| /letras-amino | Amino titles and separators |
+| /letras-facebook | Facebook post titles and Unicode styles |
+| /letras-para-instagram | Instagram display names and bios |
+| /nicks-para-free-fire | Generic Free Fire names, clans and nick composition |
+| /letras-para-whatsapp | WhatsApp decorative text and native formatting syntax |
+| /letras-para-tiktok | TikTok display names and bios |
+| /letras-para-discord | Discord nicknames and Markdown |
+| /repetidor-de-texto | Repeating text and separators |
+| /texto-invisible | Blank/invisible characters |
+| /texto-glitch | Zalgo generation and cleanup |
+| /texto-al-reves | Reverse and upside-down text |
+| /letras-grandes | Big ASCII, pixel and block letters |
+| /moldes-de-letras-para-imprimir | Printable A4 letters and numbers |
+| /generador-de-firmas-bonitas | Artistic signature design |
+| /generador-de-texto-curvo | Curved and circular text |
+| /letras-pequenas | Small caps, superscript and subscript |
+| /simbolos | General symbol selection and composition |
+| /simbolos/corazones | Heart-specific symbols |
+| /simbolos/coronas | Crown-specific symbols including Free Fire |
+| /letras-aesthetic | Themed aesthetic composition |
+| /letras-elegantes | Formal titles and invitation design |
+| /letras-raras | Unusual glyphs and Unicode inspection |
+| /blog | Tutorial discovery |
+| /blog/guia-definitiva-conversor-letras-bonitas-instagram-facebook | Instagram/Facebook usage tutorial |
+| /blog/letras-para-tatuajes-guia-estilos-goticos-cursivos | Tattoo style tutorial |
+| /blog/mejores-nicks-free-fire-pubg-graffiti | Gaming nickname tutorial |
+| /blog/como-usar-fuentes-bonitas-canva-seguidores-instagram | Canva and Instagram post tutorial |
+| /blog/como-crear-kit-marca-canva-letras-esteticas | Canva brand kit tutorial |
+| /blog/guia-combinacion-tipografica-canva-emparejar-fuentes | Typeface pairing tutorial |
+| /sobre-nosotros | Site and editorial identity |
+| /contacto | Contact |
+| /politica-de-privacidad | Privacy |
+| /terminos-y-condiciones | Terms |
+
+Retain existing canonicals, H1s and URLs. Crown-specific queries override general Free Fire only when crown intent is explicit; small letters with explicit superscript/size intent belong to the small-letter tool. No new generic name route or lettering clone. Do not claim the 557 unclassified historical query rows have been mapped without the original row-level export. GSC query-by-page and recent comparison periods remain necessary to verify cannibalization and recovery. Production deployment of PR65 must be checked independently.

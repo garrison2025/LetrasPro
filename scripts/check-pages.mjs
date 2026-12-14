@@ -186,6 +186,8 @@ for (const url of urls) {
 assert.equal(urls.length, 39);
 const homeHtml = fs.readFileSync('dist/index.html', 'utf8');
 assert.match(homeHtml, /data-tool-directory="true"/, 'Homepage exposes the tool directory in initial HTML');
+assert.match(homeHtml, /Nombres personalizados para copiar y pegar/, 'Homepage exposes the name-design intent in initial HTML');
+assert.match(homeHtml, /María LS\./, 'Homepage explains abbreviated-name output');
 for (const route of urls.map(url => new URL(url).pathname).filter(route => route !== '/' && !route.startsWith('/blog') && !['/sobre-nosotros','/contacto','/politica-de-privacidad','/terminos-y-condiciones'].includes(route))) {
   assert.ok(crawlLinks.get('/').includes(route), `Direct homepage tool link: ${route}`);
 }
