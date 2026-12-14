@@ -131,8 +131,12 @@ export async function auditTools(browser, origin, out) {
         assert.ok(svg.includes('<svg')&&svg.includes(expected),'SVG includes edited input');
         const png=await download('Descargar PNG','png');
         assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
-        assert.equal(png.readUInt32BE(16),w);assert.equal(png.readUInt32BE(20),h);
-        return {svgText:expected,pngWidth:w,pngHeight:h};
+        // The production exporter intentionally rasterizes at 2x, capped at 3200 × 4200.
+        const pngWidth=png.readUInt32BE(16),pngHeight=png.readUInt32BE(20);
+        assert.equal(pngWidth,Math.min(3200,w*2));
+        assert.equal(pngHeight,Math.min(4200,h*2));
+        assert.ok(svg.includes(`width="${w}"`)&&svg.includes(`height="${h}"`),'SVG retains logical dimensions');
+        return {svgText:expected,svgWidth:w,svgHeight:h,pngWidth,pngHeight};
       });
     }
   }finally{await context.close();}
