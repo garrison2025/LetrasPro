@@ -19,3 +19,5 @@ for(const meta of DESIGN_FONTS)test('Pinned real outlines: '+meta.name,()=>{
  assert.throws(()=>buildOutlineDesign(font,{...opts,text:'Luna 👩‍💻'}),/no incluye/);assert.throws(()=>buildOutlineDesign(font,{...opts,text:'A\nB\nC\nD'}),/tres líneas/);
  assert.notEqual(svg,buildOutlineDesign(font,{...opts,text:'Sol'}));assert.ok(buildOutlineDesign(font,{...opts,transparent:false}).includes('<rect'));
 });
+
+test('Tattoo font categories cover the existing licensed choices exactly',async()=>{const {DESIGN_ROUTES,tattooFontGroups,TATTOO_FONT_NOTES}=await import(metaUrl);for(const route of ['/letras-tatuajes','/letras-tattoo']){const choices=DESIGN_ROUTES[route],grouped=tattooFontGroups(choices).flatMap(group=>group.ids);assert.deepEqual([...grouped].sort(),[...choices].sort());assert.ok(grouped.every(id=>TATTOO_FONT_NOTES[id]));}});
