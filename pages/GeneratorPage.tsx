@@ -3,7 +3,7 @@ import { useLocation, Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { PageConfig, TextCase, FontStyle } from '../types';
 import { FONTS, convertText, getDisplaySegments } from '../services/fontMaps';
-import { applyDecoration } from '../services/decorators';
+import { applyDecoration, DECORATORS } from '../services/decorators';
 import { BIO_TEMPLATES } from '../data/bioTemplates';
 import { USAGE_GUIDES } from '../data/usageGuides';
 import { GENERATOR_ANSWERS } from '../data/generatorAnswers';
@@ -31,16 +31,24 @@ const RELATED_ARTICLES: Record<string, { slug: string; label: string }> = {
   '/letras-tatuajes': { slug: 'letras-para-tatuajes-guia-estilos-goticos-cursivos', label: 'cómo elegir letras góticas, cursivas o chicanas para un tatuaje' },
   '/nicks-para-free-fire': { slug: 'mejores-nicks-free-fire-pubg-graffiti', label: 'cómo preparar un nick de Free Fire con símbolos y letras graffiti' },
 };
+const PLATFORM_WORKFLOWS: Record<string, { label: string; hint: string; example: string }> = {
+  '/nicks-para-free-fire': { label: 'Vista de nick', hint: 'Comprueba el nombre en el juego antes de confirmar. Esta muestra no verifica disponibilidad ni aceptación.', example: 'Luna' },
+  '/letras-para-instagram': { label: 'Vista de biografía', hint: 'Referencia de 150 caracteres para la biografía. Comprueba el resultado convertido en Instagram; no es el nombre de usuario.', example: 'María · Diseño' },
+  '/letras-para-tiktok': { label: 'Vista de nombre visible', hint: 'El identificador tiene reglas distintas. Prueba el texto en el perfil real.', example: 'Luna · Arte' },
+  '/letras-para-whatsapp': { label: 'Vista de mensaje', hint: 'Los caracteres Unicode no equivalen al formato nativo de WhatsApp.', example: '¡Hola, Ana!' },
+  '/letras-para-discord': { label: 'Vista de apodo', hint: 'Revisa las reglas del servidor y la legibilidad en el chat.', example: 'Luna · Equipo' },
+  '/letras-facebook': { label: 'Vista de publicación', hint: 'Conserva los datos importantes en texto normal y revisa el borrador.', example: 'Hola, comunidad' },
+};
 const TATTOO_SEPARATORS = [' · ', ' / ', ' — '];
 
 const QUICK_SYMBOLS = ['★', '✨', '⚡', '꧁', '꧂', '❤', '☠', '⚔', '✿', '❣', 'ღ', '♕', '➳', '➤', '•', '░', '【', '】'];
 
 // Keep each font's conversion when the list is reordered or extended.
-const FontPreview = React.memo(({ font, originalText, ...props }: Omit<React.ComponentProps<typeof FontCard>, 'rawText' | 'displaySegments'>) => {
+const FontPreview = React.memo(({ font, originalText, decoratorId, ...props }: Omit<React.ComponentProps<typeof FontCard>, 'rawText' | 'displaySegments'> & { decoratorId: string }) => {
   const preview = useMemo(() => {
-    const rawText = applyDecoration(convertText(originalText, font.map, font.category === 'vaporwave'), 'none');
+    const rawText = applyDecoration(convertText(originalText, font.map, font.category === 'vaporwave'), decoratorId);
     return { rawText, displaySegments: getDisplaySegments(rawText, font.map) };
-  }, [font, originalText]);
+  }, [font, originalText, decoratorId]);
   return <FontCard font={font} originalText={originalText} {...preview} {...props} />;
 });
 
@@ -86,7 +94,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
   }, []);
 
   const [viewMode, setViewMode] = useState<ViewMode>('list');
-  const activeDecorator = 'none';
+  const [decoration, setDecoration] = useState({ path: config.path, id: 'none' });
+  const activeDecorator = decoration.path === config.path ? decoration.id : 'none';
   const [visibleCount, setVisibleCount] = useState(INITIAL_STYLE_COUNT);
   const [showToast, setShowToast] = useState(false);
   
@@ -192,6 +201,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
     setVisibleCount(INITIAL_STYLE_COUNT);
     setActiveTone('Todos');
     setShowFavoritesOnly(false);
+    setDecoration({ path: config.path, id: 'none' });
+    setViewMode('list');
     setRatingSaved(true);
     const storedRating = Number(readStorage(`rating_${config.path}`));
     if (Number.isInteger(storedRating) && storedRating >= 1 && storedRating <= 5) {
@@ -369,6 +380,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
   // Each memoized preview can yield to typing while React renders the new text.
   const previewText = useDeferredValue(transformedPreview);
   const hasMore = visibleCount < filteredFonts.length;
+  const platform = PLATFORM_WORKFLOWS[config.path];
+  const sampleOutput = useMemo(() => applyDecoration(transformedPreview, activeDecorator), [transformedPreview, activeDecorator]);
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
@@ -546,6 +559,19 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               // Keep the placeholder readable in both themes.
               className="lp-text-entry w-full text-3xl sm:text-5xl font-black bg-transparent border-none focus:ring-0 placeholder:text-slate-600 dark:placeholder:text-slate-400 dark:text-white min-h-[100px] md:min-h-[140px] resize-none leading-tight py-2"
             />
+            {platform && <div className="lp-platform-preview" data-platform={config.path}>
+              <div className="lp-platform-meta"><span>{platform.label}</span><button type="button" onClick={() => setInputText(platform.example)}>Probar ejemplo</button></div>
+              <div className="lp-platform-sample" aria-label="Composición de muestra">{inputText ? sampleOutput : platform.example}</div>
+              <p className="lp-platform-count">{inputText ? splitCharacters(sampleOutput).length : 0} caracteres visibles en la composición base</p>
+              <p>{platform.hint} Los estilos convertidos pueden tener otra longitud.</p>
+            </div>}
+            <div className="lp-decoration-panel">
+              <label htmlFor="lp-decoration">Marco de símbolos</label>
+              <select id="lp-decoration" value={activeDecorator} onChange={event => setDecoration({ path: config.path, id: event.target.value })}>
+                {DECORATORS.map(item => <option key={item.id} value={item.id}>{item.name}{item.id === 'none' ? '' : ` · ${item.prefix}Aa${item.suffix}`}</option>)}
+              </select>
+              <p>El marco se aplica a la vista previa, al texto copiado y a la imagen descargada.</p>
+            </div>
             {isTattooPhrase && <div className="mt-3 flex flex-wrap items-center gap-2">
               <button type="button" onClick={splitTattooPhrase} disabled={!phraseBreak}
                 className="rounded-lg bg-primary-50 px-3 py-2 text-sm font-semibold text-primary-700 disabled:opacity-60 dark:bg-slate-900 dark:text-primary-300">
@@ -689,6 +715,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
                   key={font.id}
                   font={font}
                   originalText={previewText} // Pass readable text for accessibility
+                  decoratorId={activeDecorator}
                   isFavorite={favorites.includes(font.id)}
                   viewMode={viewMode}
                   onToggleFavorite={toggleFavorite}

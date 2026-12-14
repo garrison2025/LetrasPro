@@ -207,15 +207,11 @@ const FontCard: React.FC<FontCardProps> = ({
              <div className="w-full h-full rounded-full bg-slate-200 dark:bg-slate-700"></div>
            </div>
          </div>
-         <div className="flex-1 flex justify-between text-slate-900 dark:text-white px-2">
-           <div className="text-center"><div className="font-black text-lg tracking-tighter">142</div><div className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Posts</div></div>
-           <div className="text-center"><div className="font-black text-lg tracking-tighter">12k</div><div className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Fans</div></div>
-           <div className="text-center"><div className="font-black text-lg tracking-tighter">450</div><div className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Follow</div></div>
-         </div>
+         <div className="flex-1 text-sm text-slate-700 dark:text-slate-200">Vista de ejemplo · Sin conexión a Instagram</div>
        </div>
        <div className="space-y-1">
-         <div className="font-black text-sm text-slate-900 dark:text-white">Perfil Profesional</div>
-         <div className="text-slate-500 dark:text-slate-400 text-[11px] mb-3 font-bold">Digital Creator / Influencer</div>
+         <div className="font-black text-sm text-slate-900 dark:text-white">Perfil de ejemplo</div>
+         <div className="text-slate-500 dark:text-slate-400 text-[11px] mb-3 font-bold">Biografía de muestra</div>
          {/* Accessibility: Hide visual text, expose readable text via aria-label */}
          <div 
            role="img"

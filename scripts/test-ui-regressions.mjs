@@ -651,3 +651,21 @@ test('page navigation scrolls and focuses content while search changes and histo
     assert.equal(scrolls, 1);
   } finally { await act(async () => renderer.unmount()); delete globalThis.document; window.scrollTo = () => {}; }
 });
+
+
+test('editorial platform previews and decoration remain scoped to the current route', async () => {
+  const renderer = await mount(React.createElement(MemoryRouter, { initialEntries: ['/nicks-para-free-fire'] }, React.createElement(GeneratorRoute)));
+  try {
+    const select = () => renderer.root.findByProps({ id: 'lp-decoration' });
+    assert.equal(select().props.value, 'none');
+    assert.ok(JSON.stringify(renderer.toJSON()).includes('Vista de nick'));
+    await act(async () => select().props.onChange({ target: { value: 'stars' } }));
+    assert.equal(select().props.value, 'stars');
+    await act(async () => navigate('/letras-para-instagram'));
+    assert.equal(select().props.value, 'none');
+    assert.ok(JSON.stringify(renderer.toJSON()).includes('Vista de biografía'));
+    await act(async () => navigate('/'));
+    assert.equal(select().props.value, 'none');
+    assert.ok(!JSON.stringify(renderer.toJSON()).includes('Vista de biografía'));
+  } finally { await act(async () => renderer.unmount()); }
+});

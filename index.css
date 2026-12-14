@@ -223,3 +223,21 @@ button:focus-visible, a:focus-visible {
 .lp-footer { background:var(--lp-card); border-top:1px solid var(--lp-line); }
 @media(min-width:900px){ .lp-blog-grid > :first-child { grid-column:span 2; } .lp-blog-grid > :first-child .lp-blog-cover { min-height:210px; } }
 @media(max-width:600px){ .lp-tool,.lp-blog,.lp-article,.lp-info { padding-top:20px; } .lp-tool h1,.lp-blog h1,.lp-article h1,.lp-info h1 { font-size:34px; } .lp-tool-workbench { gap:12px; padding-top:12px; } .lp-blog-grid { grid-template-columns:minmax(0,1fr); } .lp-blog-card > .p-8 { padding:18px; } }
+
+/* Platform-specific composition previews and shared frame selector */
+.lp-platform-preview { margin:12px 0; border:1px solid var(--lp-line); border-radius:9px; padding:12px; background:var(--lp-paper); color:var(--lp-ink); min-width:0; }
+.lp-platform-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px; font-size:11px; font-weight:700; }
+.lp-platform-meta button { font-size:11px; text-decoration:underline; min-height:36px; color:inherit; }
+.lp-platform-sample { margin:8px 0; padding:10px; border:1px solid currentColor; border-radius:6px; font-size:21px; line-height:1.35; white-space:pre-wrap; overflow-wrap:anywhere; max-height:140px; overflow:auto; }
+.lp-platform-preview p,.lp-decoration-panel p { font-size:11px; line-height:1.5; margin-top:5px; color:inherit; }
+.lp-platform-count { font-weight:650; }
+.lp-platform-preview[data-platform="/nicks-para-free-fire"] { background:#233a30; color:#f3f4d9; border-color:#486453; }
+.lp-platform-preview[data-platform="/letras-para-instagram"] { background:#f2dce2; color:#512d34; border-color:#c59ba8; }
+.lp-platform-preview[data-platform="/letras-para-tiktok"] { background:#28252e; color:#f5e8fa; }
+.lp-platform-preview[data-platform="/letras-para-whatsapp"] { background:#dce9d8; color:#254332; }
+.lp-platform-preview[data-platform="/letras-para-discord"] { background:#3b3659; color:#f6f1ff; }
+.lp-platform-preview[data-platform="/letras-facebook"] { background:#dfe8f5; color:#233a60; }
+.lp-decoration-panel { margin:12px 0; }
+.lp-decoration-panel label { display:block; font-size:12px; font-weight:700; color:var(--lp-ink); margin-bottom:5px; }
+.lp-decoration-panel select { width:100%; min-height:44px; background:var(--lp-paper); border:1px solid var(--lp-line); border-radius:6px; padding:8px; color:var(--lp-ink); font-size:13px; }
+.lp-decoration-panel p { color:var(--lp-muted); }
