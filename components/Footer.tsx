@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Type, Heart } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { SITE_NAME } from '../data/siteIdentity';
 
 const Footer: React.FC = () => {
@@ -11,10 +11,8 @@ const Footer: React.FC = () => {
           
           <div className="md:col-span-4 space-y-4">
             <div className="flex items-center gap-2">
-               <div className="bg-primary-600 text-white p-1.5 rounded-lg">
-                  <Type size={20} strokeWidth={2.5} />
-               </div>
-               <span className="font-display font-bold text-xl text-slate-900 dark:text-white">{SITE_NAME}</span>
+               <img src="/logo.svg?v=5" alt="" aria-hidden="true" width={36} height={36} className="lp-brand-logo" />
+               <span className="lp-brand-word font-display font-bold text-xl text-slate-900 dark:text-white">{SITE_NAME}</span>
             </div>
             {/* Improved Contrast: slate-700 for text */}
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">

@@ -11,7 +11,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     react(),
     ...(!isSsrBuild ? [VitePWA({
       registerType: 'prompt',
-      includeAssets: ['logo.svg', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'og-image.png'],
+      includeAssets: ['logo.svg', 'mask-icon.svg', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'og-image.png'],
       manifest: {
         name: 'Conversor de Letras Pro',
         short_name: 'LetrasPro',
@@ -19,8 +19,8 @@ export default defineConfig(({ isSsrBuild }) => ({
         start_url: '/',
         scope: '/',
         description: 'Generador de fuentes y letras bonitas para Instagram y redes sociales.',
-        theme_color: '#7c3aed',
-        background_color: '#ffffff',
+        theme_color: '#783447',
+        background_color: '#f6f2ea',
         display: 'standalone',
         icons: [
           {

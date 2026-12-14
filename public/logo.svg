@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <defs>
-    <linearGradient id="brand" x1="0" y1="512" x2="512" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7c3aed"/>
-      <stop offset="1" stop-color="#ec4899"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#brand)"/>
-  <g transform="translate(80 80) scale(14.6666667)" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" fill="white" fill-opacity=".2"/>
-    <path d="M5 3v4M19 17v4M3 5h4M17 19h4"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>LetrasPro</title><rect width="512" height="512" rx="96" fill="#783447"/><path fill="#fff4df" fill-rule="evenodd" d="M228 139L300 139L322 141L342 147L359 157L372 171L380 188L382 207L378 226L367 243L351 256L329 264L303 268L280 268L280 338L302 343L302 355L224 355L224 343L246 339L246 155L228 151ZM280 155L298 155L315 157L328 162L339 171L345 182L349 201L346 219L338 233L326 243L310 249L280 251Z"/><path fill="#fff4df" d="M130 139L211 139L211 151L190 155L190 326L226 326L239 320L246 301L256 301L250 355L130 355L130 343L152 339L152 155L130 151Z"/></svg>
