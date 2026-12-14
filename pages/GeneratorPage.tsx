@@ -13,6 +13,7 @@ import FontCard, { FontCardIcons, ViewMode } from '../components/FontCard';
 import HistoryBar from '../components/HistoryBar';
 import CommentsSection from '../components/CommentsSection';
 import Toast from '../components/Toast';
+import NativeMessageFormat from '../components/NativeMessageFormat';
 import { Trash2, Search, LayoutList, Instagram, Wand2, Star, ShieldCheck, AlertCircle, Info, Hash, Type, MessageCircle, Zap, Palette, Smartphone, Check, ChevronDown, Eye, PenTool, Moon, Gamepad2, List, TrendingUp, Bold, Layers, Home, ChevronRight, ArrowUp, Skull, Crosshair, CheckCircle, MessageSquare, User, DownloadCloud, Users, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 import { useDebounce } from '../hooks/useDebounce';
 import contentDates from '../data/contentDates.json';
@@ -69,6 +70,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [showBioTemplates, setShowBioTemplates] = useState(false);
   const [showAllSymbols, setShowAllSymbols] = useState(false);
+  const [advancedEditor, setAdvancedEditor] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   
   // Rating State
@@ -204,6 +206,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
     setShowFavoritesOnly(false);
     setDecoration({ path: config.path, id: 'none' });
     setViewMode('list');
+    setAdvancedEditor(false);
     setRatingSaved(true);
     const storedRating = Number(readStorage(`rating_${config.path}`));
     if (Number.isInteger(storedRating) && storedRating >= 1 && storedRating <= 5) {
@@ -359,7 +362,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
   const filteredFonts = useMemo(() => {
     let result = filterFontsBySearch(availableStyles, searchQuery);
     
-    if (config.path === '/' && showFavoritesOnly) result = result.filter(font => favorites.includes(font.id));
+    if (showFavoritesOnly) result = result.filter(font => favorites.includes(font.id));
     
     if (activeTone !== 'Todos') {
       result = result.filter(f => matchesTone(f, activeTone));
@@ -382,7 +385,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
   const previewText = useDeferredValue(transformedPreview);
   const hasMore = visibleCount < filteredFonts.length;
   const platform = PLATFORM_WORKFLOWS[config.path];
-  const sampleOutput = useMemo(() => applyDecoration(transformedPreview, activeDecorator), [transformedPreview, activeDecorator]);
+  const sampleOutput = useMemo(() => inputText ? applyDecoration(transformText(inputText, textCase), activeDecorator) : '', [inputText, textCase, activeDecorator]);
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
@@ -566,6 +569,14 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               <p className="lp-platform-count">{inputText ? splitCharacters(sampleOutput).length : 0} caracteres visibles en la composición base</p>
               <p>{platform.hint} Los estilos convertidos pueden tener otra longitud.</p>
             </div>}
+            {config.path === '/letras-para-whatsapp' && <NativeMessageFormat text={inputText} />}
+            {config.path === '/nicks-para-free-fire' && <div className="lp-nick-frames" role="group" aria-label="Marcos rápidos para nick">
+              <span>Marcos rápidos para tu nick</span>
+              {['none','wings-1','stars','sword'].map(id => {
+                const frame = DECORATORS.find(item => item.id === id)!;
+                return <button type="button" key={id} aria-pressed={activeDecorator === id} aria-label={frame.name} onClick={() => setDecoration({path:config.path,id})}>{frame.prefix}Aa{frame.suffix}</button>;
+              })}
+            </div>}
             <div className="lp-decoration-panel">
               <label htmlFor="lp-decoration">Marco de símbolos</label>
               <select id="lp-decoration" value={activeDecorator} onChange={event => setDecoration({ path: config.path, id: event.target.value })}>
@@ -591,8 +602,9 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
             {usageGuide && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               <a href="#ejemplo-conversion" className="text-primary-700 dark:text-primary-300 underline underline-offset-4">Ver ejemplo y límites de uso</a>
             </p>}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 sm:gap-6 mt-4 md:mt-8 pt-4 md:pt-8 border-t border-slate-50 dark:border-slate-700/50">
-               <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
+            <button type="button" className="lp-advanced-toggle" aria-expanded={advancedEditor} onClick={() => setAdvancedEditor(v => !v)}>{advancedEditor ? 'Ocultar símbolos' : 'Mostrar símbolos'}</button>
+            <div className="lp-editor-actions flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 sm:gap-6 mt-4 md:mt-8 pt-4 md:pt-8 border-t border-slate-50 dark:border-slate-700/50">
+               <div className={`lp-symbol-controls flex flex-wrap gap-2 justify-center sm:justify-start ${advancedEditor ? 'lp-symbol-open' : ''}`}>
                  {QUICK_SYMBOLS.map((s, index) => (
                    <button 
                     key={s} 
@@ -682,8 +694,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
                 </div>
              </div>
           </div>
-          {config.path === '/' && <div className="lp-quick-filters border-t border-slate-100 dark:border-slate-700 px-4 py-3 md:px-5 flex flex-wrap items-center gap-2">
-            <div role="group" aria-label="Estilos rápidos" className="flex flex-wrap gap-2">
+          {<div className="lp-quick-filters border-t border-slate-100 dark:border-slate-700 px-4 py-3 md:px-5 flex flex-wrap items-center gap-2">
+            {config.path === '/' && <div role="group" aria-label="Estilos rápidos" className="flex flex-wrap gap-2">
               {['Cursivas', 'Góticas', 'Negritas'].map(style => {
                 const selected = searchQuery.trim().toLowerCase() === style.toLowerCase();
                 return <button key={style} type="button" aria-pressed={selected}
@@ -692,7 +704,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
                   {style}
                 </button>;
               })}
-            </div>
+            </div>}
             <button type="button" aria-label="Solo favoritos" aria-pressed={showFavoritesOnly}
               onClick={() => { setShowFavoritesOnly(value => !value); setVisibleCount(INITIAL_STYLE_COUNT); }}
               className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors ${showFavoritesOnly ? 'bg-primary-600 text-white' : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'}`}>
@@ -706,7 +718,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
           
           <p role="status" className="text-sm text-slate-500 dark:text-slate-400 mb-4">{filteredFonts.length} estilos encontrados</p>
           {filteredFonts.length === 0 && <div className="text-center py-12 rounded-3xl bg-white dark:bg-slate-800">
-            <p className="text-slate-700 dark:text-slate-200 mb-4">{showFavoritesOnly && favorites.length === 0 ? 'Aún no tienes favoritos. Pulsa la estrella de un estilo para guardarlo en este navegador.' : 'No hay estilos que coincidan con esta búsqueda y filtro.'}</p>
+            <p className="text-slate-700 dark:text-slate-200 mb-4">{showFavoritesOnly && !availableStyles.some(font => favorites.includes(font.id)) ? 'Aún no tienes favoritos. Pulsa la estrella de un estilo para guardarlo en este navegador.' : 'No hay estilos que coincidan con esta búsqueda y filtro.'}</p>
             <button type="button" onClick={() => { updateSearchQuery(''); setActiveTone('Todos'); setShowFavoritesOnly(false); }} className="px-5 py-3 rounded-xl bg-primary-600 text-white font-bold">Restablecer filtros</button>
           </div>}
           <div className="lp-font-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
@@ -717,6 +729,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
                   font={font}
                   originalText={previewText} // Pass readable text for accessibility
                   decoratorId={activeDecorator}
+                  platformPath={config.path}
                   isFavorite={favorites.includes(font.id)}
                   viewMode={viewMode}
                   onToggleFavorite={toggleFavorite}

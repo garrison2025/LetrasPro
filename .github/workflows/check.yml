@@ -32,6 +32,7 @@ jobs:
         continue-on-error: true
         run: |
           python3 tools/seo_audit.py --site-dir dist --route-layout flat-html --base-url https://conversordeletrasbonitas.org --output qa-seo/seo-static.json --fail-on never
+          python3 -c 'import json; d=json.load(open("qa-seo/seo-static.json")); print(json.dumps(d.get("findings", []), ensure_ascii=False, indent=2))'
           if [ -f tests/seo-baseline.static.json ]; then
             python3 tools/seo_drift.py --baseline tests/seo-baseline.static.json --current qa-seo/seo-static.json --output qa-seo/seo-drift.json || echo '::warning::SEO drift comparison unavailable'
           else

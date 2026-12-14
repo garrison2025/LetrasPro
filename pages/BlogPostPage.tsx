@@ -126,12 +126,12 @@ if (!post) {
 
       <div className="max-w-3xl mx-auto">
         {/* Breadcrumb / Back Navigation - Improved Contrast */}
-        <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 mb-8" aria-label="Breadcrumb">
+        <nav className="flex min-w-0 items-center gap-2 text-sm text-slate-600 dark:text-slate-400 mb-8" aria-label="Breadcrumb">
            <Link to="/" aria-label="Inicio" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"><Home size={16} /></Link>
            <span className="text-slate-400 dark:text-slate-600">/</span>
            <Link to="/blog" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors font-bold">Blog</Link>
            <span className="text-slate-400 dark:text-slate-600">/</span>
-           <span className="text-slate-900 dark:text-slate-200 truncate max-w-[200px] sm:max-w-xs font-medium">{post.title}</span>
+           <span className="text-slate-900 dark:text-slate-200 truncate min-w-0 max-w-[200px] sm:max-w-xs font-medium">{post.title}</span>
         </nav>
 
         {/* Header */}

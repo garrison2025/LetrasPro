@@ -39,6 +39,7 @@ export type ViewMode = 'list' | 'instagram' | 'whatsapp';
 interface FontCardProps {
   font: FontStyle;
   rawText: string;
+  platformPath?: string;
   originalText: string; // New prop for accessibility
   displaySegments: TextSegment[];
   isFavorite: boolean;
@@ -51,6 +52,7 @@ interface FontCardProps {
 const FontCard: React.FC<FontCardProps> = ({ 
   font, 
   rawText,
+  platformPath,
   originalText, 
   displaySegments, 
   isFavorite, 
@@ -68,9 +70,7 @@ const FontCard: React.FC<FontCardProps> = ({
   const handleCopy = async () => {
 
     // Haptic Feedback for Mobile
-    if (navigator.vibrate) {
-      navigator.vibrate(20);
-    }
+    try { navigator.vibrate?.(20); } catch { /* Haptics are optional. */ }
 
     try {
       const text = getCurrentText(font);
@@ -138,13 +138,13 @@ const FontCard: React.FC<FontCardProps> = ({
 
       // Fondo Gradiente
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, '#f8fafc');
-      grad.addColorStop(1, '#f1f5f9');
+      grad.addColorStop(0, '#fffdf7');
+      grad.addColorStop(1, '#f6f2ea');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Texto
-      ctx.fillStyle = '#0f172a'; // Slate 900
+      ctx.fillStyle = '#24201d';
       ctx.font = canvasFont;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -154,7 +154,7 @@ const FontCard: React.FC<FontCardProps> = ({
       });
 
       // Branding
-      ctx.fillStyle = '#8b5cf6';
+      ctx.fillStyle = '#783447';
       ctx.font = 'bold 20px sans-serif';
       ctx.fillText('conversordeletrasbonitas.org', canvas.width / 2, canvas.height - 40);
 
@@ -187,11 +187,7 @@ const FontCard: React.FC<FontCardProps> = ({
           className={`${seg.isFallback ? 'fallback-char' : ''} ${seg.isCombined ? 'text-primary-600 dark:text-primary-400 font-black' : ''} relative group/seg`}
         >
           {seg.content}
-          {seg.isCombined && (
-            <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[9px] px-2 py-1.5 rounded-xl opacity-0 group-hover/seg:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-2xl pointer-events-none font-bold">
-              Combinación Unicode con acento
-            </span>
-          )}
+
         </span>
       ))
     ) : (
@@ -245,14 +241,13 @@ const FontCard: React.FC<FontCardProps> = ({
 
   return (
     <article 
-      className={`lp-font-card group relative bg-white dark:bg-slate-800 rounded-[2.5rem] border transition-all duration-300 cursor-pointer overflow-hidden content-visibility-auto contain-content ${
+      className={`lp-font-card group relative bg-white dark:bg-slate-800 rounded-[2.5rem] border transition-all duration-300 overflow-hidden content-visibility-auto contain-content ${
         justCopied
           ? 'border-green-500 ring-4 ring-green-100 dark:ring-green-900/40 shadow-xl scale-[1.02] bg-green-50/10' 
           : isFavorite 
             ? 'border-primary-200 dark:border-primary-700 shadow-xl ring-2 ring-primary-100 dark:ring-primary-900/20' 
             : 'border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl hover:-translate-y-1'
       }`}
-      onClick={event => { if (!(event.target as HTMLElement).closest('button')) void handleCopy(); }}
     >
       {/* Visual Feedback Overlay */}
       <div className={`absolute inset-0 bg-green-400/10 transition-opacity duration-300 pointer-events-none ${justCopied ? 'opacity-100' : 'opacity-0'}`}></div>
@@ -344,6 +339,7 @@ const FontCard: React.FC<FontCardProps> = ({
            </div>
         </div>
         
+        <div className="lp-output-count" aria-label="Longitud del resultado">{splitCharacters(rawText).length} caracteres · {rawText.length} unidades UTF-16{platformPath === '/letras-para-instagram' && splitCharacters(rawText).length > 150 ? ' · supera la referencia de 150 para la biografía' : ''}</div>
         <div className="mt-4 md:mt-6 flex flex-wrap gap-1 items-center">
           {font.tags?.map(t => (
             <span key={t} className="text-[10px] font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest px-2 py-0.5 border border-slate-100 dark:border-slate-700 rounded-md">#{t}</span>

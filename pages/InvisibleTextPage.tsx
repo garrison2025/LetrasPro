@@ -15,7 +15,7 @@ const InvisibleTextPage: React.FC = () => {
 
   const handleCopy = (char: string) => {
     const output = char.repeat(quantity);
-    setManualCharacter(output);
+    setManualCharacter(char);
     void copy(output);
   };
 
@@ -90,8 +90,8 @@ const InvisibleTextPage: React.FC = () => {
         </div>
 
         {manualCharacter !== null && <div className="mt-8 text-sm text-slate-700 dark:text-slate-200">
-          <label htmlFor="manual-invisible">Si no se copia automáticamente, selecciona este campo y usa Copiar en tu dispositivo:</label>
-          <input id="manual-invisible" aria-label="Carácter invisible para copiar manualmente" readOnly value={manualCharacter} onFocus={event => event.target.select()} className="block mt-2 p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800" />
+          <label htmlFor="manual-invisible">Último tipo elegido, con la cantidad actual. Selecciona este campo para copiar manualmente:</label>
+          <input id="manual-invisible" aria-label="Carácter invisible para copiar manualmente" readOnly value={manualCharacter.repeat(quantity)} onFocus={event => event.target.select()} className="block mt-2 p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800" />
         </div>}
         <div className="mt-16 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 p-6 rounded-2xl flex gap-4">
            <Info className="flex-shrink-0 text-blue-600 dark:text-blue-400" />

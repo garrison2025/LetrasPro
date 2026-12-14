@@ -10,3 +10,18 @@
   Cache-Control: no-cache
 /app-version.json
   Cache-Control: no-store
+
+/logo.svg
+  Cache-Control: no-cache
+/favicon.ico
+  Cache-Control: no-cache
+/favicon-32x32.png
+  Cache-Control: no-cache
+/apple-touch-icon.png
+  Cache-Control: no-cache
+/icon-192.png
+  Cache-Control: no-cache
+/icon-512.png
+  Cache-Control: no-cache
+/og-image.png
+  Cache-Control: no-cache

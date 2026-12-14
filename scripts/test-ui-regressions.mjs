@@ -363,7 +363,7 @@ test('homepage style shortcuts preserve attribution, reset conflicting tones and
     assert.equal(count(), '259 estilos encontrados');
     await act(async () => navigate('/letras-cursivas'));
     assert.equal(button(renderer, 'Cursivas'), undefined, 'Do not add homepage controls to other pages');
-    assert.equal(renderer.root.findAllByProps({ 'aria-label': 'Solo favoritos' }).length, 0);
+    assert.equal(renderer.root.findAllByProps({ 'aria-label': 'Solo favoritos' }).length, 1);
   } finally { await act(async () => renderer.unmount()); }
 });
 
@@ -668,4 +668,27 @@ test('editorial platform previews and decoration remain scoped to the current ro
     assert.equal(select().props.value, 'none');
     assert.ok(!JSON.stringify(renderer.toJSON()).includes('Vista de biografía'));
   } finally { await act(async () => renderer.unmount()); }
+});
+
+
+test('result text contains no hidden tooltip text and card background does not copy', async () => {
+  const renderer = await mount(React.createElement(FontCard, { font:FONTS[0], rawText:'Café', originalText:'Café', displaySegments:[{content:'Café',isCombined:true,isFallback:false}],isFavorite:false,viewMode:'list',onToggleFavorite(){},getCurrentText:()=> 'Café',onCopy(){ assert.fail('Unexpected copy'); } }));
+  try { const card=renderer.root.findByType('article'); assert.equal(card.props.onClick,undefined); const sample=renderer.root.findByProps({role:'img','aria-label':'Café'}); assert.equal(sample.findAllByType('span')[0].children.join(''),'Café'); assert.ok(JSON.stringify(renderer.toJSON()).includes('unidades UTF-16')); } finally { await act(async()=>renderer.unmount()); }
+});
+
+
+test('WhatsApp native formatting uses original text and stays off other generator routes', async () => {
+  const renderer = await mount(React.createElement(MemoryRouter,{initialEntries:['/letras-para-whatsapp']},React.createElement(GeneratorRoute)));
+  try {
+    const input=()=>renderer.root.findByProps({'aria-label':'Texto para convertir'});
+    const output=()=>renderer.root.findByProps({id:'native-format-result'});
+    await act(async()=>input().props.onChange({target:{value:'Hola ñ'}}));
+    assert.equal(output().props.value,'*Hola ñ*');
+    await act(async()=>button(renderer,'Cursiva').props.onClick());
+    assert.equal(output().props.value,'_Hola ñ_');
+    await act(async()=>navigate('/nicks-para-free-fire'));
+    assert.equal(renderer.root.findAllByProps({id:'native-format-result'}).length,0);
+    await act(async()=>renderer.root.findByProps({'aria-label':'Estrellas'}).props.onClick());
+    assert.equal(renderer.root.findByProps({id:'lp-decoration'}).props.value,'stars');
+  } finally { await act(async()=>renderer.unmount()); }
 });

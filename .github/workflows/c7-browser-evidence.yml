@@ -3,13 +3,14 @@ on:
   push:
     branches:
       - recovery/c7-editorial-ui
+      - recovery/postlaunch-quality
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - '.github/workflows/c7-browser-evidence.yml'
   workflow_dispatch:
 jobs:
   evidence:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
