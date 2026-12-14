@@ -182,6 +182,27 @@
     "canonical": "https://conversordeletrasbonitas.org/generador-de-texto-curvo"
   },
   {
+    "route": "/letras-pequenas",
+    "title": "Letras Pequeñas para Copiar y Pegar | Mayúsculas y Superíndices",
+    "h1": "Letras Pequeñas para Copiar y Pegar",
+    "description": "Convierte texto en mayúsculas pequeñas, superíndices y subíndices Unicode. Compara resultados, conserva caracteres sin equivalente y copia tus letras pequeñas.",
+    "canonical": "https://conversordeletrasbonitas.org/letras-pequenas"
+  },
+  {
+    "route": "/simbolos",
+    "title": "Símbolos para Copiar y Pegar | Buscador y Combinador",
+    "h1": "Símbolos para Copiar y Pegar",
+    "description": "Busca símbolos Unicode por nombre, categoría o código. Copia estrellas, coronas, flechas y otros caracteres o crea una combinación con tus favoritos.",
+    "canonical": "https://conversordeletrasbonitas.org/simbolos"
+  },
+  {
+    "route": "/simbolos/corazones",
+    "title": "Corazones para Copiar y Pegar ♡ | Símbolos de Corazón",
+    "h1": "Corazones para Copiar y Pegar",
+    "description": "Elige símbolos de corazón, combina corazones con tu nombre y copia decoraciones para mensajes y perfiles. Distingue corazones de texto y emoji.",
+    "canonical": "https://conversordeletrasbonitas.org/simbolos/corazones"
+  },
+  {
     "route": "/blog/guia-definitiva-conversor-letras-bonitas-instagram-facebook",
     "title": "Cómo usar Letras Bonitas en Instagram y Facebook - Blog LetrasPro",
     "description": "Domina el arte de la tipografía digital. Aprende a cambiar la fuente de tu biografía, posts y comentarios utilizando un conversor de letras bonitas. Trucos, consejos de diseño y estrategias para ganar seguidores.",

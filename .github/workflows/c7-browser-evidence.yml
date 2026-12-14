@@ -14,10 +14,18 @@ on:
       - recovery/circle-batch-print
       - recovery/query-evidence
       - recovery/outline-font-studio
+      - recovery/small-letters-symbols
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'
       - 'components/ProfileWorkbench.tsx'
+      - 'services/smallLetters.ts'
+      - 'data/symbolCatalog.ts'
+      - 'pages/SmallLettersPage.tsx'
+      - 'pages/SymbolsPage.tsx'
+      - 'components/SpecializedLayout.tsx'
+      - 'services/outlineDesign.ts'
+      - 'components/OutlineStudio.tsx'
       - 'data/bioTemplates.ts'
       - '.github/workflows/c7-browser-evidence.yml'
       - 'scripts/navigation-policy.mjs'
