@@ -15,6 +15,7 @@ on:
       - recovery/query-evidence
       - recovery/outline-font-studio
       - recovery/small-letters-symbols
+      - recovery/aesthetic-elegant
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'
@@ -23,6 +24,8 @@ on:
       - 'data/symbolCatalog.ts'
       - 'pages/SmallLettersPage.tsx'
       - 'pages/SymbolsPage.tsx'
+      - 'pages/StyleComposerPage.tsx'
+      - 'services/styleComposer.ts'
       - 'components/SpecializedLayout.tsx'
       - 'services/outlineDesign.ts'
       - 'components/OutlineStudio.tsx'
