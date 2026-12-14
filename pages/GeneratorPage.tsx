@@ -607,7 +607,6 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
             {['/letras-para-instagram','/letras-para-tiktok','/nicks-para-free-fire'].includes(config.path) && <ProfileWorkbench key={config.path} route={config.path} input={inputText} styles={availableStyles} />}
             {config.path==='/'&&<NameDesignBuilder input={inputText}/>}
             {config.path==='/nicks-para-free-fire'&&<CrownNickBuilder input={inputText}/>}
-            {config.path==='/letras-cursivas'&&<GlyphAlphabet choices={[['script-fine','Cursiva fina'],['script-bold','Cursiva gruesa'],['serif-italic','Serif inclinada']]} title="Abecedario de letras cursivas" />}
             {DESIGN_ROUTES[config.path] && <OutlineStudio key={config.path} route={config.path} input={inputText}/>}
             {config.path === '/letras-para-whatsapp' && <NativeMessageFormat key="whatsapp" text={inputText} />}
             {config.path === '/letras-para-discord' && <details className="lp-profile-workbench"><summary>Editor Markdown para Discord</summary><NativeMessageFormat key="discord" platform="Discord" text={inputText}/></details>}
@@ -795,6 +794,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
 
           </div>
         </div>
+
+        {config.path==='/letras-cursivas'&&<GlyphAlphabet choices={[['script-fine','Cursiva fina'],['script-bold','Cursiva gruesa'],['serif-italic','Serif inclinada']]} title="Abecedario de letras cursivas" />}
 
         {config.path === '/' && <section className="lp-tool-directory" aria-labelledby="tool-directory-title" data-tool-directory="true">
           <h2 id="tool-directory-title">Encuentra la herramienta para tu idea</h2>
