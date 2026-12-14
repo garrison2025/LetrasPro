@@ -102,6 +102,16 @@ export async function auditTools(browser, origin, out) {
           await page.screenshot({path:path.join(out,'workbench-'+route.slice(1)+'.png'),animations:'disabled'});
           await panel.locator('summary').click();
         }
+        if(route==='/'){
+          const names=page.locator('.lp-name-design');await names.locator('summary').click();
+          await names.locator('#name-design-first').fill('María');await names.locator('#name-design-last').fill('Luna Sol');
+          await names.locator('#name-design-format').selectOption('initials');
+          assert.equal(await names.locator('[data-name-result="sans"]').inputValue(),'MLS');
+          await names.locator('#name-design-decoration').selectOption('stars');
+          await copy(names.getByRole('button',{name:'Copiar nombre Original',exact:true}),'★ MLS ★');
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+          await names.locator('summary').click();
+        }
         if(route==='/nicks-para-free-fire'){
           const crownPanel=page.locator('details.lp-profile-workbench').filter({has:page.locator('#crown-nick')});
           await crownPanel.locator('summary').click();
@@ -292,7 +302,19 @@ export async function auditTools(browser, origin, out) {
       await page.locator('#crown-nick').fill('');assert.equal(await page.getByRole('button',{name:'Copiar nick con corona',exact:true}).isDisabled(),true);
       return {clanSuperscript:true,position:true,frame:true,copy:true};
     });
+    await run('/letras-raras','Compare unusual letters and inspect exact Unicode points',async()=>{
+      await page.locator('#rare-text').fill('Luna');
+      const actual=await page.locator('[data-rare-result="bubble"]').inputValue();assert.equal(actual,'Ⓛⓤⓝⓐ');
+      await copy(page.getByRole('button',{name:'Copiar Burbujas',exact:true}),actual);
+      await page.getByRole('button',{name:'Inspeccionar Doble trazo',exact:true}).click();
+      const selected=await page.locator('[data-rare-result="double-struck"]').inputValue();
+      const expected=Array.from(selected,c=>'U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')).join(' ');
+      assert.equal(await page.locator('#rare-codes').inputValue(),expected);
+      await copy(page.getByRole('button',{name:'Copiar códigos Unicode',exact:true}),expected);
+      await page.locator('#rare-text').fill('');assert.equal(await page.getByRole('button',{name:'Copiar códigos Unicode',exact:true}).isDisabled(),true);
+      return {exactCopy:true,unicodeInspection:true,emptyInput:true};
+    });
   }finally{await context.close();}
-  assert.equal(checks.length,27);
+  assert.equal(checks.length,28);
   return checks;
 }

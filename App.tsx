@@ -29,6 +29,7 @@ const SignaturePage = lazy(() => import('./pages/SignaturePage'));
 const CurvedTextPage = lazy(() => import('./pages/CurvedTextPage'));
 const SmallLettersPage = lazy(() => import('./pages/SmallLettersPage'));
 const SymbolsPage = lazy(() => import('./pages/SymbolsPage'));
+const RareLettersPage = lazy(() => import('./pages/RareLettersPage'));
 const StyleComposerPage = lazy(() => import('./pages/StyleComposerPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
@@ -84,6 +85,8 @@ function App({ isStatic = false, helmetContext }: { isStatic?: boolean; helmetCo
 
                     <Route path="/letras-aesthetic" element={<StyleComposerPage key="aesthetic" />} />
                     <Route path="/letras-elegantes" element={<StyleComposerPage key="elegant" elegant />} />
+
+                    <Route path="/letras-raras" element={<RareLettersPage />} />
 
                     {/* Blog Pages */}
                     <Route path="/blog" element={<BlogIndexPage />} />

@@ -17,11 +17,14 @@ on:
       - recovery/small-letters-symbols
       - recovery/aesthetic-elegant
       - recovery/crown-nicks
+      - recovery/rare-name-design
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'
       - 'components/ProfileWorkbench.tsx'
       - 'components/CrownNickBuilder.tsx'
+      - 'components/NameDesignBuilder.tsx'
+      - 'pages/RareLettersPage.tsx'
       - 'services/smallLetters.ts'
       - 'data/symbolCatalog.ts'
       - 'pages/SmallLettersPage.tsx'
