@@ -286,3 +286,16 @@ button:focus-visible, a:focus-visible {
  .lp-copy-button { min-height:44px; }
 }
 @media(prefers-reduced-motion:reduce){.lp-font-card,.lp-copy-button,.lp-brand-logo { transition:none!important; transform:none!important; }}
+
+.lp-native-format,.lp-nick-frames { border:1px solid var(--lp-line); border-radius:8px; padding:11px; margin:10px 0; color:var(--lp-ink); background:var(--lp-paper); }
+.lp-native-format h3 { font-size:14px; font-weight:700; }
+.lp-native-format p { font-size:11px; line-height:1.5; color:var(--lp-muted); margin:5px 0; }
+.lp-native-format a { text-decoration:underline; }
+.lp-native-format [role=group],.lp-nick-frames { display:flex; flex-wrap:wrap; gap:6px; }
+.lp-nick-frames > span { flex-basis:100%; font-size:12px; font-weight:650; }
+.lp-native-format button,.lp-nick-frames button { min-height:40px; border:1px solid var(--lp-line); border-radius:6px; padding:6px 9px; font-size:12px; }
+.lp-native-format button[aria-pressed=true],.lp-nick-frames button[aria-pressed=true] { background:var(--lp-wine); color:#fff4df; border-color:var(--lp-wine); }
+.lp-native-format label { display:block; font-size:11px; margin:8px 0 4px; }
+.lp-native-format textarea { width:100%; border:1px solid var(--lp-line); border-radius:6px; background:var(--lp-card); color:var(--lp-ink); padding:7px; font-size:13px; }
+.lp-native-format .lp-native-copy { width:100%; color:#fff4df; background:#376653; font-weight:700; margin:5px 0; }
+.lp-native-format button:disabled { opacity:.5; cursor:not-allowed; }

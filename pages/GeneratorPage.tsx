@@ -13,6 +13,7 @@ import FontCard, { FontCardIcons, ViewMode } from '../components/FontCard';
 import HistoryBar from '../components/HistoryBar';
 import CommentsSection from '../components/CommentsSection';
 import Toast from '../components/Toast';
+import NativeMessageFormat from '../components/NativeMessageFormat';
 import { Trash2, Search, LayoutList, Instagram, Wand2, Star, ShieldCheck, AlertCircle, Info, Hash, Type, MessageCircle, Zap, Palette, Smartphone, Check, ChevronDown, Eye, PenTool, Moon, Gamepad2, List, TrendingUp, Bold, Layers, Home, ChevronRight, ArrowUp, Skull, Crosshair, CheckCircle, MessageSquare, User, DownloadCloud, Users, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 import { useDebounce } from '../hooks/useDebounce';
 import contentDates from '../data/contentDates.json';
@@ -567,6 +568,14 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               <div className="lp-platform-sample" aria-label="Composición de muestra">{inputText ? sampleOutput : platform.example}</div>
               <p className="lp-platform-count">{inputText ? splitCharacters(sampleOutput).length : 0} caracteres visibles en la composición base</p>
               <p>{platform.hint} Los estilos convertidos pueden tener otra longitud.</p>
+            </div>}
+            {config.path === '/letras-para-whatsapp' && <NativeMessageFormat text={inputText} />}
+            {config.path === '/nicks-para-free-fire' && <div className="lp-nick-frames" role="group" aria-label="Marcos rápidos para nick">
+              <span>Marcos rápidos para tu nick</span>
+              {['none','wings-1','stars','sword'].map(id => {
+                const frame = DECORATORS.find(item => item.id === id)!;
+                return <button type="button" key={id} aria-pressed={activeDecorator === id} aria-label={frame.name} onClick={() => setDecoration({path:config.path,id})}>{frame.prefix}Aa{frame.suffix}</button>;
+              })}
             </div>}
             <div className="lp-decoration-panel">
               <label htmlFor="lp-decoration">Marco de símbolos</label>

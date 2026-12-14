@@ -47,7 +47,7 @@ try {
         item.overflow=await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth));
         item.errors=[...errors];
         item.logoDecoded=await page.locator('.lp-brand-logo').first().evaluate(img=>img.complete&&img.naturalWidth>0);
-        item.firstResultTop=await page.locator('.lp-font-card').first().evaluate(el=>Math.round(el.getBoundingClientRect().top)).catch(()=>null);
+        item.firstResultTop=await page.evaluate(()=>{const el=document.querySelector('.lp-font-card');return el?Math.round(el.getBoundingClientRect().top):null;});
         item.pass=item.status===200&&item.h1===1&&item.overflow<=1&&!item.errors.length&&item.logoDecoded;
         if((screenshotRoutes.has(route)||!item.pass)&&viewport.width!==320) {
           const filename=(route==='/'?'home':route.slice(1).replaceAll('/','-'))+'-'+viewport.width+'.png';
