@@ -6,7 +6,7 @@ const PrivacyPage: React.FC = () => {
 const canonicalUrl = "https://conversordeletrasbonitas.org/politica-de-privacidad";
 
   return (
-    <div className="pt-16 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="lp-info pt-16 pb-20 px-4 sm:px-6 lg:px-8">
       <Helmet>
         <title>Política de Privacidad - Conversor de Letras Bonitas</title>
         <meta name="description" content="Política de privacidad de ConversorDeLetrasBonitas.org. Descubre cómo protegemos tus datos y respetamos tu privacidad al usar nuestra herramienta." />

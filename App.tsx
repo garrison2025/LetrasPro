@@ -37,7 +37,7 @@ function App({ isStatic = false, helmetContext }: { isStatic?: boolean; helmetCo
         <AppRouter>
           <SiteIdentity />
           <ErrorBoundary>
-            <div className="flex flex-col min-h-screen font-sans relative dark:bg-slate-900 transition-colors duration-300">
+            <div className="lp-site flex flex-col min-h-screen font-sans relative dark:bg-slate-900 transition-colors duration-300">
               <div aria-hidden="true" className="site-ambient-background fixed inset-0 -z-10 pointer-events-none" />
 
               <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-slate-900 focus:p-3 focus:rounded-xl">Saltar al contenido</a>

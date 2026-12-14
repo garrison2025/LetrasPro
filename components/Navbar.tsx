@@ -119,10 +119,10 @@ const Navbar: React.FC = () => {
           
           <div className="flex items-center">
             <RouterNavLink to="/" className="flex-shrink-0 flex items-center gap-2 group" onClick={() => setIsOpen(false)} aria-label="Ir a la página de inicio">
-              <div className="bg-gradient-to-tr from-primary-600 to-secondary-500 text-white p-1.5 lg:p-2 rounded-xl shadow-lg shadow-primary-500/30 group-hover:scale-105 transition-transform duration-300">
-                <Sparkles size={20} strokeWidth={2.5} className="fill-white/20 lg:w-[22px] lg:h-[22px]" />
+              <div className="lp-brand-mark bg-gradient-to-tr from-primary-600 to-secondary-500 text-white p-1.5 lg:p-2 rounded-xl shadow-lg shadow-primary-500/30 group-hover:scale-105 transition-transform duration-300">
+                <span aria-hidden="true">L</span>
               </div>
-              <span className="font-display font-bold text-xl lg:text-2xl tracking-tight text-slate-800 dark:text-white">
+              <span className="lp-brand-word font-display font-bold text-xl lg:text-2xl tracking-tight text-slate-800 dark:text-white">
                 Letras<span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-500">Pro</span>
               </span>
             </RouterNavLink>

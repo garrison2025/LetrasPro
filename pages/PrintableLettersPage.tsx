@@ -39,7 +39,7 @@ export default function PrintableLettersPage() {
     finally { setBusy(false); }
   };
 
-  return <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 text-slate-900 dark:text-white">
+  return <div className="lp-tool lp-tool-print max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 text-slate-900 dark:text-white">
     <Helmet>
       <title>Moldes de Letras para Imprimir Gratis A-Z y Nombres | LetrasPro</title>
       <meta name="description" content="Crea moldes de letras para imprimir gratis. Elige letras grandes A-Z, números o tu nombre, con contorno para recortar y descarga SVG, PNG o imprime en A4." />
@@ -47,10 +47,11 @@ export default function PrintableLettersPage() {
     </Helmet>
     <div className="mb-8">
       <p className="text-violet-700 dark:text-violet-300 font-bold text-sm mb-2">Imprimibles • Gratis y sin registro</p>
-      <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Moldes de Letras para Imprimir</h1>
+      <div className="lp-section-index">TALLER / 01 · LETRASPRO</div>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Moldes de Letras para Imprimir</h1>
       <p className="text-lg text-slate-700 dark:text-slate-300 max-w-3xl">Crea un molde de una letra, un número o una palabra personalizada. Elige el contorno hueco para recortar, calcar o colorear y descarga el archivo sin marcas de agua.</p>
     </div>
-    <div className="google-anno-skip grid lg:grid-cols-[350px_minmax(0,1fr)] gap-6 items-start">
+    <div className="google-anno-skip lp-tool-workbench grid lg:grid-cols-[350px_minmax(0,1fr)] gap-6 items-start">
       <section aria-label="Personaliza el molde" className="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
         <div>
           <label htmlFor="molde-mode" className="block mb-2 text-sm font-bold">Tipo de molde</label>

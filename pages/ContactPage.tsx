@@ -10,7 +10,7 @@ const ContactPage: React.FC = () => {
   const canonicalUrl = "https://conversordeletrasbonitas.org/contacto";
 
   return (
-    <div className="pt-20 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="lp-info pt-20 pb-20 px-4 sm:px-6 lg:px-8">
       <Helmet>
         <title>Contacto - Conversor de Letras Bonitas</title>
         <meta name="description" content="Ponte en contacto con el equipo de ConversorDeLetrasBonitas.org. Envíanos tus dudas, sugerencias o reportes de errores." />

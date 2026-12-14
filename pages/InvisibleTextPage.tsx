@@ -6,6 +6,7 @@ import { useClipboard } from '../hooks/useClipboard';
 
 const InvisibleTextPage: React.FC = () => {
   const [manualCharacter, setManualCharacter] = useState<string | null>(null);
+  const [quantity, setQuantity] = useState(1);
   const { copy, toastProps } = useClipboard("¡Copiado al portapapeles!");
 
   // U+3164 is the Hangul Filler, most popular for games
@@ -13,12 +14,13 @@ const InvisibleTextPage: React.FC = () => {
   // U+2800 is Braille Pattern Blank (works in some games)
 
   const handleCopy = (char: string) => {
-    setManualCharacter(char);
-    void copy(char);
+    const output = char.repeat(quantity);
+    setManualCharacter(output);
+    void copy(output);
   };
 
   return (
-    <div className="pt-20 pb-20 px-4 sm:px-6 lg:px-8 dark:bg-slate-900 min-h-screen">
+    <div className="lp-tool lp-tool-invisible pt-20 pb-20 px-4 sm:px-6 lg:px-8 dark:bg-slate-900 min-h-screen">
       <Helmet>
         <title>Texto Invisible para Copiar (WhatsApp y Free Fire) - LetrasPro</title>
         <meta name="description" content="Generador de texto invisible y caracteres en blanco. Copia y pega espacios vacíos para WhatsApp, Free Fire, Instagram y Among Us." />
@@ -30,6 +32,7 @@ const InvisibleTextPage: React.FC = () => {
           <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300 px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wide mb-6">
             <EyeOff size={16} /> Carácter Oculto
           </div>
+          <div className="lp-section-index">LABORATORIO / 03 · LETRASPRO</div>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">
             Texto Invisible
           </h1>
@@ -38,7 +41,8 @@ const InvisibleTextPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="google-anno-skip grid md:grid-cols-2 gap-8">
+        <div className="lp-quantity-control"><label htmlFor="invisible-quantity">Cantidad de caracteres</label><input id="invisible-quantity" type="number" min={1} max={100} value={quantity} onChange={event => setQuantity(Math.max(1, Math.min(100, Math.floor(Number(event.target.value) || 1))))} /><p>Se copiarán {quantity} {quantity === 1 ? "carácter" : "caracteres"}. Comprueba si el campo de destino los acepta.</p></div>
+        <div className="google-anno-skip lp-tool-workbench grid md:grid-cols-2 gap-8">
           
           {/* Main Card */}
           <div className="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl text-center">

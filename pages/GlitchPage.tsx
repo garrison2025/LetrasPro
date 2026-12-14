@@ -29,7 +29,7 @@ const GlitchPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-20 pb-20 px-4 sm:px-6 lg:px-8 bg-slate-950 min-h-screen text-white selection:bg-red-500 selection:text-white">
+    <div className="lp-tool lp-tool-glitch pt-20 pb-20 px-4 sm:px-6 lg:px-8 bg-slate-950 min-h-screen text-white selection:bg-red-500 selection:text-white">
       <Helmet>
         <title>Generador de Texto Glitch y Zalgo (Maldito) - LetrasPro</title>
         <meta name="description" content="Crea texto distorsionado, glitch y estilo Zalgo. Perfecto para nicks de terror, Halloween y comentarios creepy." />
@@ -41,6 +41,7 @@ const GlitchPage: React.FC = () => {
           <div className="inline-flex items-center gap-2 bg-red-900/30 text-red-400 border border-red-500/30 px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wide mb-6">
             <AlertTriangle size={16} /> Modo Terror
           </div>
+          <div className="lp-section-index">LABORATORIO / 02 · LETRASPRO</div>
           <h1 className="font-display text-4xl sm:text-6xl font-extrabold text-white mb-6 tracking-tight" style={{ textShadow: '2px 0 red, -2px 0 cyan' }}>
             Texto Glitch / Zalgo
           </h1>
@@ -49,7 +50,7 @@ const GlitchPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="google-anno-skip grid md:grid-cols-12 gap-8">
+        <div className="google-anno-skip lp-tool-workbench grid md:grid-cols-12 gap-8">
           
           {/* Controls */}
           <div className="md:col-span-5 space-y-8 bg-slate-900/50 p-6 rounded-3xl border border-slate-800">

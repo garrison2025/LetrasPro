@@ -47,7 +47,7 @@ const RepeaterPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-20 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="lp-tool lp-tool-repeat pt-20 pb-20 px-4 sm:px-6 lg:px-8">
       <Helmet>
         <title>Repetidor de Textos para WhatsApp y Bromas - LetrasPro</title>
         <meta name="description" content="Repite un texto 100 o 1000 veces con un solo clic. Herramienta gratuita para WhatsApp, patrones decorativos y pruebas de diseño con separadores." />
@@ -59,6 +59,7 @@ const RepeaterPage: React.FC = () => {
           <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wide mb-6">
             <Repeat size={16} /> Herramienta Viral
           </div>
+          <div className="lp-section-index">LABORATORIO / 01 · LETRASPRO</div>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">
             Repetidor de Textos
           </h1>
@@ -67,7 +68,7 @@ const RepeaterPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="google-anno-skip grid md:grid-cols-2 gap-8">
+        <div className="google-anno-skip lp-tool-workbench grid md:grid-cols-2 gap-8">
           {/* Controls */}
           <div className="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm h-fit">
             <div className="space-y-6">

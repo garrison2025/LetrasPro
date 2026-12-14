@@ -207,15 +207,11 @@ const FontCard: React.FC<FontCardProps> = ({
              <div className="w-full h-full rounded-full bg-slate-200 dark:bg-slate-700"></div>
            </div>
          </div>
-         <div className="flex-1 flex justify-between text-slate-900 dark:text-white px-2">
-           <div className="text-center"><div className="font-black text-lg tracking-tighter">142</div><div className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Posts</div></div>
-           <div className="text-center"><div className="font-black text-lg tracking-tighter">12k</div><div className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Fans</div></div>
-           <div className="text-center"><div className="font-black text-lg tracking-tighter">450</div><div className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Follow</div></div>
-         </div>
+         <div className="flex-1 text-sm text-slate-700 dark:text-slate-200">Vista de ejemplo · Sin conexión a Instagram</div>
        </div>
        <div className="space-y-1">
-         <div className="font-black text-sm text-slate-900 dark:text-white">Perfil Profesional</div>
-         <div className="text-slate-500 dark:text-slate-400 text-[11px] mb-3 font-bold">Digital Creator / Influencer</div>
+         <div className="font-black text-sm text-slate-900 dark:text-white">Perfil de ejemplo</div>
+         <div className="text-slate-500 dark:text-slate-400 text-[11px] mb-3 font-bold">Biografía de muestra</div>
          {/* Accessibility: Hide visual text, expose readable text via aria-label */}
          <div 
            role="img"
@@ -249,7 +245,7 @@ const FontCard: React.FC<FontCardProps> = ({
 
   return (
     <article 
-      className={`group relative bg-white dark:bg-slate-800 rounded-[2.5rem] border transition-all duration-300 cursor-pointer overflow-hidden content-visibility-auto contain-content ${
+      className={`lp-font-card group relative bg-white dark:bg-slate-800 rounded-[2.5rem] border transition-all duration-300 cursor-pointer overflow-hidden content-visibility-auto contain-content ${
         justCopied
           ? 'border-green-500 ring-4 ring-green-100 dark:ring-green-900/40 shadow-xl scale-[1.02] bg-green-50/10' 
           : isFavorite 
@@ -264,8 +260,8 @@ const FontCard: React.FC<FontCardProps> = ({
       {/* Semantic Heading for SEO Structure - Visually Hidden */}
       <h3 className="sr-only">Estilo {font.name}</h3>
 
-      <div className="p-6 md:p-8 relative z-10">
-        <div className="flex justify-between items-start mb-4 md:mb-6">
+      <div className="lp-font-card-inner p-6 md:p-8 relative z-10">
+        <div className="lp-font-card-head flex justify-between items-start mb-4 md:mb-6">
            <div className="flex flex-wrap items-center gap-2">
              <span className="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 uppercase tracking-[0.2em] shadow-sm">
                {font.name}
@@ -308,9 +304,9 @@ const FontCard: React.FC<FontCardProps> = ({
              </button>
              <button type="button" onClick={event => { event.stopPropagation(); void handleCopy(); }}
                aria-label={`Copiar estilo de letra ${font.name}`}
-               className={`p-2 md:p-3 rounded-xl md:rounded-2xl transition-all ${justCopied ? 'text-green-700 bg-green-50 dark:text-green-400 dark:bg-green-900/30 scale-125 shadow-xl' : 'text-slate-600 dark:text-slate-300'}`}
+               className={`lp-copy-button p-2 md:p-3 rounded-xl md:rounded-2xl transition-all ${justCopied ? 'text-green-700 bg-green-50 dark:text-green-400 dark:bg-green-900/30 scale-125 shadow-xl' : 'text-slate-600 dark:text-slate-300'}`}
              >
-               <CardActionIcon name={justCopied ? 'check' : 'copy'} />
+               <CardActionIcon name={justCopied ? 'check' : 'copy'} /><span>{justCopied ? 'Copiado' : 'Copiar'}</span>
              </button>
            </div>
         </div>
@@ -338,7 +334,7 @@ const FontCard: React.FC<FontCardProps> = ({
                <p 
                  role="img" 
                  aria-label={originalText}
-                 className="text-2xl sm:text-4xl text-slate-900 dark:text-slate-100 break-words font-black leading-tight tracking-tighter"
+                 className="lp-font-sample text-2xl sm:text-4xl text-slate-900 dark:text-slate-100 break-words font-black leading-tight tracking-tighter"
                >
                  {renderTextContent()}
                </p>

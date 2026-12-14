@@ -3,9 +3,10 @@ import { useLocation, Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { PageConfig, TextCase, FontStyle } from '../types';
 import { FONTS, convertText, getDisplaySegments } from '../services/fontMaps';
-import { applyDecoration } from '../services/decorators';
+import { applyDecoration, DECORATORS } from '../services/decorators';
 import { BIO_TEMPLATES } from '../data/bioTemplates';
 import { USAGE_GUIDES } from '../data/usageGuides';
+import { TOOL_DIRECTORY } from '../data/toolDirectory';
 import { GENERATOR_ANSWERS } from '../data/generatorAnswers';
 import { EDITORIAL_ID, EDITORIAL_NAME, ORGANIZATION_ID, UNICODE_FONT_FAQ, WEBSITE_ID } from '../data/siteIdentity';
 import FontCard, { FontCardIcons, ViewMode } from '../components/FontCard';
@@ -31,16 +32,24 @@ const RELATED_ARTICLES: Record<string, { slug: string; label: string }> = {
   '/letras-tatuajes': { slug: 'letras-para-tatuajes-guia-estilos-goticos-cursivos', label: 'cómo elegir letras góticas, cursivas o chicanas para un tatuaje' },
   '/nicks-para-free-fire': { slug: 'mejores-nicks-free-fire-pubg-graffiti', label: 'cómo preparar un nick de Free Fire con símbolos y letras graffiti' },
 };
+const PLATFORM_WORKFLOWS: Record<string, { label: string; hint: string; example: string }> = {
+  '/nicks-para-free-fire': { label: 'Vista de nick', hint: 'Comprueba el nombre en el juego antes de confirmar. Esta muestra no verifica disponibilidad ni aceptación.', example: 'Luna' },
+  '/letras-para-instagram': { label: 'Vista de biografía', hint: 'Referencia de 150 caracteres para la biografía. Comprueba el resultado convertido en Instagram; no es el nombre de usuario.', example: 'María · Diseño' },
+  '/letras-para-tiktok': { label: 'Vista de nombre visible', hint: 'El identificador tiene reglas distintas. Prueba el texto en el perfil real.', example: 'Luna · Arte' },
+  '/letras-para-whatsapp': { label: 'Vista de mensaje', hint: 'Los caracteres Unicode no equivalen al formato nativo de WhatsApp.', example: '¡Hola, Ana!' },
+  '/letras-para-discord': { label: 'Vista de apodo', hint: 'Revisa las reglas del servidor y la legibilidad en el chat.', example: 'Luna · Equipo' },
+  '/letras-facebook': { label: 'Vista de publicación', hint: 'Conserva los datos importantes en texto normal y revisa el borrador.', example: 'Hola, comunidad' },
+};
 const TATTOO_SEPARATORS = [' · ', ' / ', ' — '];
 
 const QUICK_SYMBOLS = ['★', '✨', '⚡', '꧁', '꧂', '❤', '☠', '⚔', '✿', '❣', 'ღ', '♕', '➳', '➤', '•', '░', '【', '】'];
 
 // Keep each font's conversion when the list is reordered or extended.
-const FontPreview = React.memo(({ font, originalText, ...props }: Omit<React.ComponentProps<typeof FontCard>, 'rawText' | 'displaySegments'>) => {
+const FontPreview = React.memo(({ font, originalText, decoratorId, ...props }: Omit<React.ComponentProps<typeof FontCard>, 'rawText' | 'displaySegments'> & { decoratorId: string }) => {
   const preview = useMemo(() => {
-    const rawText = applyDecoration(convertText(originalText, font.map, font.category === 'vaporwave'), 'none');
+    const rawText = applyDecoration(convertText(originalText, font.map, font.category === 'vaporwave'), decoratorId);
     return { rawText, displaySegments: getDisplaySegments(rawText, font.map) };
-  }, [font, originalText]);
+  }, [font, originalText, decoratorId]);
   return <FontCard font={font} originalText={originalText} {...preview} {...props} />;
 });
 
@@ -86,7 +95,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
   }, []);
 
   const [viewMode, setViewMode] = useState<ViewMode>('list');
-  const activeDecorator = 'none';
+  const [decoration, setDecoration] = useState({ path: config.path, id: 'none' });
+  const activeDecorator = decoration.path === config.path ? decoration.id : 'none';
   const [visibleCount, setVisibleCount] = useState(INITIAL_STYLE_COUNT);
   const [showToast, setShowToast] = useState(false);
   
@@ -192,6 +202,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
     setVisibleCount(INITIAL_STYLE_COUNT);
     setActiveTone('Todos');
     setShowFavoritesOnly(false);
+    setDecoration({ path: config.path, id: 'none' });
+    setViewMode('list');
     setRatingSaved(true);
     const storedRating = Number(readStorage(`rating_${config.path}`));
     if (Number.isInteger(storedRating) && storedRating >= 1 && storedRating <= 5) {
@@ -369,6 +381,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
   // Each memoized preview can yield to typing while React renders the new text.
   const previewText = useDeferredValue(transformedPreview);
   const hasMore = visibleCount < filteredFonts.length;
+  const platform = PLATFORM_WORKFLOWS[config.path];
+  const sampleOutput = useMemo(() => applyDecoration(transformedPreview, activeDecorator), [transformedPreview, activeDecorator]);
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
@@ -466,7 +480,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
         </div>
       </div>
 
-      <div className="google-anno-skip pt-6 md:pt-12 pb-8 md:pb-20 px-4 text-center">
+      <div className="lp-generator-hero google-anno-skip pt-6 md:pt-12 pb-8 md:pb-20 px-4 text-center">
         <nav className="flex justify-center items-center gap-2 text-xs md:text-sm text-slate-600 dark:text-slate-300 mb-3 md:mb-6" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-primary-600 transition-colors flex items-center gap-1 font-medium">
             <Home size={12} /> Inicio
@@ -485,10 +499,14 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto w-full px-4 -mt-4 md:-mt-10 relative z-20">
+      <div className="lp-generator-shell max-w-6xl mx-auto w-full px-4 -mt-4 md:-mt-10 relative z-20">
+        <div className="lp-workspace" data-tool={config.path}>
+          <div className="lp-editor-column">
         
-        <div ref={inputContainerRef} className="google-anno-skip bg-white dark:bg-slate-800 rounded-[2rem] md:rounded-[2.5rem] shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden mb-6 md:mb-8">
-          <div className="p-5 md:p-8">
+        <div ref={inputContainerRef} className="lp-editor google-anno-skip bg-white dark:bg-slate-800 rounded-[2rem] md:rounded-[2.5rem] shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden mb-6 md:mb-8">
+          <div className="lp-editor-inner p-5 md:p-8">
+            <div className="lp-editor-kicker">ESTUDIO DE LETRAS <span>● En directo</span></div>
+            <div className="lp-editor-heading">Tu texto, tu estilo.</div>
             <div className="flex flex-wrap justify-between items-center mb-4 md:mb-6 gap-3">
               <div className="hidden sm:flex gap-2 items-center text-[10px] font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest bg-slate-50 dark:bg-slate-900/50 px-3 py-1.5 rounded-full">
                 <Type size={14} /> Panel
@@ -540,8 +558,21 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               onChange={(e) => setInputText(truncateText(e.target.value))}
               placeholder="Escribe aquí..."
               // Keep the placeholder readable in both themes.
-              className="w-full text-3xl sm:text-5xl font-black bg-transparent border-none focus:ring-0 placeholder:text-slate-600 dark:placeholder:text-slate-400 dark:text-white min-h-[100px] md:min-h-[140px] resize-none leading-tight py-2"
+              className="lp-text-entry w-full text-3xl sm:text-5xl font-black bg-transparent border-none focus:ring-0 placeholder:text-slate-600 dark:placeholder:text-slate-400 dark:text-white min-h-[100px] md:min-h-[140px] resize-none leading-tight py-2"
             />
+            {platform && <div className="lp-platform-preview" data-platform={config.path}>
+              <div className="lp-platform-meta"><span>{platform.label}</span><button type="button" onClick={() => setInputText(platform.example)}>Probar ejemplo</button></div>
+              <div className="lp-platform-sample" aria-label="Composición de muestra">{inputText ? sampleOutput : platform.example}</div>
+              <p className="lp-platform-count">{inputText ? splitCharacters(sampleOutput).length : 0} caracteres visibles en la composición base</p>
+              <p>{platform.hint} Los estilos convertidos pueden tener otra longitud.</p>
+            </div>}
+            <div className="lp-decoration-panel">
+              <label htmlFor="lp-decoration">Marco de símbolos</label>
+              <select id="lp-decoration" value={activeDecorator} onChange={event => setDecoration({ path: config.path, id: event.target.value })}>
+                {DECORATORS.map(item => <option key={item.id} value={item.id}>{item.name}{item.id === 'none' ? '' : ` · ${item.prefix}Aa${item.suffix}`}</option>)}
+              </select>
+              <p>El marco se aplica a la vista previa, al texto copiado y a la imagen descargada.</p>
+            </div>
             {isTattooPhrase && <div className="mt-3 flex flex-wrap items-center gap-2">
               <button type="button" onClick={splitTattooPhrase} disabled={!phraseBreak}
                 className="rounded-lg bg-primary-50 px-3 py-2 text-sm font-semibold text-primary-700 disabled:opacity-60 dark:bg-slate-900 dark:text-primary-300">
@@ -598,7 +629,23 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
             </div>
           </div>
           
-          <div className="bg-slate-50/50 dark:bg-slate-900/30 p-4 md:p-5 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row gap-3 md:gap-4 items-stretch sm:items-center">
+
+        </div>
+
+        {Object.values(storageFailures).some(Boolean) && <p role="status" className="mb-4 text-sm text-amber-700 dark:text-amber-300">No se pudieron guardar algunos cambios. Están disponibles solo durante esta sesión.</p>}
+        <details className="mb-6 text-sm text-slate-600 dark:text-slate-300">
+          <summary className="cursor-pointer font-bold">Datos guardados en este navegador</summary>
+          <p className="my-3">El texto, los favoritos y el historial se guardan en este dispositivo si el navegador lo permite. No se envían al sitio.</p>
+          <button type="button" onClick={() => setInputText('')} className="mr-4 underline">Borrar texto guardado</button>
+          <button type="button" onClick={() => setFavorites([])} className="mr-4 underline">Borrar favoritos</button>
+          <button type="button" onClick={() => { setHasRated(false); setUserRating(0); setRatingSaved(writeStorage(`rating_${config.path}`, '')); }} className="underline">Borrar valoración de esta página</button>
+        </details>
+        <HistoryBar history={history} onClear={() => setHistory([])} />
+          </div>
+          <div className="lp-gallery">
+          <div className="lp-gallery-kicker">CATÁLOGO DE ESTILOS · LETRASPRO</div>
+          <div className="lp-gallery-heading">Encuentra tu próxima letra.</div>
+          <div className="lp-filterbar bg-slate-50/50 dark:bg-slate-900/30 p-4 md:p-5 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row gap-3 md:gap-4 items-stretch sm:items-center">
              <div className="relative flex-grow">
                 {/* INCREASED CONTRAST: text-slate-500 */}
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" size={16} />
@@ -635,7 +682,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
                 </div>
              </div>
           </div>
-          {config.path === '/' && <div className="border-t border-slate-100 dark:border-slate-700 px-4 py-3 md:px-5 flex flex-wrap items-center gap-2">
+          {config.path === '/' && <div className="lp-quick-filters border-t border-slate-100 dark:border-slate-700 px-4 py-3 md:px-5 flex flex-wrap items-center gap-2">
             <div role="group" aria-label="Estilos rápidos" className="flex flex-wrap gap-2">
               {['Cursivas', 'Góticas', 'Negritas'].map(style => {
                 const selected = searchQuery.trim().toLowerCase() === style.toLowerCase();
@@ -652,19 +699,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               <Star size={14} aria-hidden="true" /> Solo favoritos
             </button>
           </div>}
-        </div>
-
-        {Object.values(storageFailures).some(Boolean) && <p role="status" className="mb-4 text-sm text-amber-700 dark:text-amber-300">No se pudieron guardar algunos cambios. Están disponibles solo durante esta sesión.</p>}
-        <details className="mb-6 text-sm text-slate-600 dark:text-slate-300">
-          <summary className="cursor-pointer font-bold">Datos guardados en este navegador</summary>
-          <p className="my-3">El texto, los favoritos y el historial se guardan en este dispositivo si el navegador lo permite. No se envían al sitio.</p>
-          <button type="button" onClick={() => setInputText('')} className="mr-4 underline">Borrar texto guardado</button>
-          <button type="button" onClick={() => setFavorites([])} className="mr-4 underline">Borrar favoritos</button>
-          <button type="button" onClick={() => { setHasRated(false); setUserRating(0); setRatingSaved(writeStorage(`rating_${config.path}`, '')); }} className="underline">Borrar valoración de esta página</button>
-        </details>
-        <HistoryBar history={history} onClear={() => setHistory([])} />
-
-        <div className="google-anno-skip min-h-[600px]">
+        <div className="google-anno-skip lp-results min-h-[600px]">
           <FontCardIcons />
           {/* ACCESSIBILITY FIX: Hidden H2 to fix heading hierarchy structure (H1 -> H2 -> H3) */}
           <h2 className="sr-only">Resultados de estilos</h2>
@@ -674,13 +709,14 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
             <p className="text-slate-700 dark:text-slate-200 mb-4">{showFavoritesOnly && favorites.length === 0 ? 'Aún no tienes favoritos. Pulsa la estrella de un estilo para guardarlo en este navegador.' : 'No hay estilos que coincidan con esta búsqueda y filtro.'}</p>
             <button type="button" onClick={() => { updateSearchQuery(''); setActiveTone('Todos'); setShowFavoritesOnly(false); }} className="px-5 py-3 rounded-xl bg-primary-600 text-white font-bold">Restablecer filtros</button>
           </div>}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+          <div className="lp-font-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
             {visibleFonts.map(font => {
               return (
                 <FontPreview
                   key={font.id}
                   font={font}
                   originalText={previewText} // Pass readable text for accessibility
+                  decoratorId={activeDecorator}
                   isFavorite={favorites.includes(font.id)}
                   viewMode={viewMode}
                   onToggleFavorite={toggleFavorite}
@@ -702,6 +738,19 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
             </button>
           </div>
         )}
+
+          </div>
+        </div>
+
+        {config.path === '/' && <section className="lp-tool-directory" aria-labelledby="tool-directory-title" data-tool-directory="true">
+          <h2 id="tool-directory-title">Encuentra la herramienta para tu idea</h2>
+          <p>Elige según el resultado que necesitas: texto para copiar, una composición gráfica o un archivo para imprimir.</p>
+          <div className="lp-directory-grid">{TOOL_DIRECTORY.map(group => <section key={group.title}>
+            <h3>{group.title}</h3>
+            <ul>{group.items.map(item => <li key={item.path}><Link to={item.path}><span>{item.label}</span><small>{item.description}</small><ArrowRight size={14} aria-hidden="true" /></Link></li>)}</ul>
+          </section>)}</div>
+          <Link className="lp-directory-blog" to="/blog">Guías y ejemplos del blog <ArrowRight size={15} aria-hidden="true" /></Link>
+        </section>}
 
         {/* SEO & UX: Internal Linking Mesh & Interactive Rating */}
         <div className="mt-24 space-y-20 animate-fade-in">

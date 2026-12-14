@@ -8,7 +8,7 @@ const BlogIndexPage: React.FC = () => {
 const canonicalUrl = "https://conversordeletrasbonitas.org/blog";
 
   return (
-    <div className="pt-20 pb-24 px-4 sm:px-6 lg:px-8 bg-slate-50 min-h-screen dark:bg-slate-900">
+    <div className="lp-blog pt-20 pb-24 px-4 sm:px-6 lg:px-8 bg-slate-50 min-h-screen dark:bg-slate-900">
       <Helmet>
         <title>Blog de Tipografía y Redes Sociales - Conversor de Letras Bonitas</title>
         <meta name="description" content="Aprende trucos para destacar en Instagram, ideas para tatuajes y guías de tipografía en nuestro blog oficial." />
@@ -31,12 +31,13 @@ const canonicalUrl = "https://conversordeletrasbonitas.org/blog";
         </div>
 
         {/* Blog Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {BLOG_POSTS.map((post) => (
+        <div className="lp-blog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {BLOG_POSTS.map((post, index) => (
             <article 
               key={post.id} 
-              className="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group dark:border-slate-700 dark:bg-slate-800"
+              className="lp-blog-card bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group dark:border-slate-700 dark:bg-slate-800"
             >
+              <div className="lp-blog-cover" aria-hidden="true"><span className="lp-blog-cover-index">LETRASPRO · {String(index + 1).padStart(2, "0")}</span><span className="lp-blog-glyph">{["Aa", "𝓐", "꧁A꧂", "Aa", "A&", "Ab"][index % 6]}</span><span className="lp-blog-cover-label">DISEÑO / TIPOGRAFÍA</span></div>
               <div className="p-8 flex-grow">
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-4">

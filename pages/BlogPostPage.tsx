@@ -101,7 +101,7 @@ if (!post) {
   };
 
   return (
-    <article className="pt-24 pb-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-900 min-h-screen font-sans transition-colors duration-300">
+    <article className="lp-article pt-24 pb-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-900 min-h-screen font-sans transition-colors duration-300">
       <Helmet>
         <title>{post.title} - Blog LetrasPro</title>
         <meta name="description" content={post.excerpt} />
