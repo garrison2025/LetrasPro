@@ -372,7 +372,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <h2>8. Plan de Acción de 30 Días para Revisar tus Publicaciones</h2>
       <p>La teoría sin acción no produce resultados. Para facilitarte el camino hacia el éxito, hemos estructurado un detallado calendario de contenidos de 30 días para que comiences a fusionar Canva y LetrasPro de inmediato en tu perfil:</p>
 
-      <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-800 my-6">
+      <div class="lp-article-table" role="region" tabindex="0" aria-label="Tabla de comparación, desplazamiento horizontal"><table class="min-w-full divide-y divide-gray-200 dark:divide-gray-800 my-6">
         <thead>
           <tr class="bg-gray-100 dark:bg-gray-800">
             <th class="px-4 py-3 text-left text-xs font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">Fase</th>
@@ -402,7 +402,7 @@ export const BLOG_POSTS: BlogPost[] = [
             <td class="px-4 py-4 text-sm text-gray-500 dark:text-gray-400">Analiza tus métricas de Instagram. ¿Cuáles publicaciones tuvieron más "Guardados" y "Compartidos"? Replica los patrones de diseño en Canva que mejor funcionaron y sigue experimentando con variaciones tipográficas sutiles.</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2>9. Accesibilidad y Buenas Prácticas: Los límites del diseño</h2>
       <p>Aunque un conversor de letras bonitas es una herramienta con un potencial creativo sin límites, un gran de diseño requiere técnica y sentido común. Para que el diseño siga siendo legible y respete la experiencia de otros usuarios, es fundamental adherirse a las siguientes directrices de accesibilidad digital:</p>
@@ -492,7 +492,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <h2>5. Neuromarketing Visual: Tabla de Coherencia de Diseño</h2>
       <p>La siguiente tabla propone asociaciones visuales para comparar diseños. Es una orientación editorial, no el resultado de un estudio psicológico ni una prueba de cómo reaccionará un consumidor. Contrasta cada propuesta con tu contenido y su legibilidad:</p>
 
-      <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-800 my-6">
+      <div class="lp-article-table" role="region" tabindex="0" aria-label="Tabla de comparación, desplazamiento horizontal"><table class="min-w-full divide-y divide-gray-200 dark:divide-gray-800 my-6">
         <thead>
           <tr class="bg-gray-100 dark:bg-gray-800">
             <th class="px-4 py-3 text-left text-xs font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">Estilo de Marca</th>
@@ -527,7 +527,7 @@ export const BLOG_POSTS: BlogPost[] = [
             <td class="px-4 py-4 text-sm text-gray-500 dark:text-gray-400">Rebelión, Fuerza, Comunidad, Poder Competitivo</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <p>Antes de llevar las fuentes del kit a una plantilla, usa esta <a href="/blog/guia-combinacion-tipografica-canva-emparejar-fuentes">guía para combinar tipografías y definir la jerarquía visual</a>.</p>
       
@@ -623,7 +623,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <h2>5. Tabla de Combinaciones de Éxito según el Proyecto Creativo</h2>
       <p>Para facilitarte el diseño de tus piezas en Canva, hemos estructurado la siguiente tabla de inspiración tipográfica que te ayudará a seleccionar el emparejamiento perfecto según tu tipo de proyecto o nicho comercial:</p>
 
-      <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-800 my-6">
+      <div class="lp-article-table" role="region" tabindex="0" aria-label="Tabla de comparación, desplazamiento horizontal"><table class="min-w-full divide-y divide-gray-200 dark:divide-gray-800 my-6">
         <thead>
           <tr class="bg-gray-100 dark:bg-gray-800">
             <th class="px-4 py-3 text-left text-xs font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider">Tipo de Proyecto</th>
@@ -658,7 +658,7 @@ export const BLOG_POSTS: BlogPost[] = [
             <td class="px-4 py-4 text-sm text-gray-500 dark:text-gray-400">Alegre, Cercana, Infantil, Divertida, Creativa</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2>6. Pasos Prácticos para Diseñar un Cartel de Alto Impacto en Canva</h2>
       <p>Sigue esta metodología paso a paso para diseñar tu primer cartel publicitario de alto nivel aplicando nuestras fórmulas de combinación tipográfica:</p>

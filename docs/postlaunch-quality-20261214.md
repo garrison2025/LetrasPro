@@ -9,3 +9,9 @@
 ## Follow-up
 - Add native WhatsApp formatting panel for three explicit markers, copyable raw syntax, no platform compatibility promises. Add Free Fire quick frame selection using the existing engine.
 - Print actual static SEO findings in existing advisory job logs. Fix browser QA first-result probe to avoid waiting on non-generator pages. No new gate or dependency.
+
+## Verified Chromium and SEO findings (run 49194576235 / 49194576239)
+- 89/96 viewport checks passed; 7 failures from horizontal overflow across five distinct pages. 1440:32/32; 390:30/32; 320:27/32. All returned 200 in local build; no reported JS errors; logo decoded. Two real clipboard checks passed after NFC normalization. Fix responsive article tables and legal-page wrapping, then rerun. Do not hide document overflow globally.
+- Domain probes from GitHub runner: apex 403, www 301 to apex then 403, bare pages.dev 200 with apex canonical (no permanent redirect), historical preview 200 with X-Robots-Tag:noindex. Need Cloudflare firewall event and custom-domain evidence; does not establish Googlebot blocking. Do not relax protection indiscriminately or redirect preview aliases.
+- Static findings all concern /404.html: DESCRIPTION_MISSING, CANONICAL_COUNT, NOINDEX, ORPHAN_PAGE and SITEMAP_PAGE_NOT_LISTED (info). Expected non-indexable error page. No substantive warnings on the 32 content routes. Preserve real 404, noindex and sitemap exclusion; no shared auditor modification just to get zero warnings.
+- Add overflow element details and screenshots even at 320px; record Cloudflare response headers and title for diagnosis. PWA navigation redesign, live field performance, GSC and historical backlink evidence remain open.

@@ -299,3 +299,14 @@ button:focus-visible, a:focus-visible {
 .lp-native-format textarea { width:100%; border:1px solid var(--lp-line); border-radius:6px; background:var(--lp-card); color:var(--lp-ink); padding:7px; font-size:13px; }
 .lp-native-format .lp-native-copy { width:100%; color:#fff4df; background:#376653; font-weight:700; margin:5px 0; }
 .lp-native-format button:disabled { opacity:.5; cursor:not-allowed; }
+
+/* Mobile reading: keep long URLs and comparison tables inside the viewport. */
+.lp-article,.lp-info,.lp-article > div,.lp-info > div { min-width:0; overflow-wrap:anywhere; }
+.lp-article .prose,.lp-info .prose { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.lp-article .prose img,.lp-info .prose img { max-width:100%; height:auto; }
+.lp-article .prose figure { min-width:0; max-width:100%; }
+.lp-article-table { display:block; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+.lp-article-table table { min-width:30rem; margin:0; }
+.lp-article .prose pre,.lp-info .prose pre { max-width:100%; overflow-x:auto; }
+.lp-article-table:focus-visible { outline:2px solid var(--lp-wine); outline-offset:2px; }
+@media(max-width:520px){ .lp-info > .max-w-4xl { padding:18px; } .lp-article .prose,.lp-info .prose { font-size:16px; } .lp-article .prose blockquote { padding:14px; } .lp-article .prose th,.lp-article .prose td { padding:8px; } }

@@ -46,10 +46,11 @@ try {
         item.h1=await page.locator('h1').count();
         item.overflow=await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth));
         item.errors=[...errors];
+        if(item.overflow>1) item.overflowElements=await page.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(el=>{const r=el.getBoundingClientRect();return r.right>innerWidth+2&&r.width>0&&!el.closest('.lp-article-table,.overflow-x-auto,[role=region]');}).slice(0,12).map(el=>({tag:el.tagName,className:typeof el.className==='string'?el.className.slice(0,120):'',right:Math.round(el.getBoundingClientRect().right)})));
         item.logoDecoded=await page.locator('.lp-brand-logo').first().evaluate(img=>img.complete&&img.naturalWidth>0);
         item.firstResultTop=await page.evaluate(()=>{const el=document.querySelector('.lp-font-card');return el?Math.round(el.getBoundingClientRect().top):null;});
         item.pass=item.status===200&&item.h1===1&&item.overflow<=1&&!item.errors.length&&item.logoDecoded;
-        if((screenshotRoutes.has(route)||!item.pass)&&viewport.width!==320) {
+        if((screenshotRoutes.has(route)&&viewport.width!==320)||!item.pass) {
           const filename=(route==='/'?'home':route.slice(1).replaceAll('/','-'))+'-'+viewport.width+'.png';
           await page.screenshot({path:path.join(out,filename),animations:'disabled'});
         }
@@ -89,12 +90,12 @@ for(const url of [
     for(let i=0;i<6;i++){
       const r=await fetch(current,{redirect:'manual',signal:AbortSignal.timeout(15000)});
       const location=r.headers.get('location');
-      result.chain.push({url:current,status:r.status,location,robots:r.headers.get('x-robots-tag')});
+      result.chain.push({url:current,status:r.status,location,robots:r.headers.get('x-robots-tag'),mitigated:r.headers.get('cf-mitigated'),server:r.headers.get('server'),cfRay:r.headers.get('cf-ray')});
       if(r.status>=300&&r.status<400&&location){current=new URL(location,current).href;await r.body?.cancel();continue;}
       const html=await r.text();
       result.canonical=html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)?.[1]||null;
-      result.final=current; result.brand=html.includes('/logo.svg?v=5'); result.editorial=html.includes('lp-workspace');
-      if(new URL(current).hostname==='conversordeletrasbonitas.org'){try{const v=await fetch(new URL('/app-version.json',current),{cache:'no-store',signal:AbortSignal.timeout(10000)});result.release=await v.json();}catch(e){result.releaseError=String(e);}} break;
+      result.final=current; result.responseTitle=html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1]?.slice(0,150)||null; result.brand=html.includes('/logo.svg?v=5'); result.editorial=html.includes('lp-workspace');
+      if(r.status===200 && ['conversordeletrasbonitas.org','letraspro.pages.dev'].includes(new URL(current).hostname)){try{const v=await fetch(new URL('/app-version.json',current),{cache:'no-store',signal:AbortSignal.timeout(10000)});result.release=await v.json();}catch(e){result.releaseError=String(e);}} break;
     }
   }catch(e){result.error=String(e);}
   report.domains.push(result);
