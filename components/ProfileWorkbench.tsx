@@ -15,7 +15,7 @@ export default function ProfileWorkbench({ route, input, styles }: { route:strin
   const [styleId,setStyleId]=useState('');
   const [clanPosition,setClanPosition]=useState('before');
   const {copy,toastProps}=useClipboard('¡Composición copiada!');
-  const original=truncateText((name||input.split('\n')[0]).trim(),80);
+  const original=truncateText(name.trim(),80);
   const available=useMemo(()=> {
     const names=['Normal Sans','Sans Bold','Cursive Fine','Cursive Bold','Gothic Normal','Gothic Bold','Small Caps','Typewriter','Bubble'];
     const chosen=styles.filter(font=>names.includes(font.name));
@@ -44,7 +44,8 @@ export default function ProfileWorkbench({ route, input, styles }: { route:strin
     <summary>{gaming?'Diseñador de nicks y clanes':'Editor de biografía por líneas'}</summary>
     <p>{gaming?'Combina tu nombre con un clan opcional y compara estilos y marcos. No consulta disponibilidad ni valida caracteres en el juego.':'Decora solo el nombre y deja la actividad y el contacto en texto normal. Ningún dato de ejemplo se añade automáticamente.'}</p>
     <label htmlFor="profile-workbench-name">{gaming?'Nick':'Nombre visible'}</label>
-    <input id="profile-workbench-name" value={name} maxLength={80} onChange={event=>setName(truncateText(event.target.value,80))} placeholder={input.split('\n')[0].slice(0,80)||'Tu nombre'} />
+    <input id="profile-workbench-name" value={name} maxLength={80} onChange={event=>setName(truncateText(event.target.value,80))} placeholder="Tu nombre" />
+    <button type="button" disabled={!input.trim()} onClick={()=>setName(truncateText(input.split('\n')[0],80))}>Usar texto del conversor</button>
     <label htmlFor="profile-workbench-extra">{gaming?'Clan (opcional)':'Actividad o interés (opcional)'}</label>
     <input id="profile-workbench-extra" value={extra} maxLength={100} onChange={event=>setExtra(truncateText(event.target.value,100))} />
     {gaming?<><label htmlFor="profile-workbench-position">Posición del clan</label><select id="profile-workbench-position" value={clanPosition} onChange={event=>setClanPosition(event.target.value)}><option value="before">Antes del nick</option><option value="after">Después del nick</option></select>
