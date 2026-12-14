@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import { PageMetadata as Helmet } from '../components/PageMetadata';
 import { Copy, Type, Trash2 } from 'lucide-react';
-import { generateBigText } from '../services/bigFonts';
+import { generateBigText, BigTextStyle } from '../services/bigFonts';
 import { truncateText } from '../services/text';
 import Toast from '../components/Toast';
 import { useClipboard } from '../hooks/useClipboard';
 
 const BigTextPage: React.FC = () => {
   const [text, setText] = useState('');
+  const [style,setStyle]=useState<BigTextStyle>('outline');
+  const [gap,setGap]=useState(1);
   const { copy, toastProps } = useClipboard("¡Arte ASCII copiado!");
 
-  // Simple ASCII generation for now, logic inside the page or simple service
-  const result = generateBigText(text);
+  const result = generateBigText(text,style,gap);
+  const width = Math.max(0,...result.split('\n').map(line=>line.length));
 
   const copyToClipboard = () => {
     if (!result) return;
@@ -47,14 +49,19 @@ const BigTextPage: React.FC = () => {
                <input 
                  type="text" 
                  id="big-text-input" value={text}
-                 onChange={(e) => setText(truncateText(e.target.value))}
+                 onChange={(e) => setText(truncateText(e.target.value,15))}
                  placeholder="HOLA"
                  className="min-w-0 flex-1 px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-lg font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-green-500 outline-none"
                  maxLength={15}
                />
                <button aria-label="Borrar texto" onClick={() => setText('')} className="shrink-0 p-3 text-slate-600 dark:text-slate-300 hover:text-red-600 bg-slate-100 dark:bg-slate-700 rounded-xl transition-colors"><Trash2 size={20} /></button>
              </div>
-             <p className="text-xs text-slate-400 mt-2 text-right">Máximo 15 caracteres. Admite letras, números y acentos; otros símbolos se conservan sin ampliar.</p>
+             <p className="text-xs text-slate-400 mt-2 text-right">Máximo 15 unidades UTF-16. Admite letras, números y acentos; otros símbolos se conservan sin ampliar.</p>
+             <div className="grid sm:grid-cols-2 gap-3 mt-4">
+               <div><label htmlFor="big-text-style" className="block text-sm font-bold mb-1">Estilo de letras grandes</label><select id="big-text-style" className="w-full rounded-lg border p-2 bg-white dark:bg-slate-900 dark:border-slate-600" value={style} onChange={e=>setStyle(e.target.value as BigTextStyle)}><option value="outline">Contorno ASCII</option><option value="pixel">Píxeles ASCII (#)</option><option value="solid">Bloques Unicode (█)</option></select></div>
+               <div><label htmlFor="big-text-gap" className="block text-sm font-bold mb-1">Separación: {gap}</label><input id="big-text-gap" type="range" min="1" max="4" step="1" value={gap} onChange={e=>setGap(Number(e.target.value))} className="w-full accent-green-600"/></div>
+             </div>
+             <p className="text-sm text-slate-600 dark:text-slate-300 mt-3" role="status">{result?`${result.split('\n').length} filas · ${width} unidades UTF-16 en la línea más larga`:'Escribe un texto para comparar estilos.'}</p>
           </div>
 
           <div role="region" aria-label="Vista previa de arte ASCII" tabIndex={0}
@@ -96,8 +103,11 @@ const BigTextPage: React.FC = () => {
             <figcaption>Ejemplo generado con la entrada HOLA</figcaption>
             <pre className="overflow-x-auto text-xs whitespace-pre" data-tool-example>{generateBigText('HOLA')}</pre>
           </figure>
+          <h3>Estilos de contorno y píxeles</h3>
+          <p>Compara el contorno ASCII con una cuadrícula de 5 × 7 puntos. El modo píxeles utiliza #; el modo bloques utiliza █, un carácter Unicode que no pertenece a ASCII. Ajusta la separación entre letras para controlar el ancho. Copia todo el dibujo y conserva sus espacios.</p>
+          <figure><figcaption>Ejemplo de píxeles: HOLA</figcaption><pre className="overflow-x-auto text-xs whitespace-pre" data-tool-example>{generateBigText('HOLA','pixel')}</pre></figure>
           <h3>Acentos, números y límites</h3>
-          <p>La entrada admite hasta 15 caracteres. Las letras se convierten a mayúsculas; las vocales acentuadas, la Ü y la Ñ añaden una fila para la marca. Los símbolos sin dibujo propio se conservan sin ampliar. Por ejemplo, compara ANO con AÑO antes de copiar para comprobar la tilde.</p>
+          <p>La entrada admite hasta 15 unidades UTF-16. Las letras se convierten a mayúsculas; las vocales acentuadas, la Ü y la Ñ añaden una fila para la marca. Los símbolos sin dibujo propio se conservan sin ampliar. Por ejemplo, compara ANO con AÑO antes de copiar para comprobar la tilde.</p>
           <h3>Si el dibujo se desordena al pegar</h3>
           <p>Comprueba si la aplicación elimina espacios, cambia de fuente o divide las líneas por falta de ancho. Prueba una palabra más corta y conserva todos los saltos. En Facebook o YouTube la vista final puede ser distinta de esta muestra; revisa el borrador y evita publicar un bloque que dificulte la lectura del resto del mensaje.</p>
           <p>Para letras decorativas de una sola línea, usa el <a href="/">conversor de letras bonitas</a>.</p>

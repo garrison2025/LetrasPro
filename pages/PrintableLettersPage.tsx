@@ -4,18 +4,20 @@ import { PageMetadata as Helmet } from '../components/PageMetadata';
 import { downloadPng, downloadSvg, escapeSvg, printSvg } from '../services/visualExport';
 import { useFittedSvg } from '../hooks/useFittedSvg';
 
+const TEMPLATE_FONTS={block:'Arial Black, Arial, sans-serif',serif:'Georgia, serif',mono:'monospace'} as const;
+type TemplateFont=keyof typeof TEMPLATE_FONTS;
 const alphabet = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789'.split('');
 const inputClass = 'w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-violet-500';
 const buttonClass = 'rounded-xl bg-violet-700 text-white font-semibold px-5 py-3 hover:bg-violet-800 disabled:opacity-50';
 
-function buildTemplate(text: string, outlines: boolean, guides: boolean): string {
+function buildTemplate(text: string, outlines: boolean, guides: boolean, font: TemplateFont, stroke: number): string {
   const value = text.trim().toUpperCase() || 'A';
   const size = Math.max(40, Math.min(350, 960 / (value.length * 0.78)));
-  const ink = outlines ? 'fill="white" stroke="#111827" stroke-width="2.8" paint-order="stroke"' : 'fill="#111827"';
+  const ink = outlines ? 'fill="white" stroke="#111827" stroke-width="' + stroke + '" paint-order="stroke"' : 'fill="#111827"';
   const lines = guides ? '<line x1="60" x2="734" y1="395" y2="395" stroke="#94a3b8" stroke-width="2" stroke-dasharray="12 12"/><line x1="60" x2="734" y1="735" y2="735" stroke="#94a3b8" stroke-width="2" stroke-dasharray="12 12"/>' : '';
   return '<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123" viewBox="0 0 794 1123" role="img" aria-label="Molde imprimible de letras">' +
     '<rect width="794" height="1123" fill="white"/>' + lines +
-    '<text x="397" y="562" text-anchor="middle" dominant-baseline="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="' + size + '" ' + ink + '>' +
+    '<text x="397" y="562" text-anchor="middle" dominant-baseline="middle" font-family="' + TEMPLATE_FONTS[font] + '" font-weight="900" font-size="' + size + '" ' + ink + '>' +
     escapeSvg(value) + '</text></svg>';
 }
 
@@ -25,10 +27,12 @@ export default function PrintableLettersPage() {
   const [word, setWord] = useState('HOLA');
   const [outlines, setOutlines] = useState(true);
   const [guides, setGuides] = useState(false);
+  const [font,setFont]=useState<TemplateFont>('block');
+  const [stroke,setStroke]=useState(2.8);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const text = mode === 'letter' ? letter : word;
-  const source = useMemo(() => buildTemplate(text, outlines, guides), [text, outlines, guides]);
+  const source = useMemo(() => buildTemplate(text, outlines, guides, font, stroke), [text, outlines, guides, font, stroke]);
   const { previewRef, svg } = useFittedSvg(source, 674);
   const filename = 'molde-letras-' + (text || 'a');
 
@@ -69,7 +73,9 @@ export default function PrintableLettersPage() {
           <label htmlFor="molde-word" className="block mb-2 text-sm font-bold">Tu nombre o palabra (máx. 24 caracteres)</label>
           <input id="molde-word" className={inputClass} value={word} maxLength={24} onChange={e => setWord(e.target.value)} placeholder="Ej. FELIZ CUMPLE" />
         </div>}
+        <div><label htmlFor="molde-font" className="block mb-2 text-sm font-bold">Tipografía del molde</label><select id="molde-font" className={inputClass} value={font} onChange={e=>setFont(e.target.value as TemplateFont)}><option value="block">Bloque</option><option value="serif">Serif</option><option value="mono">Monoespaciada</option></select></div>
         <label className="flex items-center gap-3 text-sm font-medium"><input type="checkbox" checked={outlines} onChange={e => setOutlines(e.target.checked)} className="size-5 accent-violet-700" /> Letras huecas para colorear</label>
+        {outlines && <div><label htmlFor="molde-stroke" className="block mb-2 text-sm font-bold">Grosor del contorno: {stroke}px</label><input id="molde-stroke" type="range" min="1" max="6" step="0.2" value={stroke} onChange={e=>setStroke(Number(e.target.value))} className="w-full accent-violet-700"/></div>}
         <label className="flex items-center gap-3 text-sm font-medium"><input type="checkbox" checked={guides} onChange={e => setGuides(e.target.checked)} className="size-5 accent-violet-700" /> Mostrar líneas de guía</label>
         <div className="grid grid-cols-2 gap-2">
           <button className={buttonClass} type="button" onClick={() => { setError(''); if (!printSvg(svg)) setError('Activa las ventanas emergentes para imprimir. También puedes guardar SVG.'); }}>Imprimir A4 / PDF</button>

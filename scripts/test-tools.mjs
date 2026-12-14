@@ -137,3 +137,13 @@ test('Zalgo cleanup preserves composed Spanish letters, emoji and original line 
   assert.equal(cleanZalgo(''),'');
   assert.equal(cleanZalgo('❤️ 🇪🇸'),'❤️ 🇪🇸');
 });
+
+
+test('pixel alphabet is distinct, rectangular, supports Spanish and gap settings',()=>{
+  for(const style of ['pixel','solid']){
+    const result=generateBigText('AÑO 42',style,1);
+    const rows=result.split('\n');assert.equal(rows.length,8);assert.equal(new Set(rows.map(row=>row.length)).size,1);assert.ok(rows[0].includes('~~~'));assert.ok(result.includes(style==='pixel'?'#':'█'));assert.ok(generateBigText('AÑO 42',style,4).split('\n')[0].length>rows[0].length);assert.notEqual(generateBigText('A',style),generateBigText('B',style));
+    assert.equal(generateBigText('',style),'');assert.ok(generateBigText('😊',style).includes('😊'));
+  }
+  assert.notEqual(generateBigText('HOLA','outline'),generateBigText('HOLA','pixel'));
+});
