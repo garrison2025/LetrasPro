@@ -182,7 +182,26 @@ export async function auditTools(browser, origin, out) {
         assert.equal(pngWidth,Math.min(3200,w*2));
         assert.equal(pngHeight,Math.min(4200,h*2));
         assert.ok(svg.includes(`width="${w}"`)&&svg.includes(`height="${h}"`),'SVG retains logical dimensions');
-        return {svgText:expected,svgWidth:w,svgHeight:h,pngWidth,pngHeight};
+        const evidence={svgText:expected,svgWidth:w,svgHeight:h,pngWidth,pngHeight};
+        if(route==='/moldes-de-letras-para-imprimir'){
+          await page.locator('#molde-mode').selectOption('batch');
+          await page.locator('#molde-batch').selectOption('numbers');
+          await page.getByRole('button',{name:'Hoja siguiente'}).click();
+          assert.equal(await page.locator('.graphic-preview svg text').textContent(),'1');
+          const pending=context.waitForEvent('page',{timeout:10000});
+          await page.getByRole('button',{name:'Imprimir todas las hojas / PDF',exact:true}).click();
+          const popup=await pending;
+          try{await popup.locator('.print-sheet').first().waitFor();assert.equal(await popup.locator('.print-sheet').count(),10);assert.deepEqual(await popup.locator('.print-sheet svg text').allTextContents(),Array.from({length:10},(_,i)=>String(i)));await popup.emulateMedia({media:'print'});const pdf=await popup.pdf({preferCSSPageSize:true,printBackground:true});assert.equal(pdf.subarray(0,5).toString(),'%PDF-');const pageCount=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;assert.equal(pageCount,10,'Ten distinct PDF pages');await fs.writeFile(path.join(out,'numbers-a4.pdf'),pdf);evidence.batchSheets=10;evidence.pdfPages=pageCount;}finally{await popup.close();}
+        }
+        if(route==='/generador-de-texto-curvo'){
+          await page.getByRole('button',{name:'Círculo completo',exact:true}).click();
+          await page.locator('#curve-radius').focus();await page.locator('#curve-radius').press('Home');
+          await page.waitForTimeout(200);
+          const circle=(await download('Descargar SVG','circle.svg')).toString('utf8');
+          assert.ok(circle.includes('A 110 110 0 1 1')&&circle.includes('LUNA'));
+          const extent=await page.locator('.graphic-preview svg textPath').evaluate(el=>({width:el.getComputedTextLength(),path:el.ownerSVGElement.querySelector('defs path').getTotalLength()}));assert.ok(extent.width<=extent.path);evidence.circleRadius=110;
+        }
+        return evidence;
       });
     }
   }finally{await context.close();}
