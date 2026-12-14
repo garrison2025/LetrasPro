@@ -164,7 +164,10 @@ const FontCard: React.FC<FontCardProps> = ({
       if (!blob) throw new Error('Image encoding unavailable');
       imageUrl = URL.createObjectURL(blob);
       link.href = imageUrl;
+      // Attach the download target for browsers that require a connected anchor.
+      if (document.body?.appendChild) document.body.appendChild(link);
       link.click();
+      link.remove?.();
     } catch {
       console.warn('LetrasPro: image export unavailable');
       setImageError('No se pudo crear la imagen. Vuelve a intentar la descarga.');
@@ -240,7 +243,7 @@ const FontCard: React.FC<FontCardProps> = ({
   );
 
   return (
-    <article 
+    <article data-copied={justCopied ? 'true' : 'false'}
       className={`lp-font-card group relative bg-white dark:bg-slate-800 rounded-[2.5rem] border transition-all duration-300 overflow-hidden content-visibility-auto contain-content ${
         justCopied
           ? 'border-green-500 ring-4 ring-green-100 dark:ring-green-900/40 shadow-xl scale-[1.02] bg-green-50/10' 
@@ -282,7 +285,7 @@ const FontCard: React.FC<FontCardProps> = ({
                 disabled={isGeneratingImg}
                 aria-busy={isGeneratingImg}
                 className="p-2 md:p-3 text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-xl md:rounded-2xl transition-all active:scale-90 shadow-sm"
-                title="Descargar PNG Pro"
+                title="Descargar PNG con fondo editorial claro"
                 aria-label={`Descargar imagen de estilo ${font.name}`}
              >
                 <CardActionIcon name="download" className={isGeneratingImg ? 'animate-pulse' : undefined} />

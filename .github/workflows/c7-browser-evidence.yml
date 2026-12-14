@@ -5,6 +5,7 @@ on:
       - recovery/c7-editorial-ui
       - recovery/postlaunch-quality
       - recovery/pwa-live-validation
+      - recovery/theme-export-validation
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - '.github/workflows/c7-browser-evidence.yml'
