@@ -15,6 +15,8 @@ import CommentsSection from '../components/CommentsSection';
 import Toast from '../components/Toast';
 import NativeMessageFormat from '../components/NativeMessageFormat';
 import ProfileWorkbench from '../components/ProfileWorkbench';
+import OutlineStudio from '../components/OutlineStudio';
+import { DESIGN_ROUTES } from '../data/designFonts';
 import { Trash2, Search, LayoutList, Instagram, Wand2, Star, ShieldCheck, AlertCircle, Info, Hash, Type, MessageCircle, Zap, Palette, Smartphone, Check, ChevronDown, Eye, PenTool, Moon, Gamepad2, List, TrendingUp, Bold, Layers, Home, ChevronRight, ArrowUp, Skull, Crosshair, CheckCircle, MessageSquare, User, DownloadCloud, Users, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 import { useDebounce } from '../hooks/useDebounce';
 import contentDates from '../data/contentDates.json';
@@ -171,7 +173,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
       "price": "0",
       "priceCurrency": "USD"
     },
-    "featureList": ["Convertir texto Unicode", "Comparar estilos", "Copiar texto", "Descargar una imagen PNG", ...(({
+    "featureList": ["Convertir texto Unicode", "Comparar estilos", "Copiar texto", "Descargar una imagen PNG", ...(DESIGN_ROUTES[config.path] ? ["Diseñar con tipografías locales","Exportar contornos vectoriales SVG y PNG"] : []), ...( ({
       "/letras-para-instagram": ["Editar biografía por líneas", "Decorar el nombre visible sin cambiar el contacto"],
       "/letras-para-tiktok": ["Editar biografía por líneas", "Decorar el nombre visible"],
       "/nicks-para-free-fire": ["Combinar nick y clan", "Comparar marcos de símbolos"],
@@ -599,6 +601,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               <p>{platform.hint} Los estilos convertidos pueden tener otra longitud.</p>
             </div>}
             {['/letras-para-instagram','/letras-para-tiktok','/nicks-para-free-fire'].includes(config.path) && <ProfileWorkbench key={config.path} route={config.path} input={inputText} styles={availableStyles} />}
+            {DESIGN_ROUTES[config.path] && <OutlineStudio key={config.path} route={config.path} input={inputText}/>}
             {config.path === '/letras-para-whatsapp' && <NativeMessageFormat key="whatsapp" text={inputText} />}
             {config.path === '/letras-para-discord' && <details className="lp-profile-workbench"><summary>Editor Markdown para Discord</summary><NativeMessageFormat key="discord" platform="Discord" text={inputText}/></details>}
             {config.path === '/nicks-para-free-fire' && <div className="lp-nick-frames" role="group" aria-label="Marcos rápidos para nick">
