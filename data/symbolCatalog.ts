@@ -437,5 +437,5 @@ export const SYMBOL_GROUPS=[
 export const SYMBOLS=SYMBOL_GROUPS.flatMap(group=>group.entries.map(entry=>({...entry,category:group.id,categoryLabel:group.label})));
 export type SymbolEntry=typeof SYMBOLS[number];
 export const symbolCode=(value:string)=>Array.from(value,char=>'U+'+char.codePointAt(0)!.toString(16).toUpperCase().padStart(4,'0')).join(' ');
-const normalize=(value:string)=>value.normalize('NFD').replace(/\\p{M}/gu,'').toLowerCase().trim();
+const normalize=(value:string)=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 export function findSymbols(query:string,category='all'){const q=normalize(query);return SYMBOLS.filter(item=>(category==='all'||item.category===category)&&(!q||item.value.includes(query.trim())||normalize(item.name+' '+item.categoryLabel+' '+symbolCode(item.value)).includes(q)));}
