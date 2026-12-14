@@ -43,6 +43,8 @@ export const TOOL_DIRECTORY = [
   {
     "title": "Colecciones de letras",
     "items": [
+      {"path":"/letras-aesthetic","label":"Letras aesthetic","description":"Combina estilos y símbolos coquette, minimalistas, retro u oscuros"},
+      {"path":"/letras-elegantes","label":"Letras elegantes","description":"Diseña títulos e invitaciones con texto Unicode y tipografías reales"},
       {
         "path": "/letras-cursivas",
         "label": "Letras cursivas",

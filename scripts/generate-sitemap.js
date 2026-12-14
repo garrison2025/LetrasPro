@@ -38,7 +38,9 @@ const STATIC_PATHS = [
   '/generador-de-texto-curvo',
   '/letras-pequenas',
   '/simbolos',
-  '/simbolos/corazones'
+  '/simbolos/corazones',
+  '/letras-aesthetic',
+  '/letras-elegantes'
 ];
 
 const getBlogSlugs = () => {

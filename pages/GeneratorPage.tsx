@@ -587,7 +587,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
             )}
 
             <textarea
-              ref={textareaRef} aria-label="Texto para convertir"
+              ref={textareaRef} aria-label="Texto para convertir" data-browser-ready={browserReady ? 'true' : 'false'}
               value={inputText}
               onChange={(e) => setInputText(truncateText(e.target.value))}
               placeholder="Escribe aquí..."

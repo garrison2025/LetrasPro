@@ -39,7 +39,8 @@ export async function auditTools(browser, origin, out) {
   try{
     for(const route of generators){
       await run(route,'Edit accented input, compare visible result and real clipboard; favorite toggles',async()=>{
-        const input=page.getByLabel('Texto para convertir',{exact:true});
+        const input=page.locator('[aria-label="Texto para convertir"][data-browser-ready="true"]');
+        await input.waitFor({state:'visible'});
         const card=page.locator('.lp-font-card').first();
         const sample=card.locator('.lp-font-sample');
         await input.fill('Prueba Ñ 42');
@@ -244,7 +245,35 @@ export async function auditTools(browser, origin, out) {
         return {searched:'U+2661',composition:'Luna♡',favoritePersisted:true,accentSearch:true};
       });
     }
+    await run('/letras-aesthetic','Compare themes, remove decoration, copy composed text',async()=>{
+      await page.locator('#style-title').fill('Luna');
+      await page.locator('#style-detail').fill('Arte');
+      const first=page.locator('[data-style-result]').first();
+      const decorated=await first.inputValue();assert.ok(decorated.startsWith('♡ ')&&decorated.endsWith('\nArte'));
+      await copy(page.getByRole('button',{name:'Copiar Corazones suaves',exact:true}),decorated);
+      await page.getByLabel('Añadir decoración alrededor del nombre').uncheck();
+      assert.ok(!(await first.inputValue()).includes('♡'));
+      await page.locator('#style-theme').selectOption('minimal');
+      assert.ok(await page.locator('[data-style-result="sans"]').count());
+      await page.locator('#style-theme').selectOption('retro');
+      assert.ok(await page.locator('[data-style-result="monospace"]').count());
+      await page.locator('#style-theme').selectOption('dark');
+      assert.ok(await page.locator('[data-style-result="serif-bold"]').count());
+      await page.locator('#style-title').fill('');assert.equal(await page.locator('[data-style-result]').count(),0);
+      return {themesChecked:4,copy:true,emptyInput:true};
+    });
+    await run('/letras-elegantes','Compare formal compositions and export vector design',async()=>{
+      await page.locator('#style-title').fill('Luna');await page.locator('#style-detail').fill('2026');
+      const result=await page.locator('[data-style-result="script-fine"]').inputValue();assert.ok(result.endsWith('\n2026'));
+      await copy(page.getByRole('button',{name:'Copiar Caligrafía fina',exact:true}),result);
+      const panel=page.locator('.lp-outline-studio');await panel.locator('summary').click();
+      await panel.getByRole('button',{name:'Usar texto del conversor',exact:true}).click();assert.equal(await panel.locator('#outline-studio-text').inputValue(),'Luna\n2026');
+      await panel.locator('.lp-outline-preview svg path').first().waitFor({timeout:15000});
+      const pending=page.waitForEvent('download',{timeout:15000});await panel.getByRole('button',{name:'Descargar diseño SVG',exact:true}).click();
+      const file=path.join(out,'elegant-design.svg');await(await pending).saveAs(file);const svg=await fs.readFile(file,'utf8');assert.ok(svg.includes('<path d=')&&!svg.includes('<text'));
+      return {copy:true,vectorExport:true};
+    });
   }finally{await context.close();}
-  assert.equal(checks.length,24);
+  assert.equal(checks.length,26);
   return checks;
 }

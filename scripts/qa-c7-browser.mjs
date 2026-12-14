@@ -64,14 +64,19 @@ try {
       const check={width:viewport.width,name:'Current input, decorated output, clipboard and rendered preview'};
       try{
         await page.goto(origin+'/',{waitUntil:'load'});
-        const input=page.getByLabel('Texto para convertir',{exact:true});
+        const input=page.locator('[aria-label="Texto para convertir"][data-browser-ready="true"]');
+        await input.waitFor({state:'visible'});
         await input.fill('Luna ñ');
+        const started=Date.now();
         await page.locator('#lp-decoration').selectOption('stars');
         const card=page.locator('.lp-font-card').filter({has:page.getByRole('button',{name:'Copiar estilo de letra Normal Sans',exact:true})});
         await card.getByRole('button',{name:'Copiar estilo de letra Normal Sans',exact:true}).click();
         check.copied=await page.evaluate(()=>navigator.clipboard.readText());
         assert.equal(check.copied.normalize('NFC'),'★ Luna ñ ★');
-        await page.waitForTimeout(400);
+        // The preview is deliberately debounced by 300ms and deferred by React.
+        // Require real convergence within a bounded interval, not an arbitrary sleep.
+        await page.waitForFunction(()=>[...document.querySelectorAll('.lp-font-card')].some(el=>el.querySelector('[aria-label="Copiar estilo de letra Normal Sans"]')&&el.querySelector('.lp-font-sample')?.textContent?.normalize('NFC')==='★ Luna ñ ★'),null,{timeout:2000});
+        check.previewDelayMs=Date.now()-started;
         check.preview=await card.locator('.lp-font-sample').textContent();
         assert.equal(check.preview.normalize('NFC'),check.copied.normalize('NFC'));
         check.pass=true;
