@@ -395,6 +395,7 @@ export const NAVIGATION_LINKS: NavLink[] = [
   { label: 'Letras pequeñas', path: '/letras-pequenas', group: 'tools' },
   { label: 'Símbolos', path: '/simbolos', group: 'tools' },
   { label: 'Corazones', path: '/simbolos/corazones', group: 'tools' },
+  { label: 'Coronas para nicks', path: '/simbolos/coronas', group: 'tools' },
   { label: 'Letras aesthetic', path: '/letras-aesthetic', group: 'generators' },
   { label: 'Letras elegantes', path: '/letras-elegantes', group: 'generators' },
   { label: 'Blog', path: '/blog' },

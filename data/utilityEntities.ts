@@ -1,5 +1,6 @@
 // Only existing, locally implemented tool capabilities. No compatibility or rating claims.
 export const UTILITY_ENTITIES: Record<string, {name:string; features:string[]}> = {
+  '/simbolos/coronas': {name:'Símbolos de Corona',features:['Copiar coronas y piezas de ajedrez','Elegir posición de la corona','Combinar nick, clan y letras pequeñas','Copiar composición y consultar códigos Unicode']},
   '/letras-aesthetic': {name:'Letras Aesthetic',features:['Combinar texto y símbolos por estética','Comparar composiciones','Copiar texto Unicode','Contadores de texto']},
   '/letras-elegantes': {name:'Letras Elegantes',features:['Comparar títulos e invitaciones','Componer texto con varias líneas','Diseñar con tipografías reales','Exportar PNG y SVG']},
   '/letras-pequenas': {name:'Letras Pequeñas para Copiar y Pegar',features:["Mayúsculas pequeñas","Superíndice y subíndice Unicode","Conservar caracteres sin equivalente","Copiar resultados"]},

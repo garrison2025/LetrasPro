@@ -40,7 +40,8 @@ const STATIC_PATHS = [
   '/simbolos',
   '/simbolos/corazones',
   '/letras-aesthetic',
-  '/letras-elegantes'
+  '/letras-elegantes',
+  '/simbolos/coronas'
 ];
 
 const getBlogSlugs = () => {

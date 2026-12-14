@@ -16,10 +16,12 @@ on:
       - recovery/outline-font-studio
       - recovery/small-letters-symbols
       - recovery/aesthetic-elegant
+      - recovery/crown-nicks
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'
       - 'components/ProfileWorkbench.tsx'
+      - 'components/CrownNickBuilder.tsx'
       - 'services/smallLetters.ts'
       - 'data/symbolCatalog.ts'
       - 'pages/SmallLettersPage.tsx'
