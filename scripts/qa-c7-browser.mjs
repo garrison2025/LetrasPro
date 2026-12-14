@@ -78,6 +78,59 @@ try {
     await context.close();
   }
   // Exercise the real installed worker rather than only inspecting the generated manifest.
+  // Test all 32 routes in a saved dark theme, plus a real PNG download.
+  report.darkRoutes=[];
+  const darkContext=await browser.newContext({viewport:{width:390,height:844},colorScheme:'dark',acceptDownloads:true,permissions:['clipboard-read','clipboard-write'],serviceWorkers:'block',reducedMotion:'reduce'});
+  await darkContext.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  try {
+    const page=await darkContext.newPage();
+    let errors=[];
+    page.on('pageerror',e=>errors.push(String(e)));
+    for(const route of routes){
+      const item={route};errors=[];
+      try {
+        const response=await page.goto(origin+route,{waitUntil:'load',timeout:20000});
+        await page.waitForFunction(()=>document.documentElement.classList.contains('dark'),{},{timeout:5000});
+        await page.evaluate(()=>document.fonts.ready);
+        item.status=response.status();item.h1=await page.locator('h1').count();
+        item.overflow=await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth));
+        item.color=await page.locator('meta[name=theme-color]').getAttribute('content');
+        item.errors=[...errors];
+        item.pass=item.status===200&&item.h1===1&&item.overflow<=1&&item.color==='#211d20'&&!errors.length;
+        if(screenshotRoutes.has(route)||!item.pass)await page.screenshot({path:path.join(out,(route==='/'?'home':route.slice(1).replaceAll('/','-'))+'-390-dark.png'),animations:'disabled'});
+      }catch(e){item.pass=false;item.error=String(e);}
+      report.darkRoutes.push(item);
+    }
+    const check={name:'Dark theme persistence, copy feedback and actual PNG download'};
+    try{
+      await page.goto(origin+'/',{waitUntil:'load'});
+      await page.getByRole('button',{name:'Activar modo claro'}).click();
+      await page.waitForFunction(()=>!document.documentElement.classList.contains('dark'));
+      assert.equal(await page.locator('meta[name=theme-color]').getAttribute('content'),'#f6f2ea');
+      await page.reload({waitUntil:'load'});
+      assert.equal(await page.evaluate(()=>localStorage.getItem('theme')),'light');
+      await page.getByRole('button',{name:'Activar modo oscuro'}).click();
+      await page.waitForFunction(()=>document.documentElement.classList.contains('dark'));
+      await page.getByLabel('Texto para convertir',{exact:true}).fill('María Ñ');
+      await page.locator('#lp-decoration').selectOption('stars');
+      const card=page.locator('.lp-font-card').filter({has:page.getByRole('button',{name:'Copiar estilo de letra Normal Sans',exact:true})});
+      await card.getByRole('button',{name:'Copiar estilo de letra Normal Sans',exact:true}).click();
+      assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).normalize('NFC'),'★ María Ñ ★');
+      check.feedback=await card.getAttribute('data-copied');
+      assert.equal(check.feedback,'true');
+      const downloadPromise=page.waitForEvent('download',{timeout:15000});
+      await card.getByRole('button',{name:'Descargar imagen de estilo Normal Sans',exact:true}).click();
+      const download=await downloadPromise;
+      const file=path.join(out,'normal-sans-export.png');
+      await download.saveAs(file);
+      const png=await fs.readFile(file);
+      assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+      check.pngWidth=png.readUInt32BE(16);check.pngHeight=png.readUInt32BE(20);
+      assert.ok(check.pngWidth>=480&&check.pngHeight>=120);
+      check.pass=true;
+    }catch(e){check.pass=false;check.error=String(e);}
+    report.interactions.push(check);
+  }finally{await darkContext.close();}
   const offlineCheck={name:'Online navigation uses network; cold offline navigation uses its own snapshot'};
   const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
   await context.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
@@ -147,4 +200,4 @@ for(const pathname of ['/robots.txt','/sitemap.xml','/app-version.json','/ads.tx
   report.domains.push(item);
 }
 await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
-console.log(JSON.stringify({routes:report.routes.length,failed:report.routes.filter(r=>!r.pass),interactions:report.interactions,domains:report.domains},null,2));
+console.log(JSON.stringify({routes:report.routes.length,failed:report.routes.filter(r=>!r.pass),darkRoutes:report.darkRoutes?.length,darkFailed:report.darkRoutes?.filter(r=>!r.pass),interactions:report.interactions,domains:report.domains},null,2));

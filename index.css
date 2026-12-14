@@ -310,3 +310,14 @@ button:focus-visible, a:focus-visible {
 .lp-article .prose pre,.lp-info .prose pre { max-width:100%; overflow-x:auto; }
 .lp-article-table:focus-visible { outline:2px solid var(--lp-wine); outline-offset:2px; }
 @media(max-width:520px){ .lp-info > .max-w-4xl { padding:18px; } .lp-article .prose,.lp-info .prose { font-size:16px; } .lp-article .prose blockquote { padding:14px; } .lp-article .prose th,.lp-article .prose td { padding:8px; } }
+
+/* Brand-coherent theme and accessible focus/copy feedback. */
+:root { color-scheme: light; }
+.dark:root { color-scheme: dark; }
+.lp-font-card[data-copied=true] .lp-copy-button { background:#27634c; border-color:#27634c; color:#ffffff; }
+.dark .lp-font-card[data-copied=true] .lp-copy-button { background:#b6e4c6; border-color:#b6e4c6; color:#173b2a; }
+.lp-site :is(button,a,input,select,textarea,[tabindex]):focus-visible { outline:2px solid #783447; outline-offset:3px; }
+.dark .lp-site :is(button,a,input,select,textarea,[tabindex]):focus-visible { outline-color:#e7b8c7; }
+.dark .lp-font-card button[aria-label^="Descargar"] { color:#e7d6d1; }
+.dark .lp-advanced-toggle { color:var(--lp-ink); }
+@media(prefers-reduced-motion:reduce){.lp-site .animate-fade-in,.lp-site .animate-pulse { animation:none!important; } .lp-site .lp-font-card,.lp-site .lp-copy-button { transition:none!important; transform:none!important; }}

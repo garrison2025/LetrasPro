@@ -629,9 +629,9 @@ test('theme toggles update both the document theme and browser theme color', asy
   const renderer = await mount(React.createElement(ThemeProvider, null, React.createElement(Toggle)));
   try {
     await act(async () => button(renderer, 'Toggle').props.onClick());
-    assert.equal(mode, 'dark'); assert.equal(color, '#0f172a');
+    assert.equal(mode, 'dark'); assert.equal(color, '#211d20');
     await act(async () => button(renderer, 'Toggle').props.onClick());
-    assert.equal(mode, 'light'); assert.equal(color, '#7c3aed');
+    assert.equal(mode, 'light'); assert.equal(color, '#f6f2ea');
   } finally { await act(async () => renderer.unmount()); delete window.document; }
 });
 
