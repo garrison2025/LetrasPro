@@ -14,6 +14,7 @@ on:
       - recovery/circle-batch-print
       - recovery/query-evidence
       - recovery/outline-font-studio
+      - recovery/small-letters-symbols
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'

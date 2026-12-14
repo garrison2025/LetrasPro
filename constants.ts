@@ -392,5 +392,8 @@ export const NAVIGATION_LINKS: NavLink[] = [
   { label: 'Moldes para Imprimir', path: '/moldes-de-letras-para-imprimir', group: 'tools' },
   { label: 'Firmas Bonitas', path: '/generador-de-firmas-bonitas', group: 'tools' },
   { label: 'Texto Curvo', path: '/generador-de-texto-curvo', group: 'tools' },
+  { label: 'Letras pequeñas', path: '/letras-pequenas', group: 'tools' },
+  { label: 'Símbolos', path: '/simbolos', group: 'tools' },
+  { label: 'Corazones', path: '/simbolos/corazones', group: 'tools' },
   { label: 'Blog', path: '/blog' },
 ];

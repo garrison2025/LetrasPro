@@ -212,7 +212,26 @@ export async function auditTools(browser, origin, out) {
         return evidence;
       });
     }
+    await run('/letras-pequenas','Compare small caps, superscript and subscript; copy exact results',async()=>{
+      await page.locator('#small-text').fill('Luna 123 ñ');
+      assert.equal(await page.locator('[data-small-mode="smallcaps"] textarea').inputValue(),'ʟᴜɴᴀ 123 ñ');
+      await copy(page.getByRole('button',{name:'Copiar Superíndice (arriba)',exact:true}),'ᴸᵘⁿᵃ ¹²³ ñ');
+      await copy(page.getByRole('button',{name:'Copiar Subíndice (abajo)',exact:true}),'Lᵤₙₐ ₁₂₃ ñ');
+      return {modes:3};
+    });
+    for(const route of ['/simbolos','/simbolos/corazones']){
+      await run(route,'Search Unicode, add and copy, persist favorite',async()=>{
+        await page.locator('#symbol-query').fill('U+2661');
+        const glyph=page.locator('[data-symbol="♡"]');await glyph.waitFor();
+        await copy(page.getByRole('button',{name:'Copiar Corazón vacío',exact:true}),'♡');
+        await page.locator('#symbol-composition').fill('Luna');await page.getByRole('button',{name:'Añadir Corazón vacío',exact:true}).click();
+        await copy(page.getByRole('button',{name:'Copiar composición',exact:true}),'Luna♡');
+        const fav=page.getByRole('button',{name:'Favorito Corazón vacío',exact:true});if(await fav.getAttribute('aria-pressed')!=='true')await fav.click();
+        await page.reload({waitUntil:'load'});await page.locator('#symbol-query').fill('U+2661');await page.getByRole('button',{name:'Favorito Corazón vacío',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Favorito Corazón vacío',exact:true}).getAttribute('aria-pressed'),'true');
+        return {searched:'U+2661',composition:'Luna♡',favoritePersisted:true};
+      });
+    }
   }finally{await context.close();}
-  assert.equal(checks.length,21);
+  assert.equal(checks.length,24);
   return checks;
 }

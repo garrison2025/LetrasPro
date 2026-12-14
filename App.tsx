@@ -27,6 +27,8 @@ const BigTextPage = lazy(() => import('./pages/BigTextPage'));
 const PrintableLettersPage = lazy(() => import('./pages/PrintableLettersPage'));
 const SignaturePage = lazy(() => import('./pages/SignaturePage'));
 const CurvedTextPage = lazy(() => import('./pages/CurvedTextPage'));
+const SmallLettersPage = lazy(() => import('./pages/SmallLettersPage'));
+const SymbolsPage = lazy(() => import('./pages/SymbolsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function App({ isStatic = false, helmetContext }: { isStatic?: boolean; helmetContext?: { helmet?: HelmetServerState } }) {
@@ -73,6 +75,10 @@ function App({ isStatic = false, helmetContext }: { isStatic?: boolean; helmetCo
                     <Route path="/moldes-de-letras-para-imprimir" element={<PrintableLettersPage />} />
                     <Route path="/generador-de-firmas-bonitas" element={<SignaturePage />} />
                     <Route path="/generador-de-texto-curvo" element={<CurvedTextPage />} />
+
+                    <Route path="/letras-pequenas" element={<SmallLettersPage />} />
+                    <Route path="/simbolos" element={<SymbolsPage key="symbols" />} />
+                    <Route path="/simbolos/corazones" element={<SymbolsPage key="hearts" hearts />} />
 
                     {/* Blog Pages */}
                     <Route path="/blog" element={<BlogIndexPage />} />

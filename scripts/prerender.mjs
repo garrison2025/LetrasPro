@@ -12,6 +12,9 @@ if (!adLoader) throw new Error('AdSense loader missing from the Vite template');
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite/manifest.json'), 'utf8'));
 const toolPages = {
+  '/letras-pequenas': 'SmallLettersPage',
+  '/simbolos': 'SymbolsPage',
+  '/simbolos/corazones': 'SymbolsPage',
   '/repetidor-de-texto': 'RepeaterPage',
   '/texto-glitch': 'GlitchPage',
   '/texto-invisible': 'InvisibleTextPage',
@@ -28,7 +31,7 @@ const toolPages = {
   '/404': 'NotFoundPage',
 };
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
-if (new Set(routes).size !== routes.length || routes.length !== 32) throw new Error('Unexpected route list; check sitemap and routes together.');
+if (new Set(routes).size !== routes.length || routes.length !== 35) throw new Error('Unexpected route list; check sitemap and routes together.');
 
 for (const route of [...routes, '/404']) {
   const { html, head } = await render(route);

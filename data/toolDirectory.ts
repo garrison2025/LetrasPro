@@ -93,6 +93,21 @@ export const TOOL_DIRECTORY = [
   {
     "title": "Laboratorio de texto",
     "items": [
+{
+  "path": "/letras-pequenas",
+  "label": "Letras Pequeñas",
+  "description": "Mayúsculas pequeñas, superíndices y subíndices"
+},
+{
+  "path": "/simbolos",
+  "label": "Símbolos",
+  "description": "Busca, combina y guarda caracteres Unicode"
+},
+{
+  "path": "/simbolos/corazones",
+  "label": "Corazones",
+  "description": "Corazones de texto y emoji para componer"
+},
       {
         "path": "/texto-invisible",
         "label": "Texto invisible",

@@ -35,7 +35,10 @@ const STATIC_PATHS = [
   '/terminos-y-condiciones',
   '/moldes-de-letras-para-imprimir',
   '/generador-de-firmas-bonitas',
-  '/generador-de-texto-curvo'
+  '/generador-de-texto-curvo',
+  '/letras-pequenas',
+  '/simbolos',
+  '/simbolos/corazones'
 ];
 
 const getBlogSlugs = () => {
