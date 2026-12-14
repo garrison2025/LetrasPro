@@ -5,7 +5,7 @@ export const UTILITY_ENTITIES: Record<string, {name:string; features:string[]}> 
   '/texto-invisible': {name:'Texto invisible',features:['Cuatro caracteres Unicode diferentes','Cantidad de 1 a 100','Copia manual']},
   '/texto-al-reves': {name:'Texto al revés',features:['Invertir el texto','Voltear caracteres','Copiar el resultado']},
   '/letras-grandes': {name:'Letras grandes',features:['Contorno ASCII y píxeles','Bloques Unicode','Ajustar separación','Copiar el resultado']},
-  '/moldes-de-letras-para-imprimir': {name:'Moldes de letras para imprimir',features:['Vista previa A4','Elegir tipografía y grosor de contorno','Exportar PNG y SVG','Imprimir']},
+  '/moldes-de-letras-para-imprimir': {name:'Moldes de letras para imprimir',features:['Vista previa A4','Elegir tipografía y grosor de contorno','Exportar PNG y SVG','Imprimir abecedario y números en varias hojas']},
   '/generador-de-firmas-bonitas': {name:'Generador de firmas bonitas',features:['Editar firma artística','Ajustar tamaño y espaciado','Exportar PNG y SVG']},
-  '/generador-de-texto-curvo': {name:'Generador de texto curvo',features:['Ajustar curvatura','Elegir tipografía y espaciado','Vista previa','Exportar PNG y SVG']},
+  '/generador-de-texto-curvo': {name:'Generador de texto curvo',features:['Ajustar curvatura y radio circular','Elegir tipografía y espaciado','Vista previa','Exportar PNG y SVG']},
 };

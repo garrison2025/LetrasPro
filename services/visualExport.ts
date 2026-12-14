@@ -50,11 +50,15 @@ export async function downloadPng(svg: string, filename: string, width = 1000, h
   }
 }
 
-export function printSvg(svg: string): boolean {
+export function printSvg(svg: string): boolean { return printSvgPages([svg]); }
+
+// Only locally generated, escaped SVG sources are passed to the print document.
+export function printSvgPages(pages: string[]): boolean {
+  if (!pages.length || pages.length > 37) return false;
   const popup = window.open('', '_blank', 'width=900,height=1000');
   if (!popup) return false;
   popup.document.open();
-  popup.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Molde de letras</title><style>@page{size:A4;margin:0}html,body{margin:0;background:white}svg{display:block;width:210mm;height:297mm;max-width:100%}@media screen{body{display:flex;justify-content:center;background:#eee}svg{box-shadow:0 2px 14px #ccc}}</style></head><body>' + svg + '</body></html>');
+  popup.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Molde de letras</title><style>@page{size:A4;margin:0}html,body{margin:0;background:white}svg{display:block;width:210mm;height:297mm;max-width:100%}.print-sheet{width:210mm;height:297mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid}.print-sheet:not(:last-child){break-after:page;page-break-after:always}@media screen{body{display:flex;flex-direction:column;align-items:center;gap:16px;background:#eee}.print-sheet{max-width:100%;height:auto}svg{box-shadow:0 2px 14px #ccc;height:auto}}</style></head><body>' + pages.map(svg=>'<section class="print-sheet">'+svg+'</section>').join('') + '</body></html>');
   popup.document.close();
   popup.focus();
   let printed = false;

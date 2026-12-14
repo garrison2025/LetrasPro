@@ -4,17 +4,17 @@ import { PageMetadata as Helmet } from '../components/PageMetadata';
 import { downloadPng, downloadSvg, escapeSvg } from '../services/visualExport';
 import { useFittedSvg } from '../hooks/useFittedSvg';
 
-type Direction = 'arriba' | 'abajo';
+type Direction = 'arriba' | 'abajo' | 'circle';
 const CURVE_FONTS={sans:'Arial, Helvetica, sans-serif',serif:'Georgia, serif',mono:'monospace',script:'cursive'} as const;
 type CurveFont=keyof typeof CURVE_FONTS;
 const field = 'w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-violet-500';
 
-function makeCurvedSvg(text: string, direction: Direction, curve: number, size: number, color: string, guide: boolean, font: CurveFont, spacing: number): string {
+function makeCurvedSvg(text: string, direction: Direction, curve: number, size: number, color: string, guide: boolean, font: CurveFont, spacing: number, radius: number): string {
   const safeText = escapeSvg(text.trim() || 'TEXTO CURVO');
   const safeColor = /^#[0-9a-f]{6}$/i.test(color) ? color : '#7c3aed';
   const y = direction === 'arriba' ? 338 : 152;
   const control = direction === 'arriba' ? y - curve * 2 : y + curve * 2;
-  const path = 'M 65 ' + y + ' Q 450 ' + control + ' 835 ' + y;
+  const path = direction === 'circle' ? `M 450 ${250+radius} A ${radius} ${radius} 0 1 1 450 ${250-radius} A ${radius} ${radius} 0 1 1 450 ${250+radius}` : 'M 65 ' + y + ' Q 450 ' + control + ' 835 ' + y;
   const guidePath = guide ? '<path d="' + path + '" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 7"/>' : '';
   const fontSize = Math.min(size, 1180 / Math.max(10, Array.from(text).length * 0.9));
   return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-label="Texto decorativo curvo">' +
@@ -32,9 +32,10 @@ export default function CurvedTextPage() {
   const [guide, setGuide] = useState(false);
   const [font,setFont]=useState<CurveFont>('sans');
   const [spacing,setSpacing]=useState(1);
+  const [radius,setRadius]=useState(150);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const source = useMemo(() => makeCurvedSvg(text, direction, curve, size, color, guide, font, spacing), [text, direction, curve, size, color, guide, font, spacing]);
+  const source = useMemo(() => makeCurvedSvg(text, direction, curve, size, color, guide, font, spacing, radius), [text, direction, curve, size, color, guide, font, spacing, radius]);
   const { previewRef, svg, fittedSize, measured } = useFittedSvg(source, 710);
   const filename = 'texto-curvo-' + (text || 'titulo');
   const exportPng = async () => {
@@ -61,8 +62,9 @@ export default function CurvedTextPage() {
         <fieldset><legend className="font-bold text-sm mb-2">Dirección de la curva</legend><div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={() => setDirection('arriba')} aria-pressed={direction === 'arriba'} className={'rounded-xl border px-3 py-3 font-semibold ' + (direction === 'arriba' ? 'bg-violet-100 text-violet-900 border-violet-600' : 'bg-slate-50 dark:bg-slate-700 dark:border-slate-600')}>Arco superior</button>
           <button type="button" onClick={() => setDirection('abajo')} aria-pressed={direction === 'abajo'} className={'rounded-xl border px-3 py-3 font-semibold ' + (direction === 'abajo' ? 'bg-violet-100 text-violet-900 border-violet-600' : 'bg-slate-50 dark:bg-slate-700 dark:border-slate-600')}>Arco inferior</button>
+          <button type="button" onClick={()=>setDirection('circle')} aria-pressed={direction==='circle'} className={'col-span-2 rounded-xl border px-3 py-3 font-semibold '+(direction==='circle'?'bg-violet-100 text-violet-900 border-violet-600':'bg-slate-50 dark:bg-slate-700 dark:border-slate-600')}>Círculo completo</button>
         </div></fieldset>
-        <div><label htmlFor="curve-angle" className="block font-bold text-sm mb-2">Curvatura: {curve}</label><input id="curve-angle" className="w-full accent-violet-700" type="range" min="0" max="180" step="5" value={curve} onChange={e => setCurve(Number(e.target.value))} /></div>
+        {direction==='circle'?<div><label htmlFor="curve-radius" className="block font-bold text-sm mb-2">Radio del círculo: {radius}px</label><input id="curve-radius" type="range" min="110" max="150" step="5" value={radius} onChange={e=>setRadius(Number(e.target.value))} className="w-full accent-violet-700"/></div>:<div><label htmlFor="curve-angle" className="block font-bold text-sm mb-2">Curvatura: {curve}</label><input id="curve-angle" className="w-full accent-violet-700" type="range" min="0" max="180" step="5" value={curve} onChange={e => setCurve(Number(e.target.value))} /></div>}
         <div><label htmlFor="curve-size" className="block font-bold text-sm mb-2">Tamaño: {size}px<span className="font-normal" role="status">{measured && fittedSize < size - 0.1 ? ` · ajustado a ${Number(fittedSize.toFixed(1))}px` : ''}</span></label><input id="curve-size" className="w-full accent-violet-700" type="range" min="24" max="90" step="1" value={size} onChange={e => setSize(Number(e.target.value))} /></div>
         <div className="flex items-center gap-4"><label htmlFor="curve-color" className="font-bold text-sm">Color</label><input id="curve-color" type="color" className="w-14 h-11 cursor-pointer" value={color} onChange={e => setColor(e.target.value)} /></div>
         <div><label htmlFor="curve-font" className="block font-bold text-sm mb-2">Tipografía</label><select id="curve-font" className={field} value={font} onChange={e=>setFont(e.target.value as CurveFont)}><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="mono">Monoespaciada</option><option value="script">Cursiva del sistema</option></select></div>
@@ -84,6 +86,7 @@ export default function CurvedTextPage() {
       <h2 id="ejemplo-exportacion">Cómo escribir texto arqueado</h2>
       <p>Escribe un título, elige la dirección del arco y ajusta la curvatura. Descarga <strong>PNG transparente</strong> para colocarlo encima de un diseño o <strong>SVG</strong> si necesitas seguir editando el trazado.</p>
       <p><strong>Ejemplo:</strong> la vista previa inicial coloca <strong>MI TEXTO CURVO</strong> sobre un arco hacia arriba. Cambia la dirección para comparar el mismo texto con el arco hacia abajo. Activa la línea guía para revisar el trazado y desactívala antes de descargar si quieres exportar solo las letras.</p>
+      <h2>Texto circular para sellos y emblemas</h2><p>Elige Círculo completo para colocar un título sobre una trayectoria circular. Ajusta el radio, el espaciado y la tipografía; el texto se centra en la parte superior del círculo y se reduce cuando necesita más espacio. Descarga SVG para editar la trayectoria o PNG transparente para usar el diseño.</p>
       <h2>Texto curvo para logotipos y carteles</h2>
       <p>Los arcos son útiles en invitaciones, etiquetas y proyectos personales. Prueba títulos cortos para mejorar la legibilidad; con frases largas, el generador reduce automáticamente el tamaño de letra para evitar que se salga del diseño.</p>
       <h2>Preguntas frecuentes</h2>

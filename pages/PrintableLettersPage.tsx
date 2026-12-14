@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageMetadata as Helmet } from '../components/PageMetadata';
-import { downloadPng, downloadSvg, escapeSvg, printSvg } from '../services/visualExport';
+import { downloadPng, downloadSvg, escapeSvg, printSvg, printSvgPages } from '../services/visualExport';
 import { useFittedSvg } from '../hooks/useFittedSvg';
 
 const TEMPLATE_FONTS={block:'Arial Black, Arial, sans-serif',serif:'Georgia, serif',mono:'monospace'} as const;
@@ -22,7 +22,9 @@ function buildTemplate(text: string, outlines: boolean, guides: boolean, font: T
 }
 
 export default function PrintableLettersPage() {
-  const [mode, setMode] = useState<'letter' | 'word'>('letter');
+  const [mode, setMode] = useState<'letter' | 'word' | 'batch'>('letter');
+  const [batch,setBatch]=useState<'alphabet'|'numbers'|'all'>('alphabet');
+  const [batchIndex,setBatchIndex]=useState(0);
   const [letter, setLetter] = useState('A');
   const [word, setWord] = useState('HOLA');
   const [outlines, setOutlines] = useState(true);
@@ -31,7 +33,9 @@ export default function PrintableLettersPage() {
   const [stroke,setStroke]=useState(2.8);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const text = mode === 'letter' ? letter : word;
+  const batchLetters=batch==='alphabet'?alphabet.slice(0,27):batch==='numbers'?alphabet.slice(27):alphabet;
+  const currentIndex=Math.min(batchIndex,batchLetters.length-1);
+  const text = mode === 'batch' ? batchLetters[currentIndex] : mode === 'letter' ? letter : word;
   const source = useMemo(() => buildTemplate(text, outlines, guides, font, stroke), [text, outlines, guides, font, stroke]);
   const { previewRef, svg } = useFittedSvg(source, 674);
   const filename = 'molde-letras-' + (text || 'a');
@@ -59,8 +63,8 @@ export default function PrintableLettersPage() {
       <section aria-label="Personaliza el molde" className="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
         <div>
           <label htmlFor="molde-mode" className="block mb-2 text-sm font-bold">Tipo de molde</label>
-          <select id="molde-mode" className={inputClass} value={mode} onChange={e => setMode(e.target.value as 'letter' | 'word')}>
-            <option value="letter">Letra o número grande</option><option value="word">Nombre o palabra</option>
+          <select id="molde-mode" className={inputClass} value={mode} onChange={e => setMode(e.target.value as 'letter' | 'word' | 'batch')}>
+            <option value="letter">Letra o número grande</option><option value="word">Nombre o palabra</option><option value="batch">Abecedario o números (varias hojas)</option>
           </select>
         </div>
         {mode === 'letter' ? <div>
@@ -69,6 +73,12 @@ export default function PrintableLettersPage() {
             {alphabet.map(char => <option key={char} value={char}>{char}</option>)}
           </select>
           <div className="flex flex-wrap gap-1 mt-3" aria-label="Abecedario de acceso rápido">{alphabet.slice(0, 27).map(char => <button key={char} type="button" onClick={() => setLetter(char)} aria-pressed={char === letter} className={'w-9 h-9 rounded-md text-sm font-bold border ' + (char === letter ? 'bg-violet-700 text-white' : 'bg-slate-50 dark:bg-slate-700 dark:border-slate-600')}>{char}</button>)}</div>
+        </div> : mode === 'batch' ? <div>
+          <label htmlFor="molde-batch" className="block mb-2 text-sm font-bold">Juego de hojas A4</label>
+          <select id="molde-batch" className={inputClass} value={batch} onChange={event=>{setBatch(event.target.value as typeof batch);setBatchIndex(0);}}><option value="alphabet">Abecedario español (27 hojas)</option><option value="numbers">Números 0–9 (10 hojas)</option><option value="all">Letras y números (37 hojas)</option></select>
+          <div className="flex items-center justify-between gap-2 mt-3"><button type="button" aria-label="Hoja anterior" disabled={currentIndex===0} onClick={()=>setBatchIndex(currentIndex-1)} className="rounded-lg border px-3 py-2 disabled:opacity-40">←</button><span role="status">Hoja {currentIndex+1} de {batchLetters.length} · {text}</span><button type="button" aria-label="Hoja siguiente" disabled={currentIndex===batchLetters.length-1} onClick={()=>setBatchIndex(currentIndex+1)} className="rounded-lg border px-3 py-2 disabled:opacity-40">→</button></div>
+          <button type="button" className={buttonClass+' w-full mt-3'} onClick={()=>{setError('');if(!printSvgPages(batchLetters.map(char=>buildTemplate(char,outlines,guides,font,stroke))))setError('Activa las ventanas emergentes para imprimir.');}}>Imprimir todas las hojas / PDF</button>
+          <p className="text-xs mt-2">Los botones PNG y SVG guardan solo la hoja seleccionada. El botón de impresión múltiple abre un documento con una letra o número por página.</p>
         </div> : <div>
           <label htmlFor="molde-word" className="block mb-2 text-sm font-bold">Tu nombre o palabra (máx. 24 caracteres)</label>
           <input id="molde-word" className={inputClass} value={word} maxLength={24} onChange={e => setWord(e.target.value)} placeholder="Ej. FELIZ CUMPLE" />
@@ -94,6 +104,7 @@ export default function PrintableLettersPage() {
       <h2 id="ejemplo-exportacion">Cómo imprimir un molde de letras en A4</h2>
       <p>Para recortar o colorear un molde, selecciona una letra o escribe un nombre, activa <strong>Letras huecas para colorear</strong> y pulsa <strong>Imprimir A4 / PDF</strong>. En el diálogo del navegador puedes imprimir la hoja o guardarla como PDF.</p>
       <p><strong>Ejemplo:</strong> la vista previa inicial muestra la letra <strong>A</strong> hueca en una hoja A4. Elige <strong>Ñ</strong> en el selector para generar el mismo tipo de molde con esa letra. Usa SVG si necesitas ajustar el diseño en un editor y PNG si solo quieres insertar el molde como imagen.</p>
+      <h2>Abecedario completo para imprimir</h2><p>Selecciona el modo de varias hojas para preparar las 27 letras del abecedario español, los diez números o ambos. Cada carácter ocupa una hoja A4. Puedes revisar una hoja, cambiar el tipo de letra y el contorno, e imprimir todo en un solo diálogo o guardar el documento como PDF.</p>
       <h2>Consejos para imprimir sin perder calidad</h2>
       <p>Usa una escala del 100 % para conservar las proporciones de la hoja. Si necesitas un tamaño exacto en centímetros, comprueba las opciones de escala de tu impresora antes de cortar el molde. Los nombres largos reducen su tamaño automáticamente para caber en la página.</p>
       <h2>Preguntas frecuentes</h2>
