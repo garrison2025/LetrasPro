@@ -171,7 +171,13 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
       "price": "0",
       "priceCurrency": "USD"
     },
-    "featureList": ["Convertir texto Unicode", "Comparar estilos", "Copiar texto", "Descargar una imagen PNG"]
+    "featureList": ["Convertir texto Unicode", "Comparar estilos", "Copiar texto", "Descargar una imagen PNG", ...(({
+      "/letras-para-instagram": ["Editar biografía por líneas", "Decorar el nombre visible sin cambiar el contacto"],
+      "/letras-para-tiktok": ["Editar biografía por líneas", "Decorar el nombre visible"],
+      "/nicks-para-free-fire": ["Combinar nick y clan", "Comparar marcos de símbolos"],
+      "/letras-para-whatsapp": ["Preparar ocho formatos nativos de mensajes"],
+      "/letras-para-discord": ["Preparar formato Markdown para mensajes"],
+    } as Record<string,string[]>)[config.path] || [])]
   };
 
   // Breadcrumb Structured Data (JSON-LD)

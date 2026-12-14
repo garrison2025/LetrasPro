@@ -12,6 +12,7 @@ on:
       - recovery/discord-glitch-tools
       - recovery/graphic-layout-tools
       - recovery/circle-batch-print
+      - recovery/query-evidence
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'

@@ -8,7 +8,7 @@ export const GENERATOR_ANSWERS: Record<string, { question: string; answer: strin
   '/letras-para-instagram': {
     question: '¿Cómo preparo letras para mi perfil de Instagram?',
     summary: 'Prepara una frase corta para tu perfil; comprueba el resultado antes de guardar.',
-    answer: 'Convierte una frase corta y pruébala primero en el nombre visible o la biografía. Conserva una versión normal de tu nombre para que siga siendo reconocible. La vista previa de este sitio muestra el texto generado; no confirma que Instagram acepte todos sus caracteres.',
+    answer: 'Para preparar letras para IG, escribe tu nombre visible en el editor de biografía por líneas, selecciona un estilo y deja la actividad y el contacto en texto normal. Copia la composición completa. El nombre de usuario @ es un campo distinto; la vista previa local no confirma que Instagram acepte todos sus caracteres.',
   },
   '/nicks-para-free-fire': {
     question: '¿Cómo elijo un nick antes de cambiarlo en Free Fire?',
