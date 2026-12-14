@@ -43,7 +43,7 @@ function readNotes(): Comment[] | null {
   }
 }
 
-const CommentsSection: React.FC = () => {
+const CommentsSection: React.FC<{showGeneralTips?: boolean}> = ({ showGeneralTips = true }) => {
   const [comments, setComments] = useState<Comment[]>([]);
   const [newComment, setNewComment] = useState('');
   const [username, setUsername] = useState('');
@@ -101,13 +101,14 @@ const CommentsSection: React.FC = () => {
 
   return (
     <section className="max-w-3xl mx-auto bg-white dark:bg-slate-800 rounded-[2.5rem] p-6 sm:p-10 border border-slate-100 dark:border-slate-700 shadow-sm mt-12 mb-12">
+      {showGeneralTips && <div data-general-usage-tips="true">
       <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-6">Consejos de uso</h2>
       <div className="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-10">
         {USAGE_TIPS.map((tip, index) => <FormattedText key={index} text={tip} />)}
-      </div>
+      </div></div>}
       <div className="flex items-center gap-3 mb-3">
         <MessageSquare className="text-primary-600 dark:text-primary-400" aria-hidden="true" />
-        <h3 className="text-xl font-black text-slate-900 dark:text-white">Tus notas</h3>
+        {showGeneralTips ? <h3 className="text-xl font-black text-slate-900 dark:text-white">Tus notas</h3> : <h2 className="text-xl font-black text-slate-900 dark:text-white">Tus notas</h2>}
       </div>
       <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">Se guardan solo en este navegador. No se publican ni se envían al sitio; otros visitantes no pueden verlas.</p>
       <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">{comments.length} notas guardadas. Con 8 o más notas, elimina una antes de guardar otra. No se reemplazan automáticamente.</p>

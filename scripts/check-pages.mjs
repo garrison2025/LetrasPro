@@ -142,6 +142,8 @@ for (const url of urls) {
   if (pageName === 'GeneratorPage') {
     assert.ok(application, `Generator application entity: ${route}`);
     assert.match(html, /data-generated-comparison="[1-3]"/, `Real generated comparison: ${route}`);
+    assert.equal(html.includes('data-general-usage-tips="true"'), route === '/', `General tips are homepage-only: ${route}`);
+    assert.match(html, /id="note-text"/, `Local notes remain available: ${route}`);
     assert.ok((html.match(/data-comparison-row=/g) || []).length >= 1, `Visible conversion rows: ${route}`);
     assert.ok(html.includes('href="https://www.unicode.org/faq/ligature_digraph.html"'), `Unicode presentation guidance: ${route}`);
     if (application.dateModified) assert.equal(application.dateModified, sitemapDates.get(route), `WebApplication date matches sitemap: ${route}`);
