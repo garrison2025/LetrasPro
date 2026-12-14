@@ -132,6 +132,18 @@ for (const url of urls) {
   }
   const application = entities.find(entity => entity['@type'] === 'WebApplication');
   if (application) {
+    assert.equal(application.url, canonical[1], `Application canonical: ${route}`);
+    assert.equal(application.mainEntityOfPage['@id'], webpage['@id']);
+    assert.equal(webpage.mainEntity['@id'], application['@id']);
+    assert.equal(application.publisher['@id'], organization['@id']);
+    assert.equal(application.offers.price, '0');
+    assert.ok(application.featureList?.length, `Real application capabilities: ${route}`);
+  }
+  if (pageName === 'GeneratorPage') {
+    assert.ok(application, `Generator application entity: ${route}`);
+    assert.match(html, /data-generated-comparison="[1-3]"/, `Real generated comparison: ${route}`);
+    assert.ok((html.match(/data-comparison-row=/g) || []).length >= 1, `Visible conversion rows: ${route}`);
+    assert.ok(html.includes('href="https://www.unicode.org/faq/ligature_digraph.html"'), `Unicode presentation guidance: ${route}`);
     if (application.dateModified) assert.equal(application.dateModified, sitemapDates.get(route), `WebApplication date matches sitemap: ${route}`);
     assert.equal(application.publisher['@id'], organization['@id']);
     assert.equal(webpage.author?.['@id'], `${siteUrl}/sobre-nosotros#equipo-editorial`);
@@ -151,6 +163,7 @@ for (const url of urls) {
     assert.ok(html.includes('href="https://www.unicode.org/faq/font_keyboard.html"'), `Primary technical source: ${route}`);
     assert.ok(html.includes('href="/sobre-nosotros#equipo-editorial"'), `Editorial attribution: ${route}`);
   }
+  if (['RepeaterPage','GlitchPage','InvisibleTextPage','FlipTextPage','BigTextPage','PrintableLettersPage','SignaturePage','CurvedTextPage'].includes(pageName)) assert.ok(application, `Utility application entity: ${route}`);
   const article = entities.find(entity => entity['@type'] === 'BlogPosting');
   if (article) {
     assert.match(html, /data-article-summary[^>]*>[^<]+<\/p>/, `Crawlable article summary: ${route}`);

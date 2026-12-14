@@ -6,6 +6,7 @@ on:
       - recovery/postlaunch-quality
       - recovery/pwa-live-validation
       - recovery/theme-export-validation
+      - recovery/seo-geo-evidence
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - '.github/workflows/c7-browser-evidence.yml'
