@@ -888,7 +888,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
           </section>}
 
           {/* Local notes and practical usage tips */}
-          <CommentsSection />
+          <CommentsSection showGeneralTips={config.path === '/'} />
 
           {/* Related Tools (Internal Linking Mesh) */}
           {config.recommendations && config.recommendations.length > 0 && (
