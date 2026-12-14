@@ -18,6 +18,7 @@ on:
       - recovery/aesthetic-elegant
       - recovery/crown-nicks
       - recovery/rare-name-design
+      - recovery/free-fire-ready-ideas-evidence
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'

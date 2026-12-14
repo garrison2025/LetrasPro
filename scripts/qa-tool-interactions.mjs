@@ -314,7 +314,24 @@ export async function auditTools(browser, origin, out) {
       await page.locator('#rare-text').fill('');assert.equal(await page.getByRole('button',{name:'Copiar códigos Unicode',exact:true}).isDisabled(),true);
       return {exactCopy:true,unicodeInspection:true,emptyInput:true};
     });
+    await run('/nicks-para-free-fire','Ready nickname themes, exact clipboard and transfer to editor',async()=>{
+      const ideas=page.locator('[data-nick-ideas]');
+      assert.equal(await ideas.locator('[data-ready-nick]').count(),6);
+      await ideas.locator('#nick-idea-theme').selectOption('dark');
+      assert.equal(await ideas.locator('[data-ready-nick]').count(),4);
+      const visible=await ideas.locator('[data-ready-nick="Niebla"]').textContent();
+      assert.equal(visible,'༺ Niebla ༻');
+      await copy(ideas.getByRole('button',{name:'Copiar nombre Niebla',exact:true}),visible);
+      await ideas.getByRole('button',{name:'Editar nombre Niebla',exact:true}).click();
+      const field=page.locator('#profile-workbench-name');
+      assert.equal(await field.inputValue(),'Niebla');
+      assert.ok(await field.isVisible());
+      await ideas.locator('#nick-idea-theme').selectOption('minimal');
+      assert.equal(await ideas.locator('[data-ready-nick="Vértice"]').textContent(),'Vértice');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      return {initialIdeas:6,themedIdeas:4,exactCopy:true,editTransfer:true,mobileFit:true};
+    });
   }finally{await context.close();}
-  assert.equal(checks.length,28);
+  assert.equal(checks.length,29);
   return checks;
 }
