@@ -1,0 +1,37 @@
+name: C7 browser evidence (preview branch only)
+on:
+  push:
+    branches:
+      - recovery/c7-editorial-ui
+    paths:
+      - 'scripts/qa-c7-browser.mjs'
+      - '.github/workflows/c7-browser-evidence.yml'
+  workflow_dispatch:
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install isolated browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/letraspro-qa" --no-audit --no-fund --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/letraspro-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Record browser and domain evidence (advisory)
+        env:
+          LP_PLAYWRIGHT_MODULE: ${{ runner.temp }}/letraspro-qa/node_modules/playwright/index.mjs
+        run: node scripts/qa-c7-browser.mjs
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c7-browser-evidence
+          path: qa-browser/
+          retention-days: 7
+          if-no-files-found: warn
