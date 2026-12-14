@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { pathToFileURL } from 'node:url';
+import { auditTools } from './qa-tool-interactions.mjs';
 
 const out = 'qa-browser';
 await fs.mkdir(out, { recursive: true });
@@ -133,6 +134,7 @@ try {
     }catch(e){check.pass=false;check.error=String(e);}
     report.interactions.push(check);
   }finally{await darkContext.close();}
+  report.toolChecks=await auditTools(browser,origin,out);
   const offlineCheck={name:'Online navigation uses network; cold offline navigation uses its own snapshot'};
   const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
   await context.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
@@ -202,4 +204,4 @@ for(const pathname of ['/robots.txt','/sitemap.xml','/app-version.json','/ads.tx
   report.domains.push(item);
 }
 await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
-console.log(JSON.stringify({routes:report.routes.length,failed:report.routes.filter(r=>!r.pass),darkRoutes:report.darkRoutes?.length,darkFailed:report.darkRoutes?.filter(r=>!r.pass),interactions:report.interactions,domains:report.domains},null,2));
+console.log(JSON.stringify({routes:report.routes.length,failed:report.routes.filter(r=>!r.pass),darkRoutes:report.darkRoutes?.length,darkFailed:report.darkRoutes?.filter(r=>!r.pass),interactions:report.interactions,toolChecks:report.toolChecks,domains:report.domains},null,2));

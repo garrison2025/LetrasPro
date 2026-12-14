@@ -1,0 +1,141 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+// Read-only browser audit against the local production build. A route pass
+// means its named workflow passed, not every possible option or real app acceptance.
+export async function auditTools(browser, origin, out) {
+  const generators=['/','/letras-cursivas','/letras-tatuajes','/letras-goticas','/letras-graffiti','/letras-amino','/letras-facebook','/letras-tattoo','/letras-para-instagram','/nicks-para-free-fire','/letras-para-whatsapp','/letras-para-tiktok','/letras-para-discord'];
+  const checks=[];
+  const context=await browser.newContext({viewport:{width:390,height:844},permissions:['clipboard-read','clipboard-write'],acceptDownloads:true,serviceWorkers:'block'});
+  await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const page=await context.newPage();
+  page.setDefaultTimeout(8000);
+  let errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  const copy=async(button,expected)=>{
+    await page.evaluate(()=>navigator.clipboard.writeText('QA_SENTINEL'));
+    await button.click();
+    await page.waitForFunction(async()=>await navigator.clipboard.readText()!=='QA_SENTINEL');
+    const actual=await page.evaluate(()=>navigator.clipboard.readText());
+    assert.equal(actual.normalize('NFC'),expected.normalize('NFC'));
+    return actual.length;
+  };
+  const run=async(route,workflow,fn)=>{
+    const item={route,workflow}; errors=[];
+    try {
+      const response=await page.goto(origin+route,{waitUntil:'load',timeout:20000});
+      assert.equal(response.status(),200);
+      await page.waitForTimeout(200);
+      item.evidence=await fn();
+      item.errors=[...errors];assert.equal(errors.length,0);
+      item.pass=true;
+    }catch(e){
+      item.pass=false;item.error=String(e);
+      await page.screenshot({path:path.join(out,'tool-failure-'+(route==='/'?'home':route.slice(1))+'.png'),animations:'disabled'}).catch(()=>{});
+    }
+    checks.push(item);
+  };
+  try{
+    for(const route of generators){
+      await run(route,'Edit accented input, compare visible result and real clipboard; favorite toggles',async()=>{
+        const input=page.getByLabel('Texto para convertir',{exact:true});
+        const card=page.locator('.lp-font-card').first();
+        const sample=card.locator('.lp-font-sample');
+        await input.fill('Prueba Ñ 42');
+        await page.waitForTimeout(450);
+        const before=await sample.textContent();
+        await input.fill('Luna ñ 73');
+        await page.waitForTimeout(450);
+        const output=await sample.textContent();
+        assert.ok(output&&before!==output,'Preview updates after editing');
+        const units=await copy(card.getByRole('button',{name:/^Copiar estilo de letra/}),output);
+        const favorite=card.getByRole('button',{name:/favoritos$/});
+        const previous=await favorite.getAttribute('aria-pressed');
+        await favorite.click();
+        assert.equal(await favorite.getAttribute('aria-pressed'),previous==='true'?'false':'true');
+        await favorite.click();
+        if(route==='/letras-para-whatsapp'){
+          await input.fill('  Hola ñ  \n\n Mundo ');
+          await page.locator('.lp-native-format').getByRole('button',{name:'Numeración',exact:true}).click();
+          assert.equal(await page.locator('#native-format-result').inputValue(),'1.   Hola ñ  \n\n2.  Mundo ');
+          await copy(page.getByRole('button',{name:'Copiar formato nativo',exact:true}),'1.   Hola ñ  \n\n2.  Mundo ');
+        }
+        if(route==='/nicks-para-free-fire'){
+          await page.getByRole('button',{name:'Estrellas',exact:true}).click();
+          assert.equal(await page.locator('#lp-decoration').inputValue(),'stars');
+        }
+        return {clipboardUnits:units,previewChanged:true,favoriteToggled:true};
+      });
+    }
+    await run('/repetidor-de-texto','Repeat three times with comma, copy, invalidate stale result',async()=>{
+      await page.locator('#repeat-text').fill('Hola');
+      await page.locator('#repeat-count').fill('3');
+      await page.getByRole('button',{name:'Coma',exact:true}).click();
+      await page.getByRole('button',{name:'Generar Texto',exact:true}).click();
+      const result=page.getByLabel('Resultado del texto repetido');
+      assert.equal(await result.inputValue(),'Hola, Hola, Hola');
+      const button=page.getByRole('button',{name:'Copiar',exact:true});
+      await copy(button,await result.inputValue());
+      await page.locator('#repeat-count').fill('4');
+      assert.equal(await button.isDisabled(),true);
+      return {result:'Hola, Hola, Hola',staleCopyBlocked:true};
+    });
+    await run('/texto-invisible','Copy U+3164 three times; alternate character and manual selection',async()=>{
+      await page.locator('#invisible-quantity').fill('3');
+      await copy(page.getByRole('button',{name:'Copiar Carácter',exact:true}),'\u3164'.repeat(3));
+      await copy(page.getByRole('button',{name:/Copiar Espacio Pequeño/}),'\u200b'.repeat(3));
+      await page.locator('#invisible-quantity').fill('5');
+      assert.equal(await page.locator('#manual-invisible').inputValue(),'\u200b'.repeat(5));
+      return {initialUnits:3,manualUnits:5,codePoint:'U+200B'};
+    });
+    await run('/texto-glitch','Zero all sliders and copy the unchanged input',async()=>{
+      await page.getByLabel('Texto para efecto glitch').fill('Noche ñ');
+      for(const name of ['Caos superior','Caos medio','Caos inferior']){
+        const slider=page.getByRole('slider',{name,exact:true});
+        await slider.focus();await slider.press('Home');
+      }
+      await page.waitForTimeout(250);
+      await copy(page.getByRole('button',{name:'Copiar Texto Maldito',exact:true}),'Noche ñ');
+      return {zeroLevelsPreserveText:true};
+    });
+    await run('/texto-al-reves','Reverse accents and emoji, copy exact output',async()=>{
+      await page.getByLabel('Texto a invertir').fill('A😊ñ');
+      await page.getByRole('button',{name:'Espejo / Invertir',exact:true}).click();
+      assert.equal(await page.getByLabel('Texto convertido').inputValue(),'ñ😊A');
+      await copy(page.getByRole('button',{name:'Copiar',exact:true}),'ñ😊A');
+      return {result:'ñ😊A'};
+    });
+    await run('/letras-grandes','Generate ASCII and copy exact visible multiline art',async()=>{
+      await page.locator('#big-text-input').fill('AÑO');
+      const result=await page.getByRole('region',{name:'Vista previa de arte ASCII'}).locator('pre').textContent();
+      assert.ok(result&&result.split('\n').length>=3);
+      await copy(page.getByRole('button',{name:'Copiar arte ASCII'}),result);
+      return {lines:result.split('\n').length};
+    });
+    for(const [route,edit,expected,w,h] of [
+      ['/moldes-de-letras-para-imprimir',async()=>{await page.locator('#molde-mode').selectOption('word');await page.locator('#molde-word').fill('LUNA');},'LUNA',794,1123],
+      ['/generador-de-firmas-bonitas',async()=>{await page.locator('#firma-name').fill('Ana Luna');},'Ana Luna',900,400],
+      ['/generador-de-texto-curvo',async()=>{await page.locator('#curve-text').fill('LUNA');await page.getByRole('button',{name:'Arco inferior'}).click();},'LUNA',900,500]
+    ]){
+      await run(route,'Edit graphic, download and inspect SVG and PNG bytes',async()=>{
+        await edit();await page.waitForTimeout(300);
+        const download=async(label,ext)=>{
+          const pending=page.waitForEvent('download',{timeout:15000});
+          await page.getByRole('button',{name:label,exact:true}).click();
+          const file=path.join(out,route.slice(1)+'.'+ext);
+          await (await pending).saveAs(file);
+          return fs.readFile(file);
+        };
+        const svg=(await download('Descargar SVG','svg')).toString('utf8');
+        assert.ok(svg.includes('<svg')&&svg.includes(expected),'SVG includes edited input');
+        const png=await download('Descargar PNG','png');
+        assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+        assert.equal(png.readUInt32BE(16),w);assert.equal(png.readUInt32BE(20),h);
+        return {svgText:expected,pngWidth:w,pngHeight:h};
+      });
+    }
+  }finally{await context.close();}
+  assert.equal(checks.length,21);
+  return checks;
+}

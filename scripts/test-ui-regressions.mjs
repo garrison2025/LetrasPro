@@ -686,6 +686,12 @@ test('WhatsApp native formatting uses original text and stays off other generato
     assert.equal(output().props.value,'*Hola ñ*');
     await act(async()=>button(renderer,'Cursiva').props.onClick());
     assert.equal(output().props.value,'_Hola ñ_');
+    await act(async()=>input().props.onChange({target:{value:'  Hola ñ  \n\n Mundo '}}));
+    assert.equal(output().props.value,'  _Hola ñ_  \n\n _Mundo_ ');
+    await act(async()=>button(renderer,'Monoespaciado').props.onClick());
+    assert.equal(output().props.value,'  ```Hola ñ```  \n\n ```Mundo``` ');
+    await act(async()=>button(renderer,'Numeración').props.onClick());
+    assert.equal(output().props.value,'1.   Hola ñ  \n\n2.  Mundo ');
     await act(async()=>navigate('/nicks-para-free-fire'));
     assert.equal(renderer.root.findAllByProps({id:'native-format-result'}).length,0);
     await act(async()=>renderer.root.findByProps({'aria-label':'Estrellas'}).props.onClick());

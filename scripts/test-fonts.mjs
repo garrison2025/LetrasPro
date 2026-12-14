@@ -135,3 +135,12 @@ test('the font catalogue retains its IDs, order and complete source alphabet', (
     }
   }
 });
+
+
+test('Spanish search phrases resolve real style families without escaping route scope', () => {
+  for (const [query, name] of [['letras en negrita','Sans Bold'],['letras cursivas','Cursive Bold'],['letras pequeñas','Small Caps'],['letras burbuja','Bubble'],['fuente cuadradas','Square'],['máquina de escribir','Typewriter'],['letras doble trazo','Double Struck'],['fraktur','Gothic Normal'],['texto tachado','Tachado'],['texto subrayado','Subrayado']]) {
+    assert.ok(filterFontsBySearch(FONTS, query).includes(font(name)), query);
+  }
+  const scoped=FONTS.filter(item=>item.category==='sans');
+  assert.ok(filterFontsBySearch(scoped,'letras en negrita').every(item=>scoped.includes(item)));
+});
