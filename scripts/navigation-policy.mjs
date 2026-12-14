@@ -16,8 +16,10 @@ export function navigationPolicy(routes) {
     }),
     runtimeCaching: routes.map(route => ({
       urlPattern: new RegExp('^https?://' + host + escapeRegExp(route) + (route === '/' ? '' : '/?') + '(?:\\?[^#]*)?$'),
+      // Workbox generateSW permits timeout options only with NetworkFirst.
+      // Do not maintain a second stale HTML runtime cache.
       handler: 'NetworkOnly',
-      options: { networkTimeoutSeconds: 8, precacheFallback: { fallbackURL: route + OFFLINE_QUERY } },
+      options: { precacheFallback: { fallbackURL: route + OFFLINE_QUERY } },
     })),
   };
 }

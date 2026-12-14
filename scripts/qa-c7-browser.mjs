@@ -80,10 +80,10 @@ try {
   // Exercise the real installed worker rather than only inspecting the generated manifest.
   const offlineCheck={name:'Online navigation uses network; cold offline navigation uses its own snapshot'};
   const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
+  await context.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
   try {
     const page=await context.newPage();
     await page.goto(origin+'/',{waitUntil:'load',timeout:30000});
-    await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:60000});
     const file='dist/index.html';
     const original=await fs.readFile(file,'utf8');
