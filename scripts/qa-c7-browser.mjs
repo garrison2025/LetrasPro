@@ -77,6 +77,38 @@ try {
     }
     await context.close();
   }
+  // Exercise the real installed worker rather than only inspecting the generated manifest.
+  const offlineCheck={name:'Online navigation uses network; cold offline navigation uses its own snapshot'};
+  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
+  await context.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
+  try {
+    const page=await context.newPage();
+    await page.goto(origin+'/',{waitUntil:'load',timeout:30000});
+    await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:60000});
+    const file='dist/index.html';
+    const original=await fs.readFile(file,'utf8');
+    try{
+      await fs.writeFile(file,original.replace('</head>','<meta name="lp-network-qa" content="fresh"></head>'));
+      await page.goto(origin+'/?qa=online',{waitUntil:'load',timeout:30000});
+      assert.equal(await page.locator('meta[name=lp-network-qa]').getAttribute('content'),'fresh');
+      offlineCheck.onlineFresh=true;
+    }finally{await fs.writeFile(file,original);}
+    await context.setOffline(true);
+    for(const route of ['/','/letras-cursivas','/texto-invisible']){
+      const response=await page.goto(origin+route+'?q=Elegante',{waitUntil:'load',timeout:30000});
+      assert.equal(response.status(),200);
+      assert.equal(await page.locator('h1').count(),1);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://conversordeletrasbonitas.org'+route);
+      assert.equal(await page.locator('meta[name=lp-network-qa]').count(),0);
+    }
+    offlineCheck.offlineRoutes=3;
+    let missingFailed=false;
+    try { const response=await page.goto(origin+'/__letraspro_missing_page__',{waitUntil:'load',timeout:10000}); missingFailed=response.status()!==200; }catch{missingFailed=true;}
+    assert.ok(missingFailed,'Unknown offline URL must not become homepage');
+    offlineCheck.pass=true;
+  }catch(e){offlineCheck.pass=false;offlineCheck.error=String(e);}
+  finally{await context.close();}
+  report.interactions.push(offlineCheck);
 }finally{await browser?.close();server.kill();}
 for(const url of [
   'https://conversordeletrasbonitas.org/',
@@ -99,6 +131,20 @@ for(const url of [
     }
   }catch(e){result.error=String(e);}
   report.domains.push(result);
+}
+// Read production crawl files and release independently; no spoofed Googlebot.
+for(const pathname of ['/robots.txt','/sitemap.xml','/app-version.json','/ads.txt']){
+  const item={url:'https://conversordeletrasbonitas.org'+pathname};
+  try{
+    const response=await fetch(item.url,{redirect:'manual',signal:AbortSignal.timeout(15000)});
+    item.status=response.status;item.mitigated=response.headers.get('cf-mitigated');
+    const body=await response.text();
+    if(pathname==='/robots.txt'){item.robots=body.slice(0,2500);item.pass=response.ok&&body.includes('Sitemap: https://conversordeletrasbonitas.org/sitemap.xml');}
+    if(pathname==='/sitemap.xml'){item.urls=[...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);item.pass=response.ok&&item.urls.length===routes.length&&item.urls.every(url=>new URL(url).origin==='https://conversordeletrasbonitas.org');}
+    if(pathname==='/app-version.json'){item.release=JSON.parse(body);item.pass=response.ok&&typeof item.release.release==='string';}
+    if(pathname==='/ads.txt'){item.adsense=body.includes('google.com, pub-1528586776567779');item.pass=response.ok&&item.adsense;}
+  }catch(e){item.pass=false;item.error=String(e);}
+  report.domains.push(item);
 }
 await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
 console.log(JSON.stringify({routes:report.routes.length,failed:report.routes.filter(r=>!r.pass),interactions:report.interactions,domains:report.domains},null,2));
