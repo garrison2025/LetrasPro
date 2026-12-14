@@ -23,7 +23,7 @@ export const BLOG_POSTS: BlogPost[] = [
    <p><strong>Si falla:</strong> si desaparece una letra, se ve un cuadro vacío o el nombre se rechaza, conserva el nombre normal y decora solo una frase secundaria. Mantén direcciones, teléfonos y horarios sin transformar. El criterio de éxito es que se lea y conserve el significado, no un aumento prometido de seguidores.</p>
    <p><strong>Referencia técnica:</strong> <a href="https://www.unicode.org/faq/font_keyboard.html" target="_blank" rel="noopener noreferrer">Unicode explica la diferencia entre caracteres y fuentes</a>. Cambiar los caracteres no instala una tipografía nueva.</p>
 
-      <p>Si alguna vez te has preguntado cómo hacen los influencers para tener esas biografías con letras cursivas, negritas o con símbolos extraños, has llegado al lugar correcto. En esta guía extensa, desglosaremos todo lo que necesitas saber sobre las <a href="https://conversordeletrasbonitas.org/letras-facebook">letras para Facebook</a>, Instagram y otras plataformas, asegurando que tu perfil no pase desapercibido en 2025.</p>
+      <p>Esta guía explica cómo preparar texto Unicode decorativo para <a href="https://conversordeletrasbonitas.org/letras-facebook">Facebook</a> e Instagram, comparar su lectura con el original y comprobarlo en el campo de destino antes de publicar.</p>
 
       <h2>¿Por qué la tipografía importa en Redes Sociales?</h2>
       
@@ -38,7 +38,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <ul>
         <li><strong>Retención de la atención:</strong> El ojo humano está entrenado para ignorar la homogeneidad. Un texto en negrita o gótico actúa como un "rompe-patrones" que detiene el deslizamiento infinito en el feed.</li>
         <li><strong>Identidad de Marca Sólida:</strong> La coherencia es clave. Si tu marca personal es elegante y sofisticada, las <a href="https://conversordeletrasbonitas.org/letras-cursivas">letras cursivas</a> refuerzan ese mensaje subliminalmente. Por el contrario, si gestionas una cuenta de estilo urbano o gaming, el estilo graffiti o gótico comunica pertenencia a esa cultura.</li>
-        <li><strong>Jerarquía Visual Efectiva:</strong> Plataformas como Instagram no permiten hacer "negritas" nativamente en las descripciones. Un conversor externo es la única forma de resaltar títulos, ofertas o palabras clave (keywords) dentro de un bloque de texto plano.</li>
+        <li><strong>Jerarquía Visual Efectiva:</strong> El texto Unicode decorativo puede distinguir visualmente un título breve. No equivale a la negrita nativa; también puedes separar líneas o usar signos para organizar el contenido.</li>
       </ul>
 
       <h2>¿Cómo funciona técnicamente un Conversor de Letras Bonitas?</h2>
@@ -222,7 +222,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
       <h2>Símbolos Especiales para Acompañar tu Nick</h2>
       
-      <p>Un buen nombre no es solo letras; los símbolos son el marco que encuadra tu obra maestra. Aquí tienes una lista de los más populares y compatibles con Free Fire y <a href="https://conversordeletrasbonitas.org/letras-amino">Amino</a>:</p>
+      <p>Un buen nombre no es solo letras; los símbolos son el marco que encuadra tu obra maestra. Aquí tienes ejemplos para probar en Free Fire y <a href="https://conversordeletrasbonitas.org/letras-amino">Amino</a>:</p>
       
       <blockquote>
         <p><strong>Truco Secreto de Pro Player:</strong> Coloca las famosas "alas" ꧁ Nombre ꧂ alrededor de tu nick para centrar la atención en el texto medio. Es el formato más usado por los jugadores Top Global.</p>
@@ -242,7 +242,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <ol>
         <li><strong>Comprueba cada símbolo:</strong> Tanto los emojis de colores como los símbolos en blanco y negro pueden ser rechazados o verse distintos. Prueba uno cada vez en la vista previa del juego; el color no certifica compatibilidad.</li>
         <li><strong>Prueba antes de Pagar:</strong> Prueba el nick primero en el chat del juego o en la descripción de tu perfil <em>antes</em> de gastar tu tarjeta de "Cambio de Nombre" o tus Diamantes.</li>
-        <li><strong>Usa Fuentes Seguras:</strong> Utiliza nuestro <strong>conversor de letras amino</strong> o el generador general, ya que ofrecemos estilos Unicode para probar en el juego. Su aceptación depende de las reglas y fuentes de cada aplicación.</li>
+        <li><strong>Prueba los caracteres antes de confirmar:</strong> Utiliza nuestro <strong>conversor de letras amino</strong> o el generador general, ya que ofrecemos estilos Unicode para probar en el juego. Su aceptación depende de las reglas y fuentes de cada aplicación.</li>
       </ol>
 
       <h2>Nicks para Clanes y eSports</h2>
@@ -298,7 +298,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <p><strong>Si el texto pegado falla:</strong> vuelve al original y elige una fuente disponible en Canva. Pegar Unicode cambia los caracteres, no añade un archivo TTF u OTF. No necesitas subir una fuente para reproducir esta comparación. Si una función aparece bloqueada, usa una opción disponible en tu cuenta; el conversor no desbloquea funciones de Canva.</p>
       <p>Durante años, el diseño gráfico profesional estuvo limitado a aquellos que dominaban softwares sumamente complejos y costosos. Sin embargo, <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer">Canva</a> cambió por completo las reglas del juego al democratizar el diseño digital. Gracias a su intuitivo sistema de "arrastrar y soltar", miles de creadores de todo el mundo pueden diseñar piezas de contenido espectaculares en cuestión de minutos.</p>
       <p>Puedes partir de una plantilla de Canva y adaptarla al contenido. Elegir una plantilla no asegura por sí solo contraste, proporciones o legibilidad: revisa el diseño al tamaño final, especialmente cuando cambies la longitud del título.</p>
-      <p>Sin embargo, dado que millones de personas utilizan Canva diariamente, existe el riesgo latente de que tus diseños luzcan exactamente iguales a los de tus competidores que usan las mismas plantillas predeterminadas. Para solucionar esto y dotar a tus diseños de una originalidad irrepetible, la integración de textos convertidos con fuentes bonitas personalizadas desde nuestro generador es la clave absoluta de la diferenciación.</p>
+      <p>Si partes de una plantilla de Canva, compara el título con y sin caracteres decorativos. Ajusta también la composición y el espaciado; el texto convertido por sí solo no garantiza que el diseño sea único.</p>
 
       <h2>4. Guía Paso a Paso: Integrando Fuentes Bonitas de LetrasPro en Canva</h2>
       <p>¿Cómo se pueden usar las fuentes personalizadas de un conversor de caracteres Unicode en tus diseños de Canva de forma óptima? Existen dos métodos sumamente sencillos que elevarán el nivel visual de tus publicaciones:</p>
@@ -546,7 +546,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <h2>7. Accesibilidad Digital y Lectura Humana: Lo que debes evitar</h2>
       <p>Crear un Kit de Marca no consiste únicamente en hacer que todo se vea estético; debe ser funcional y accesible para cualquier tipo de usuario. Cuando diseñes con letras estéticas y Canva, ten siempre presentes estas tres directrices cruciales:</p>
       <ol>
-        <li><strong>Relación de Contraste Óptima:</strong> Asegúrate de que el texto de tus diseños sea fácil de leer incluso bajo luz directa del sol. Nunca utilices fuentes finas blancas sobre fondos amarillos o grises claros. Utiliza una herramienta de contraste para garantizar que la relación sea de al menos 4.5:1.</li>
+        <li><strong>Relación de Contraste Óptima:</strong> Comprueba el contraste entre texto y fondo. WCAG recomienda al menos 4,5:1 para texto normal y 3:1 para texto grande en contenido web. Consulta <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">el criterio de contraste mínimo</a>. Un contraste adecuado no garantiza la lectura en todas las condiciones de luz.</li>
         <li><strong>Jerarquía Visual Rigurosa:</strong> Limita tus composiciones a un máximo de dos familias tipográficas. Demasiada variedad tipográfica satura el cerebro del lector y devalúa la elegancia del diseño. Utiliza el conversor de letras únicamente para destacar puntos específicos del título o de la biografía.</li>
         <li><strong>Evita la Saturación de Adornos:</strong> Aunque las florituras y los símbolos tipográficos son hermosos, un exceso de ellos puede hacer que tu diseño se perciba sobrecargado, desordenado y confuso. Deja espacio en blanco en tus diseños; el espacio negativo permite que el diseño respire y dirige el ojo del usuario hacia lo verdaderamente relevante.</li>
       </ol>
@@ -593,9 +593,9 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>Antes de comenzar a diseñar en Canva, es vital comprender las características esenciales de las cuatro familias de fuentes principales y las emociones subyacentes que transmite cada una de ellas:</p>
       <ol>
         <li><strong>Fuentes Serif (Tradicionales e Intelectuales):</strong> Se caracterizan por tener pequeños remates o decoraciones en los extremos de sus trazos (las llamadas "serifas" o patitas). Ejemplos famosos incluyen Georgia, Times New Roman o Playfair Display. Transmiten elegancia académica, respeto histórico, sabiduría, seriedad institucional y estatus de marca premium.</li>
-        <li><strong>Fuentes Sans-Serif (Modernas y Eficientes):</strong> Carecen por completo de remates en sus extremos, mostrando líneas rectas, limpias y de grosor uniforme. Ejemplos populares son Montserrat, Inter, Roboto u Open Sans. Representan la neutralidad moderna, la transparencia digital, la fuerza geométrica y una legibilidad impecable en pantallas de smartphones.</li>
+        <li><strong>Fuentes Sans-Serif (Modernas y Eficientes):</strong> Carecen por completo de remates en sus extremos, mostrando líneas rectas, limpias y de grosor uniforme. Ejemplos populares son Montserrat, Inter, Roboto u Open Sans. Representan la neutralidad moderna, la transparencia digital, la fuerza geométrica y una apariencia que conviene comprobar al tamaño real en móviles.</li>
         <li><strong>Fuentes Script o Cursivas (Humanas y Expresivas):</strong> Imitan la fluidez y las curvas de la caligrafía manual clásica hecha con pluma o pincel. Ejemplos son Great Vibes o Julietta. Comunican romanticismo, arte del detalle, feminidad, personalización, artesanía y una atmósfera íntima muy humana.</li>
-        <li><strong>Fuentes Decorativas o Display (Únicas de Alto Impacto):</strong> Son fuentes de fantasía diseñadas exclusivamente para llamar la atención en tamaños de letra grandes. Incluyen estilos como <a href="/letras-goticas">letras góticas</a>, <a href="/letras-graffiti">letras graffiti</a>, formatos en 3D, glitch o de burbujas. Son las que mayor "thumb stopping power" poseen, pero deben usarse con extrema moderación.</li>
+        <li><strong>Fuentes Decorativas o Display (Únicas de Alto Impacto):</strong> Son fuentes de fantasía diseñadas exclusivamente para llamar la atención en tamaños de letra grandes. Incluyen estilos como <a href="/letras-goticas">letras góticas</a>, <a href="/letras-graffiti">letras graffiti</a>, formatos en 3D, glitch o de burbujas. Pueden destacar visualmente, pero conviene reservarlas para títulos breves; no garantizan que un usuario se detenga al desplazarse.</li>
       </ol>
 
       <h2>3. Fórmulas de Emparejamiento Tipográfico Infalibles para Canva</h2>
@@ -608,7 +608,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>Esta fórmula se basa en la uniformidad geométrica y es la reina absoluta de las marcas de tecnología, finanzas, desarrollo de software o marketing digital. El secreto consiste en usar la misma familia tipográfica (por ejemplo, "League Spartan" o "Inter") pero aplicando un contraste de peso extremo: el título principal se escribe en formato ultra-negrita (Heavy o Black) y el subtítulo en formato regular o ligero. Esto crea un diseño súper estructurado, minimalista, fácil de leer y muy moderno.</p>
 
       <h3>Fórmula 3: El Toque Humano y Artístico (Letra Cursiva LetrasPro + Sans-Serif Geométrica)</h3>
-      <p>Ideal para invitaciones de boda, postales navideñas, portadas de libros creativos o infografías de desarrollo personal en Canva. Utiliza nuestro <a href="/letras-cursivas">generador de letras cursivas</a> para transformar la palabra de mayor carga emocional del título y colócala en una posición central y con un ángulo ligeramente inclinado para emular la firma humana. Inmediatamente debajo, escribe los datos de soporte, fechas o descripciones en una tipografía Sans-Serif limpia como "Inter" para garantizar la legibilidad.</p>
+      <p>Ideal para invitaciones de boda, postales navideñas, portadas de libros creativos o infografías de desarrollo personal en Canva. Utiliza nuestro <a href="/letras-cursivas">generador de letras cursivas</a> para transformar la palabra de mayor carga emocional del título y colócala en una posición central y con un ángulo ligeramente inclinado para emular la firma humana. Inmediatamente debajo, escribe los datos de soporte, fechas o descripciones en una tipografía sans serif como Inter y revisa su tamaño y contraste.</p>
 
       <h2>4. Jerarquía Visual: El Mapa de Ruta para los Ojos de tu Lector</h2>
       <p>La jerarquía visual es la técnica de organizar tus textos de manera que indiques claramente al lector qué debe leer primero, qué después y qué al final. Un diseño sin jerarquía visual es plano, monótono y provoca fatiga de lectura.</p>
