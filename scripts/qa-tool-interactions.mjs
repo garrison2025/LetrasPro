@@ -217,7 +217,11 @@ export async function auditTools(browser, origin, out) {
       assert.equal(await page.locator('[data-small-mode="smallcaps"] textarea').inputValue(),'ʟᴜɴᴀ 123 ñ');
       await copy(page.getByRole('button',{name:'Copiar Superíndice (arriba)',exact:true}),'ᴸᵘⁿᵃ ¹²³ ñ');
       await copy(page.getByRole('button',{name:'Copiar Subíndice (abajo)',exact:true}),'Lᵤₙₐ ₁₂₃ ñ');
-      return {modes:3};
+      await copy(page.getByRole('button',{name:'Copiar Mayúsculas pequeñas',exact:true}),'ʟᴜɴᴀ 123 ñ');
+      await page.locator('#small-text').fill('');
+      assert.equal(await page.locator('[data-small-mode="super"] textarea').inputValue(),'');
+      assert.equal(await page.getByRole('button',{name:'Copiar Superíndice (arriba)',exact:true}).isDisabled(),true);
+      return {modes:3,emptyInputChecked:true};
     });
     for(const route of ['/simbolos','/simbolos/corazones']){
       await run(route,'Search Unicode, add and copy, persist favorite',async()=>{
@@ -228,7 +232,16 @@ export async function auditTools(browser, origin, out) {
         await copy(page.getByRole('button',{name:'Copiar composición',exact:true}),'Luna♡');
         const fav=page.getByRole('button',{name:'Favorito Corazón vacío',exact:true});if(await fav.getAttribute('aria-pressed')!=='true')await fav.click();
         await page.reload({waitUntil:'load'});await page.locator('#symbol-query').fill('U+2661');await page.getByRole('button',{name:'Favorito Corazón vacío',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Favorito Corazón vacío',exact:true}).getAttribute('aria-pressed'),'true');
-        return {searched:'U+2661',composition:'Luna♡',favoritePersisted:true};
+        await page.locator('#symbol-query').fill('corazon');
+        assert.ok(await page.locator('[data-symbol="♡"]').count());
+        if(route==='/simbolos'){
+          await page.locator('#symbol-query').fill('');
+          await page.locator('#symbol-category').selectOption('coronas');
+          assert.equal(await page.locator('[data-symbol="♡"]').count(),0);
+          assert.ok(await page.locator('[data-symbol="♛"]').count());
+        }
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile symbol grid must fit');
+        return {searched:'U+2661',composition:'Luna♡',favoritePersisted:true,accentSearch:true};
       });
     }
   }finally{await context.close();}
