@@ -38,6 +38,26 @@ jobs:
           else
             echo 'SEO drift NOT_RUN: no reviewed baseline'
           fi
+      - name: Final live production release evidence
+        run: |
+          npm run check:deployment -- https://conversordeletrasbonitas.org/
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          const origin='https://conversordeletrasbonitas.org';
+          const expected='0c76249f316b';
+          const get=async p=>{const r=await fetch(origin+p,{cache:'no-store',signal:AbortSignal.timeout(15000)});assert.equal(r.status,200,p);return r};
+          const release=await (await get('/app-version.json')).json();
+          const sitemap=await (await get('/sitemap.xml')).text();
+          const pages=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+          const symbols=await (await get('/simbolos')).text();
+          const robots=await (await get('/robots.txt')).text();
+          const ads=await (await get('/ads.txt')).text();
+          const www=await fetch('https://www.conversordeletrasbonitas.org/',{redirect:'manual',signal:AbortSignal.timeout(15000)});
+          const out={release,expected,pages:pages.length,newPages:pages.filter(x=>/cholas|decoradas|negritas/.test(x)),symbolThemes:symbols.includes('id="symbol-theme"'),symbolFrames:symbols.includes('data-symbol-frame="coquette"'),wwwStatus:www.status,wwwLocation:www.headers.get('location'),robotsSitemap:robots.includes(origin+'/sitemap.xml'),adsAuthorized:ads.includes('pub-1528586776567779')};
+          console.log('LIVE_FINAL='+JSON.stringify(out));
+          assert.equal(release.release,expected);assert.equal(pages.length,42);assert.equal(out.newPages.length,3);assert.ok(out.symbolThemes&&out.symbolFrames&&out.robotsSitemap&&out.adsAuthorized);assert.equal(www.status,301);assert.equal(out.wwwLocation,origin+'/');
+          NODE
+          python3 -c 'import json; print("FINAL_DRIFT="+json.dumps(json.load(open("qa-seo/seo-drift.json")),ensure_ascii=False))'
       - name: Retain shared static evidence
         if: always()
         continue-on-error: true
