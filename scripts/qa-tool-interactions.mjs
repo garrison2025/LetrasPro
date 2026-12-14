@@ -273,7 +273,17 @@ export async function auditTools(browser, origin, out) {
       const file=path.join(out,'elegant-design.svg');await(await pending).saveAs(file);const svg=await fs.readFile(file,'utf8');assert.ok(svg.includes('<path d=')&&!svg.includes('<text'));
       return {copy:true,vectorExport:true};
     });
+    await run('/simbolos/coronas','Compose crown nick with superscript clan, position and frame',async()=>{
+      await page.locator('#crown-nick').fill('Luna');await page.locator('#crown-clan').fill('ab');
+      await page.getByLabel('Clan en superíndice').check();await page.locator('#crown-symbol').selectOption('♕');
+      await page.locator('#crown-position').selectOption('after');await page.getByLabel('Marco ꧁ ꧂').check();
+      assert.equal(await page.locator('#crown-result').inputValue(),'꧁ ᵃᵇ Luna ♕ ꧂');
+      await copy(page.getByRole('button',{name:'Copiar nick con corona',exact:true}),'꧁ ᵃᵇ Luna ♕ ꧂');
+      await page.locator('#symbol-query').fill('U+265B');assert.ok(await page.locator('[data-symbol="♛"]').count());await copy(page.getByRole('button',{name:'Copiar Reina negra de ajedrez',exact:true}),'♛');
+      await page.locator('#crown-nick').fill('');assert.equal(await page.getByRole('button',{name:'Copiar nick con corona',exact:true}).isDisabled(),true);
+      return {clanSuperscript:true,position:true,frame:true,copy:true};
+    });
   }finally{await context.close();}
-  assert.equal(checks.length,26);
+  assert.equal(checks.length,27);
   return checks;
 }

@@ -80,6 +80,7 @@ function App({ isStatic = false, helmetContext }: { isStatic?: boolean; helmetCo
                     <Route path="/letras-pequenas" element={<SmallLettersPage />} />
                     <Route path="/simbolos" element={<SymbolsPage key="symbols" />} />
                     <Route path="/simbolos/corazones" element={<SymbolsPage key="hearts" hearts />} />
+                    <Route path="/simbolos/coronas" element={<SymbolsPage key="crowns" crowns />} />
 
                     <Route path="/letras-aesthetic" element={<StyleComposerPage key="aesthetic" />} />
                     <Route path="/letras-elegantes" element={<StyleComposerPage key="elegant" elegant />} />

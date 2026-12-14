@@ -14,3 +14,14 @@ export function convertSmall(text:string,mode:SmallMode){
  const result=segments.map(char=>{const key=mode==='smallcaps'?char.toLowerCase():char;const replacement=map[key];if(replacement){converted++;return replacement;}if(/[\p{L}\p{N}]/u.test(char))unsupported.add(char);return char;}).join('');
  return {result,converted,unsupported:[...unsupported]};
 }
+
+export const CROWN_SYMBOLS=['♛','♕','♚','♔','👑'] as const;
+export type Crown=typeof CROWN_SYMBOLS[number];
+export type CrownPosition='before'|'after'|'both';
+export function composeCrownedNick(nick:string,tag:string,crown:Crown,position:CrownPosition,smallTag:boolean,frame:boolean){
+ if(!nick.trim())return {text:'',unsupported:[] as string[]};
+ const tagResult=smallTag?convertSmall(tag.trim(),'super'):{result:tag.trim(),unsupported:[] as string[]};
+ const center=[tagResult.result,nick.trim()].filter(Boolean).join(' ');
+ const decorated=position==='before'?crown+' '+center:position==='after'?center+' '+crown:crown+' '+center+' '+crown;
+ return {text:frame?'꧁ '+decorated+' ꧂':decorated,unsupported:tagResult.unsupported};
+}

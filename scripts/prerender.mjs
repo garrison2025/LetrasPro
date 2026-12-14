@@ -17,6 +17,7 @@ const toolPages = {
   '/letras-pequenas': 'SmallLettersPage',
   '/simbolos': 'SymbolsPage',
   '/simbolos/corazones': 'SymbolsPage',
+    '/simbolos/coronas': 'SymbolsPage',
   '/repetidor-de-texto': 'RepeaterPage',
   '/texto-glitch': 'GlitchPage',
   '/texto-invisible': 'InvisibleTextPage',
@@ -33,7 +34,7 @@ const toolPages = {
   '/404': 'NotFoundPage',
 };
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
-if (new Set(routes).size !== routes.length || routes.length !== 37) throw new Error('Unexpected route list; check sitemap and routes together.');
+if (new Set(routes).size !== routes.length || routes.length !== 38) throw new Error('Unexpected route list; check sitemap and routes together.');
 
 for (const route of [...routes, '/404']) {
   const { html, head } = await render(route);

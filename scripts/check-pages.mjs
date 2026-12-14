@@ -183,7 +183,7 @@ for (const url of urls) {
   }
   crawlLinks.set(route, [...html.matchAll(/<a[^>]+href="(\/[^"?#]*)/g)].map(match => match[1]));
 }
-assert.equal(urls.length, 37);
+assert.equal(urls.length, 38);
 const homeHtml = fs.readFileSync('dist/index.html', 'utf8');
 assert.match(homeHtml, /data-tool-directory="true"/, 'Homepage exposes the tool directory in initial HTML');
 for (const route of urls.map(url => new URL(url).pathname).filter(route => route !== '/' && !route.startsWith('/blog') && !['/sobre-nosotros','/contacto','/politica-de-privacidad','/terminos-y-condiciones'].includes(route))) {
@@ -214,7 +214,7 @@ assert.doesNotMatch(sw, /5gvci\.com|effectivecpmnetwork\.com|monetag|adsterra/i,
 assert.ok(sw.indexOf('precacheAndRoute') < sw.indexOf('const activateApplicationUpdate ='), 'Preserve Workbox and explicit application updates');
 assert.match(JSON.parse(fs.readFileSync('dist/app-version.json', 'utf8')).release, /^(?:[a-f0-9]{12}|quality-20261010)$/);
 assert.match(fs.readFileSync('dist/_headers', 'utf8'), /\/app-version\.json\s+Cache-Control: no-store/);
-console.log('Verified all 37 pages, metadata, internal links, structured data, assets and 404.');
+console.log('Verified all 38 pages, metadata, internal links, structured data, assets and 404.');
 
 function applicationPageName(route) {
   if (route.startsWith('/blog/')) return 'BlogPostPage';
@@ -222,6 +222,7 @@ function applicationPageName(route) {
     '/letras-pequenas': 'SmallLettersPage',
     '/simbolos': 'SymbolsPage',
     '/simbolos/corazones': 'SymbolsPage',
+    '/simbolos/coronas': 'SymbolsPage',
     '/letras-aesthetic': 'StyleComposerPage', '/letras-elegantes': 'StyleComposerPage',
     '/repetidor-de-texto': 'RepeaterPage', '/texto-glitch': 'GlitchPage',
     '/texto-invisible': 'InvisibleTextPage', '/texto-al-reves': 'FlipTextPage',

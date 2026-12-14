@@ -110,6 +110,7 @@ export const TOOL_DIRECTORY = [
   "label": "Corazones",
   "description": "Corazones de texto y emoji para componer"
 },
+{"path":"/simbolos/coronas","label":"Coronas para nicks","description":"Combina coronas, marcos y letras pequeñas para nombres"},
       {
         "path": "/texto-invisible",
         "label": "Texto invisible",
