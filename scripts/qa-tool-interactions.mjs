@@ -373,14 +373,19 @@ export async function auditTools(browser, origin, out) {
       await run(route,'Grouped tattoo font options and selected design guidance',async()=>{
         const panel=page.locator('.lp-outline-studio');await panel.locator('summary').click();
         const select=panel.locator('#outline-studio-font');
+        await select.waitFor({state:'visible',timeout:8000});
         assert.equal(await select.locator('optgroup').count(),route==='/letras-tatuajes'?4:3);
         await select.selectOption('alex-brush');
+        await panel.locator('#outline-studio-text').fill('Luna');
         assert.ok((await panel.locator('[data-tattoo-font-note]').textContent()).includes('Trazo cursivo'));
-        await panel.locator('.lp-outline-preview svg path').first().waitFor({timeout:15000});
+        const preview=panel.locator('.lp-outline-preview svg');
+        await preview.locator('path').first().waitFor({timeout:15000});
+        const first=await preview.locator('path').first().getAttribute('d');
+        assert.ok(first);
         await select.selectOption('cinzel-decorative');
         assert.ok((await panel.locator('[data-tattoo-font-note]').textContent()).includes('Mayúsculas ornamentales'));
-        await panel.locator('.lp-outline-preview svg path').first().waitFor({timeout:15000});
-        return {grouped:true,styleGuidance:true,vectorPreview:true};
+        await page.waitForFunction(previous=>{const path=document.querySelector('.lp-outline-studio .lp-outline-preview svg path');return !!path&&path.getAttribute('d')!==previous;},first,{timeout:15000});
+        return {grouped:true,styleGuidance:true,vectorPreviewChanged:true};
       });
     }
   }finally{await context.close();}
