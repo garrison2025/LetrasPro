@@ -466,7 +466,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
         </div>
       </div>
 
-      <div className="google-anno-skip pt-6 md:pt-12 pb-8 md:pb-20 px-4 text-center">
+      <div className="lp-generator-hero google-anno-skip pt-6 md:pt-12 pb-8 md:pb-20 px-4 text-center">
         <nav className="flex justify-center items-center gap-2 text-xs md:text-sm text-slate-600 dark:text-slate-300 mb-3 md:mb-6" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-primary-600 transition-colors flex items-center gap-1 font-medium">
             <Home size={12} /> Inicio
@@ -485,10 +485,14 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto w-full px-4 -mt-4 md:-mt-10 relative z-20">
+      <div className="lp-generator-shell max-w-6xl mx-auto w-full px-4 -mt-4 md:-mt-10 relative z-20">
+        <div className="lp-workspace" data-tool={config.path}>
+          <div className="lp-editor-column">
         
-        <div ref={inputContainerRef} className="google-anno-skip bg-white dark:bg-slate-800 rounded-[2rem] md:rounded-[2.5rem] shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden mb-6 md:mb-8">
-          <div className="p-5 md:p-8">
+        <div ref={inputContainerRef} className="lp-editor google-anno-skip bg-white dark:bg-slate-800 rounded-[2rem] md:rounded-[2.5rem] shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden mb-6 md:mb-8">
+          <div className="lp-editor-inner p-5 md:p-8">
+            <div className="lp-editor-kicker">ESTUDIO DE LETRAS <span>● En directo</span></div>
+            <div className="lp-editor-heading">Tu texto, tu estilo.</div>
             <div className="flex flex-wrap justify-between items-center mb-4 md:mb-6 gap-3">
               <div className="hidden sm:flex gap-2 items-center text-[10px] font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest bg-slate-50 dark:bg-slate-900/50 px-3 py-1.5 rounded-full">
                 <Type size={14} /> Panel
@@ -540,7 +544,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               onChange={(e) => setInputText(truncateText(e.target.value))}
               placeholder="Escribe aquí..."
               // Keep the placeholder readable in both themes.
-              className="w-full text-3xl sm:text-5xl font-black bg-transparent border-none focus:ring-0 placeholder:text-slate-600 dark:placeholder:text-slate-400 dark:text-white min-h-[100px] md:min-h-[140px] resize-none leading-tight py-2"
+              className="lp-text-entry w-full text-3xl sm:text-5xl font-black bg-transparent border-none focus:ring-0 placeholder:text-slate-600 dark:placeholder:text-slate-400 dark:text-white min-h-[100px] md:min-h-[140px] resize-none leading-tight py-2"
             />
             {isTattooPhrase && <div className="mt-3 flex flex-wrap items-center gap-2">
               <button type="button" onClick={splitTattooPhrase} disabled={!phraseBreak}
@@ -598,7 +602,23 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
             </div>
           </div>
           
-          <div className="bg-slate-50/50 dark:bg-slate-900/30 p-4 md:p-5 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row gap-3 md:gap-4 items-stretch sm:items-center">
+
+        </div>
+
+        {Object.values(storageFailures).some(Boolean) && <p role="status" className="mb-4 text-sm text-amber-700 dark:text-amber-300">No se pudieron guardar algunos cambios. Están disponibles solo durante esta sesión.</p>}
+        <details className="mb-6 text-sm text-slate-600 dark:text-slate-300">
+          <summary className="cursor-pointer font-bold">Datos guardados en este navegador</summary>
+          <p className="my-3">El texto, los favoritos y el historial se guardan en este dispositivo si el navegador lo permite. No se envían al sitio.</p>
+          <button type="button" onClick={() => setInputText('')} className="mr-4 underline">Borrar texto guardado</button>
+          <button type="button" onClick={() => setFavorites([])} className="mr-4 underline">Borrar favoritos</button>
+          <button type="button" onClick={() => { setHasRated(false); setUserRating(0); setRatingSaved(writeStorage(`rating_${config.path}`, '')); }} className="underline">Borrar valoración de esta página</button>
+        </details>
+        <HistoryBar history={history} onClear={() => setHistory([])} />
+          </div>
+          <div className="lp-gallery">
+          <div className="lp-gallery-kicker">CATÁLOGO DE ESTILOS · LETRASPRO</div>
+          <div className="lp-gallery-heading">Encuentra tu próxima letra.</div>
+          <div className="lp-filterbar bg-slate-50/50 dark:bg-slate-900/30 p-4 md:p-5 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row gap-3 md:gap-4 items-stretch sm:items-center">
              <div className="relative flex-grow">
                 {/* INCREASED CONTRAST: text-slate-500 */}
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" size={16} />
@@ -635,7 +655,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
                 </div>
              </div>
           </div>
-          {config.path === '/' && <div className="border-t border-slate-100 dark:border-slate-700 px-4 py-3 md:px-5 flex flex-wrap items-center gap-2">
+          {config.path === '/' && <div className="lp-quick-filters border-t border-slate-100 dark:border-slate-700 px-4 py-3 md:px-5 flex flex-wrap items-center gap-2">
             <div role="group" aria-label="Estilos rápidos" className="flex flex-wrap gap-2">
               {['Cursivas', 'Góticas', 'Negritas'].map(style => {
                 const selected = searchQuery.trim().toLowerCase() === style.toLowerCase();
@@ -652,19 +672,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               <Star size={14} aria-hidden="true" /> Solo favoritos
             </button>
           </div>}
-        </div>
-
-        {Object.values(storageFailures).some(Boolean) && <p role="status" className="mb-4 text-sm text-amber-700 dark:text-amber-300">No se pudieron guardar algunos cambios. Están disponibles solo durante esta sesión.</p>}
-        <details className="mb-6 text-sm text-slate-600 dark:text-slate-300">
-          <summary className="cursor-pointer font-bold">Datos guardados en este navegador</summary>
-          <p className="my-3">El texto, los favoritos y el historial se guardan en este dispositivo si el navegador lo permite. No se envían al sitio.</p>
-          <button type="button" onClick={() => setInputText('')} className="mr-4 underline">Borrar texto guardado</button>
-          <button type="button" onClick={() => setFavorites([])} className="mr-4 underline">Borrar favoritos</button>
-          <button type="button" onClick={() => { setHasRated(false); setUserRating(0); setRatingSaved(writeStorage(`rating_${config.path}`, '')); }} className="underline">Borrar valoración de esta página</button>
-        </details>
-        <HistoryBar history={history} onClear={() => setHistory([])} />
-
-        <div className="google-anno-skip min-h-[600px]">
+        <div className="google-anno-skip lp-results min-h-[600px]">
           <FontCardIcons />
           {/* ACCESSIBILITY FIX: Hidden H2 to fix heading hierarchy structure (H1 -> H2 -> H3) */}
           <h2 className="sr-only">Resultados de estilos</h2>
@@ -674,7 +682,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
             <p className="text-slate-700 dark:text-slate-200 mb-4">{showFavoritesOnly && favorites.length === 0 ? 'Aún no tienes favoritos. Pulsa la estrella de un estilo para guardarlo en este navegador.' : 'No hay estilos que coincidan con esta búsqueda y filtro.'}</p>
             <button type="button" onClick={() => { updateSearchQuery(''); setActiveTone('Todos'); setShowFavoritesOnly(false); }} className="px-5 py-3 rounded-xl bg-primary-600 text-white font-bold">Restablecer filtros</button>
           </div>}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+          <div className="lp-font-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
             {visibleFonts.map(font => {
               return (
                 <FontPreview
@@ -702,6 +710,9 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
             </button>
           </div>
         )}
+
+          </div>
+        </div>
 
         {/* SEO & UX: Internal Linking Mesh & Interactive Rating */}
         <div className="mt-24 space-y-20 animate-fade-in">
