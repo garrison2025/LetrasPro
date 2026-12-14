@@ -70,3 +70,10 @@ export const generateZalgo = (text: string, upLevel: number, midLevel: number, d
 
   return result;
 };
+
+// Best-effort cleanup, not a reversible codec: NFC preserves ordinary composed letters.
+// Remove only the marks used by this generator, rather than every Unicode mark.
+const ZALGO_MARKS = new Set([...ZALGO_UP, ...ZALGO_MID, ...ZALGO_DOWN]);
+export function cleanZalgo(text: string): string {
+  return Array.from(text.normalize('NFC')).filter(char => !ZALGO_MARKS.has(char)).join('').normalize('NFC');
+}

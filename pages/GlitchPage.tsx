@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PageMetadata as Helmet } from '../components/PageMetadata';
 import { Copy, RefreshCw, AlertTriangle } from 'lucide-react';
-import { generateZalgo } from '../services/zalgo';
+import { generateZalgo, cleanZalgo } from '../services/zalgo';
 import Toast from '../components/Toast';
 import { truncateText } from '../services/text';
 import { useClipboard } from '../hooks/useClipboard';
@@ -12,6 +12,8 @@ const GlitchPage: React.FC = () => {
   const [midLevel, setMidLevel] = useState(5);
   const [downLevel, setDownLevel] = useState(10);
   const [result, setResult] = useState('');
+  const [cleanupInput,setCleanupInput]=useState('');
+  const cleaned=cleanZalgo(cleanupInput);
   const { copy, toastProps } = useClipboard("¡Texto glitch copiado!");
 
   useEffect(() => {
@@ -140,6 +142,16 @@ const GlitchPage: React.FC = () => {
 
         </div>
         
+        <section className="lp-profile-workbench" aria-labelledby="clean-zalgo-title">
+          <h2 id="clean-zalgo-title" className="font-bold">Quitar efecto glitch / limpiar texto Zalgo</h2>
+          <p>Pega texto distorsionado para quitar las marcas combinantes que usa este generador. Se conservan las letras precompuestas como ñ y á, y los emoji habituales. No es una restauración exacta: algunas marcas pueden ser acentos legítimos, o convertirse en letras acentuadas al normalizar. Revisa el resultado; el original no se modifica.</p>
+          <label htmlFor="clean-zalgo-input">Texto glitch para limpiar</label>
+          <textarea id="clean-zalgo-input" rows={3} value={cleanupInput} onChange={event=>setCleanupInput(truncateText(event.target.value))}/>
+          <label htmlFor="clean-zalgo-result">Texto limpio (aproximado)</label>
+          <textarea id="clean-zalgo-result" rows={3} readOnly value={cleaned} onFocus={event=>event.target.select()}/>
+          <button type="button" disabled={!cleaned} onClick={()=>void copy(cleaned)}>Copiar texto limpio</button>
+          <p>{cleanupInput.length} → {cleaned.length} unidades UTF-16</p>
+        </section>
         <div className="mt-20 border-t border-slate-800 pt-12">
            <h2 className="text-2xl font-bold text-slate-200 mb-4">¿Qué es el Texto Zalgo?</h2>
            <p className="text-slate-400 leading-relaxed mb-4">

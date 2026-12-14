@@ -9,6 +9,7 @@ on:
       - recovery/seo-geo-evidence
       - recovery/tool-interaction-audit
       - recovery/platform-workbench
+      - recovery/discord-glitch-tools
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'
