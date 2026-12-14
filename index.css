@@ -258,3 +258,8 @@ button:focus-visible, a:focus-visible {
 .lp-directory-blog { display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-weight:650; color:var(--lp-ink); min-height:44px; }
 @media(max-width:900px){ .lp-directory-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:520px){ .lp-directory-grid { grid-template-columns:minmax(0,1fr); } }
+
+/* Unified LetrasPro LP monogram */
+.lp-brand-logo { display:block; width:36px; height:36px; flex:none; border-radius:8px; }
+.lp-brand-pro { color:#783447; }
+.dark .lp-brand-pro { color:#e7b8c7; }
