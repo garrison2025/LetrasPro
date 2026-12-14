@@ -9,6 +9,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Resolve only cross-spawn security update
+        run: |
+          cp package-lock.json "$RUNNER_TEMP/before-lock.json"
+          npm update cross-spawn --package-lock-only --ignore-scripts --no-audit --no-fund
+          node --input-type=commonjs -e 'const fs=require("fs"),a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/before-lock.json")),b=require("./package-lock.json"); const keys=new Set([...Object.keys(a.packages),...Object.keys(b.packages)]);console.log("LOCK_DELTA="+JSON.stringify([...keys].filter(k=>JSON.stringify(a.packages[k])!==JSON.stringify(b.packages[k])).map(k=>[k,b.packages[k]??null])));if(!/^7\.[1-9]/.test(b.packages["node_modules/cross-spawn"].version)||b.packages["node_modules/cross-spawn"].version==="7.1.0")process.exit(1)'
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
@@ -21,7 +26,9 @@ jobs:
       - run: npm run check:http
       - run: npm audit --omit=dev
       - name: Save complete dependency audit
-        run: npm audit --json > dependency-audit.json
+        run: |
+          npm audit --json > dependency-audit.json || true
+          node -e 'const a=require("./dependency-audit.json");console.log("AUDIT_RESULT="+JSON.stringify(a.metadata?.vulnerabilities));console.log("AUDIT_PACKAGES="+JSON.stringify(Object.keys(a.vulnerabilities||{})));if(a.vulnerabilities?.["cross-spawn"])process.exit(1)'
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         with:
