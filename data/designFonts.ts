@@ -41,4 +41,4 @@ export const DESIGN_FONTS=[
   }
 ] as const;
 export type DesignFontId=typeof DESIGN_FONTS[number]['id'];
-export const DESIGN_ROUTES:Record<string,readonly DesignFontId[]>={'/letras-elegantes':['cinzel-decorative','alex-brush','pirata-one'],'/letras-tatuajes':['pirata-one','alex-brush','cinzel-decorative','nosifer'],'/letras-tattoo':['alex-brush','pirata-one','cinzel-decorative'],'/letras-cursivas':['alex-brush','cinzel-decorative','sedgwick-ave-display'],'/letras-graffiti':['sedgwick-ave-display','nosifer','pirata-one'],'/letras-goticas':['pirata-one','nosifer','cinzel-decorative']};
+export const DESIGN_ROUTES:Record<string,readonly DesignFontId[]>={'/letras-cholas':['pirata-one','alex-brush','sedgwick-ave-display','cinzel-decorative'],'/letras-elegantes':['cinzel-decorative','alex-brush','pirata-one'],'/letras-tatuajes':['pirata-one','alex-brush','cinzel-decorative','nosifer'],'/letras-tattoo':['alex-brush','pirata-one','cinzel-decorative'],'/letras-cursivas':['alex-brush','cinzel-decorative','sedgwick-ave-display'],'/letras-graffiti':['sedgwick-ave-display','nosifer','pirata-one'],'/letras-goticas':['pirata-one','nosifer','cinzel-decorative']};

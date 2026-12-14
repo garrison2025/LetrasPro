@@ -18,6 +18,7 @@ import ProfileWorkbench from '../components/ProfileWorkbench';
 import CrownNickBuilder from '../components/CrownNickBuilder';
 import NameDesignBuilder from '../components/NameDesignBuilder';
 import OutlineStudio from '../components/OutlineStudio';
+import GlyphAlphabet from '../components/GlyphAlphabet';
 import { DESIGN_ROUTES } from '../data/designFonts';
 import { Trash2, Search, LayoutList, Instagram, Wand2, Star, ShieldCheck, AlertCircle, Info, Hash, Type, MessageCircle, Zap, Palette, Smartphone, Check, ChevronDown, Eye, PenTool, Moon, Gamepad2, List, TrendingUp, Bold, Layers, Home, ChevronRight, ArrowUp, Skull, Crosshair, CheckCircle, MessageSquare, User, DownloadCloud, Users, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 import { useDebounce } from '../hooks/useDebounce';
@@ -793,6 +794,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
 
           </div>
         </div>
+
+        {config.path==='/letras-cursivas'&&<GlyphAlphabet choices={[['script-fine','Cursiva fina'],['script-bold','Cursiva gruesa'],['serif-italic','Serif inclinada']]} title="Abecedario de letras cursivas" />}
 
         {config.path === '/' && <section className="lp-tool-directory" aria-labelledby="tool-directory-title" data-tool-directory="true">
           <h2 id="tool-directory-title">Encuentra la herramienta para tu idea</h2>

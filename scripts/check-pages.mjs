@@ -167,7 +167,11 @@ for (const url of urls) {
     assert.ok(html.includes('href="https://www.unicode.org/faq/font_keyboard.html"'), `Primary technical source: ${route}`);
     assert.ok(html.includes('href="/sobre-nosotros#equipo-editorial"'), `Editorial attribution: ${route}`);
   }
-  if (['RepeaterPage','GlitchPage','InvisibleTextPage','FlipTextPage','BigTextPage','PrintableLettersPage','SignaturePage','CurvedTextPage','SmallLettersPage','SymbolsPage','StyleComposerPage','RareLettersPage'].includes(pageName)) assert.ok(application, `Utility application entity: ${route}`);
+  if (['RepeaterPage','GlitchPage','InvisibleTextPage','FlipTextPage','BigTextPage','PrintableLettersPage','SignaturePage','CurvedTextPage','SmallLettersPage','SymbolsPage','StyleComposerPage','RareLettersPage','CholasPage','DecoratedPage','BoldPage'].includes(pageName)) assert.ok(application, `Utility application entity: ${route}`);
+  if (route === '/letras-cholas') {assert.equal((html.match(/data-alphabet-glyph=/g)||[]).length,64,'Complete Spanish upper/lower alphabet and digits');assert.match(html,/data-cholas-result/);}
+  if (route === '/letras-cursivas') assert.equal((html.match(/data-alphabet-glyph=/g)||[]).length,64,'Complete cursive alphabet and digits');
+  if (route === '/letras-decoradas') assert.match(html,/id="decorated-result"/);
+  if (route === '/letras-negritas') assert.equal((html.match(/data-bold-result=/g)||[]).length,4,'Four actual bold results');
   const article = entities.find(entity => entity['@type'] === 'BlogPosting');
   if (article) {
     assert.match(html, /data-article-summary[^>]*>[^<]+<\/p>/, `Crawlable article summary: ${route}`);
@@ -187,7 +191,7 @@ for (const url of urls) {
   }
   crawlLinks.set(route, [...html.matchAll(/<a[^>]+href="(\/[^"?#]*)/g)].map(match => match[1]));
 }
-assert.equal(urls.length, 39);
+assert.equal(urls.length, 42);
 const homeHtml = fs.readFileSync('dist/index.html', 'utf8');
 assert.match(homeHtml, /data-tool-directory="true"/, 'Homepage exposes the tool directory in initial HTML');
 assert.match(homeHtml, /Nombres personalizados para copiar y pegar/, 'Homepage exposes the name-design intent in initial HTML');
@@ -220,7 +224,7 @@ assert.doesNotMatch(sw, /5gvci\.com|effectivecpmnetwork\.com|monetag|adsterra/i,
 assert.ok(sw.indexOf('precacheAndRoute') < sw.indexOf('const activateApplicationUpdate ='), 'Preserve Workbox and explicit application updates');
 assert.match(JSON.parse(fs.readFileSync('dist/app-version.json', 'utf8')).release, /^(?:[a-f0-9]{12}|quality-20261010)$/);
 assert.match(fs.readFileSync('dist/_headers', 'utf8'), /\/app-version\.json\s+Cache-Control: no-store/);
-console.log('Verified all 39 pages, metadata, internal links, structured data, assets and 404.');
+console.log('Verified all 42 pages, metadata, internal links, structured data, assets and 404.');
 
 function applicationPageName(route) {
   if (route.startsWith('/blog/')) return 'BlogPostPage';
@@ -230,6 +234,9 @@ function applicationPageName(route) {
     '/simbolos/corazones': 'SymbolsPage',
     '/simbolos/coronas': 'SymbolsPage',
     '/letras-raras': 'RareLettersPage',
+    '/letras-cholas': 'CholasPage',
+    '/letras-decoradas': 'DecoratedPage',
+    '/letras-negritas': 'BoldPage',
     '/letras-aesthetic': 'StyleComposerPage', '/letras-elegantes': 'StyleComposerPage',
     '/repetidor-de-texto': 'RepeaterPage', '/texto-glitch': 'GlitchPage',
     '/texto-invisible': 'InvisibleTextPage', '/texto-al-reves': 'FlipTextPage',
