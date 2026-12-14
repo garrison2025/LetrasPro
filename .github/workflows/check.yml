@@ -38,6 +38,11 @@ jobs:
           else
             echo 'SEO drift NOT_RUN: no reviewed baseline'
           fi
+      - name: Print exact reviewed baseline candidates
+        run: |
+          python3 -c 'import json; print("STATIC_EVIDENCE="+json.dumps(json.load(open("qa-seo/seo-static.json")),ensure_ascii=False,separators=(",",":")))'
+          python3 -c 'import json; print("DRIFT_EVIDENCE="+json.dumps(json.load(open("qa-seo/seo-drift.json")),ensure_ascii=False,separators=(",",":")))'
+          node -e 'const a=require("./dependency-audit.json"); console.log("DEPENDENCY_SUMMARY="+JSON.stringify(a.metadata?.vulnerabilities)); console.log("DEV_AUDIT="+JSON.stringify(Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable}))))'
       - name: Retain shared static evidence
         if: always()
         continue-on-error: true
