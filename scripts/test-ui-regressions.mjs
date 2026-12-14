@@ -30,6 +30,7 @@ function loadSource(filename) {
 const root = fileURLToPath(new URL('..', import.meta.url));
 const load = file => import(loadSource(path.join(root, file)));
 const { default: GeneratorPage } = await load('pages/GeneratorPage.tsx');
+const { default: ProfileWorkbench } = await load('components/ProfileWorkbench.tsx');
 const { default: RepeaterPage } = await load('pages/RepeaterPage.tsx');
 const { default: CurvedTextPage } = await load('pages/CurvedTextPage.tsx');
 const { default: BigTextPage } = await load('pages/BigTextPage.tsx');
@@ -697,4 +698,20 @@ test('WhatsApp native formatting uses original text and stays off other generato
     await act(async()=>renderer.root.findByProps({'aria-label':'Estrellas'}).props.onClick());
     assert.equal(renderer.root.findByProps({id:'lp-decoration'}).props.value,'stars');
   } finally { await act(async()=>renderer.unmount()); }
+});
+
+
+test('profile workbench styles only name, preserves contact and scopes nickname variants', async()=>{
+  const renderer=await mount(React.createElement(ProfileWorkbench,{route:'/letras-para-instagram',input:'No se añade solo',styles:FONTS}));
+  const set=async(id,value)=>act(async()=>renderer.root.findByProps({id}).props.onChange({target:{value}}));
+  try{
+    assert.equal(renderer.root.findByProps({id:'profile-workbench-result'}).props.value,'');
+    await set('profile-workbench-name','Luna');await set('profile-workbench-extra','Diseño');await set('profile-workbench-contact','contacto@example.com');
+    await set('profile-workbench-style',FONTS.find(f=>f.name==='Sans Bold').id);await set('profile-workbench-separator','star');
+    assert.equal(renderer.root.findByProps({id:'profile-workbench-result'}).props.value,'𝗟𝘂𝗻𝗮\n✦ Diseño\n✦ contacto@example.com');
+    await set('profile-workbench-name','');
+    assert.equal(renderer.root.findByProps({id:'profile-workbench-result'}).props.value,'✦ Diseño\n✦ contacto@example.com');
+  }finally{await act(async()=>renderer.unmount());}
+  const nick=await mount(React.createElement(ProfileWorkbench,{route:'/nicks-para-free-fire',input:'',styles:FONTS.filter(PAGE_CONFIGS.freefire.filter)}));
+  try{await act(async()=>nick.root.findByProps({id:'profile-workbench-name'}).props.onChange({target:{value:'Luna'}}));await act(async()=>nick.root.findByProps({id:'profile-workbench-extra'}).props.onChange({target:{value:'SOL'}}));const results=nick.root.findAll(node=>node.type==='p'&&node.props['data-nick-result']===true).map(node=>node.children.join(''));assert.ok(results.includes('SOL · Luna'));assert.equal(new Set(results.map(value=>value.normalize('NFC'))).size,results.length);assert.ok(results.length>=3);await act(async()=>nick.root.findByProps({id:'profile-workbench-position'}).props.onChange({target:{value:'after'}}));assert.ok(nick.root.findAll(node=>node.type==='p'&&node.props['data-nick-result']===true).some(node=>node.children.join('')==='Luna · SOL'));}finally{await act(async()=>nick.unmount());}
 });

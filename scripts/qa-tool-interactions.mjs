@@ -61,6 +61,30 @@ export async function auditTools(browser, origin, out) {
           assert.equal(await page.locator('#native-format-result').inputValue(),'1.   Hola ñ  \n\n2.  Mundo ');
           await copy(page.getByRole('button',{name:'Copiar formato nativo',exact:true}),'1.   Hola ñ  \n\n2.  Mundo ');
         }
+        if(['/letras-para-instagram','/letras-para-tiktok','/nicks-para-free-fire'].includes(route)){
+          const panel=page.locator('.lp-profile-workbench');
+          assert.equal(await panel.getAttribute('open'),null);
+          await panel.locator('summary').click();
+          await panel.locator('#profile-workbench-name').fill('Luna');
+          await panel.locator('#profile-workbench-extra').fill(route==='/nicks-para-free-fire'?'SOL':'Diseño');
+          if(route==='/nicks-para-free-fire'){
+            const first=panel.locator('[data-nick-result]').first();
+            assert.equal(await first.textContent(),'SOL · Luna');
+            await panel.locator('#profile-workbench-position').selectOption('after');
+            assert.equal(await first.textContent(),'Luna · SOL');
+            await copy(panel.getByRole('button',{name:/^Copiar nick /}).first(),'Luna · SOL');
+            const variants=await panel.locator('[data-nick-result]').allTextContents();assert.ok(variants.length>=3);assert.equal(new Set(variants.map(v=>v.normalize('NFC'))).size,variants.length);
+          }else{
+            await panel.locator('#profile-workbench-contact').fill('correo@example.com');
+            await panel.locator('#profile-workbench-separator').selectOption('star');
+            const result=panel.locator('#profile-workbench-result');
+            assert.equal(await result.inputValue(),'Luna\n✦ Diseño\n✦ correo@example.com');
+            await copy(panel.getByRole('button',{name:'Copiar biografía',exact:true}),await result.inputValue());
+          }
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Expanded workbench must not overflow mobile viewport');
+          await page.screenshot({path:path.join(out,'workbench-'+route.slice(1)+'.png'),animations:'disabled'});
+          await panel.locator('summary').click();
+        }
         if(route==='/nicks-para-free-fire'){
           await page.getByRole('button',{name:'Estrellas',exact:true}).click();
           assert.equal(await page.locator('#lp-decoration').inputValue(),'stars');

@@ -8,9 +8,12 @@ on:
       - recovery/theme-export-validation
       - recovery/seo-geo-evidence
       - recovery/tool-interaction-audit
+      - recovery/platform-workbench
     paths:
       - 'scripts/qa-c7-browser.mjs'
       - 'scripts/qa-tool-interactions.mjs'
+      - 'components/ProfileWorkbench.tsx'
+      - 'data/bioTemplates.ts'
       - '.github/workflows/c7-browser-evidence.yml'
       - 'scripts/navigation-policy.mjs'
       - 'scripts/finalize-build.mjs'

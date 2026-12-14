@@ -14,6 +14,7 @@ import HistoryBar from '../components/HistoryBar';
 import CommentsSection from '../components/CommentsSection';
 import Toast from '../components/Toast';
 import NativeMessageFormat from '../components/NativeMessageFormat';
+import ProfileWorkbench from '../components/ProfileWorkbench';
 import { Trash2, Search, LayoutList, Instagram, Wand2, Star, ShieldCheck, AlertCircle, Info, Hash, Type, MessageCircle, Zap, Palette, Smartphone, Check, ChevronDown, Eye, PenTool, Moon, Gamepad2, List, TrendingUp, Bold, Layers, Home, ChevronRight, ArrowUp, Skull, Crosshair, CheckCircle, MessageSquare, User, DownloadCloud, Users, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 import { useDebounce } from '../hooks/useDebounce';
 import contentDates from '../data/contentDates.json';
@@ -228,6 +229,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
     setDecoration({ path: config.path, id: 'none' });
     setViewMode('list');
     setAdvancedEditor(false);
+    setShowBioTemplates(false);
     setRatingSaved(true);
     const storedRating = Number(readStorage(`rating_${config.path}`));
     if (Number.isInteger(storedRating) && storedRating >= 1 && storedRating <= 5) {
@@ -358,8 +360,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
   };
 
   const applyBioTemplate = (layout: string) => {
-    const text = inputText || 'Tu Nombre';
-    const filled = layout.replace('{text}', text);
+    const text = inputText || '';
+    const filled = layout.replace('{text}', () => text);
     setInputText(truncateText(filled));
     setShowBioTemplates(false);
   };
@@ -563,7 +565,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
 
             {showBioTemplates && (
               <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 animate-fade-in">
-                {BIO_TEMPLATES.map(bt => (
+                {BIO_TEMPLATES.filter(bt => config.path === '/letras-para-instagram' ? bt.category === 'instagram' : config.path === '/letras-para-tiktok' ? bt.category === 'tiktok' : config.path === '/nicks-para-free-fire' ? bt.category === 'gaming' : true).map(bt => (
                   <button
                     key={bt.id}
                     onClick={() => applyBioTemplate(bt.layout)}
@@ -590,6 +592,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               <p className="lp-platform-count">{inputText ? splitCharacters(sampleOutput).length : 0} caracteres visibles en la composición base</p>
               <p>{platform.hint} Los estilos convertidos pueden tener otra longitud.</p>
             </div>}
+            {['/letras-para-instagram','/letras-para-tiktok','/nicks-para-free-fire'].includes(config.path) && <ProfileWorkbench key={config.path} route={config.path} input={inputText} styles={availableStyles} />}
             {config.path === '/letras-para-whatsapp' && <NativeMessageFormat text={inputText} />}
             {config.path === '/nicks-para-free-fire' && <div className="lp-nick-frames" role="group" aria-label="Marcos rápidos para nick">
               <span>Marcos rápidos para tu nick</span>
