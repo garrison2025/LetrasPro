@@ -121,3 +121,16 @@ Retain existing canonicals, H1s and URLs. Crown-specific queries override genera
 ### Production verification — 2026-12-14
 
 PR65 and PR66 are deployed in production release 3230a6058e03; [run 49214452729](https://github.com/garrison2025/LetrasPro/actions/runs/49214452729) passed all 39 live canonical URLs and three negative HTTP probes. Sitemap includes all 39 routes. The route-level ownership decisions are implemented. Historical 557 unclassified query rows and recent GSC query-by-page attribution remain open because the raw export was not recovered. No claim of ranking recovery.
+
+
+### Approved expansion: 42 route ownership (PR71, merged 18985e294e64)
+
+The preceding 39-route map is preserved as history. Append the following three canonical owners; no original owner is removed. The new routes and Cursivas alphabet passed 168 local render checks and 33 browser interaction workflows ([run 49221160581](https://github.com/garrison2025/LetrasPro/actions/runs/49221160581)). Production still requires separate verification.
+
+| Route | Exclusive primary task |
+|---|---|
+| /letras-cholas | Chola-inspired lettering, Spanish alphabet and digits, adjacent licensed graphic fonts |
+| /letras-decoradas | Free text decoration: independent frames, mixed styles, line/block mode |
+| /letras-negritas | Unicode bold and partial-message emphasis |
+
+Existing /letras-cursivas also owns the cursive alphabet; /letras-graffiti retains tags and bubble lettering. /simbolos owns aesthetic/pretty **symbols** and character selection; /letras-aesthetic retains themed **text** compositions. /letras-facebook remains platform-specific. /letras-tatuajes retains phrases; /letras-tattoo initials and dates. Historical competitor ranking observations are not actual query-to-URL attribution or evidence of ranking recovery. See docs/competitor-expansion-20261214.md for the source intent map. No new route for lettering (external portfolio site), seasonal fonts or individual characters.

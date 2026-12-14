@@ -438,4 +438,18 @@ export const SYMBOLS=SYMBOL_GROUPS.flatMap(group=>group.entries.map(entry=>({...
 export type SymbolEntry=typeof SYMBOLS[number];
 export const symbolCode=(value:string)=>Array.from(value,char=>'U+'+char.codePointAt(0)!.toString(16).toUpperCase().padStart(4,'0')).join(' ');
 const normalize=(value:string)=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
-export function findSymbols(query:string,category='all'){const q=normalize(query);return SYMBOLS.filter(item=>(category==='all'||item.category===category)&&(!q||item.value.includes(query.trim())||normalize(item.name+' '+item.categoryLabel+' '+symbolCode(item.value)).includes(q)));}
+export const SYMBOL_THEMES=[
+ {id:'coquette',label:'Coquette',values:['♡','♥','❥','✿','❀','💕','🌸'],left:'♡ ',right:' ♡'},
+ {id:'celestial',label:'Celestial',values:['✦','✧','⋆','✨','☾','☽','☆','🌙'],left:'☾ ',right:' ✧'},
+ {id:'minimal',label:'Minimalista',values:['·','•','─','→','✦','♡','∞'],left:'· ',right:' ·'},
+ {id:'dark',label:'Oscuro',values:['★','☠','✟','♛','☾','🖤','⚡'],left:'★ ',right:' ☾'}
+] as const;
+const aestheticValues=new Set<string>(SYMBOL_THEMES.flatMap(theme=>[...theme.values]));
+export function findSymbols(query:string,category='all',theme='all'){
+ const q=normalize(query);
+ const selected=SYMBOL_THEMES.find(item=>item.id===theme);
+ const thematicQuery=['aesthetic','simbolos aesthetic','simbolos bonitos','simbolos esteticos'].includes(q);
+ return SYMBOLS.filter(item=>(category==='all'||item.category===category)&&(!selected||selected.values.some(value=>value===item.value))&&(!q||(thematicQuery?aestheticValues.has(item.value):item.value.includes(query.trim())||normalize(item.name+' '+item.categoryLabel+' '+symbolCode(item.value)).includes(q))));
+}
+export function frameSymbolText(text:string,left:string,right:string){return text.trim()?left+text+right:'';}
+
