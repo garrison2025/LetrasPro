@@ -3,7 +3,7 @@
   "route_layout": "flat-html",
   "kind": "seo-static",
   "base_url": "https://conversordeletrasbonitas.org",
-  "pages_scanned": 40,
+  "pages_scanned": 43,
   "summary": {
     "error": 0,
     "warning": 4,
@@ -251,7 +251,7 @@
       "canonical": [
         "https://conversordeletrasbonitas.org/"
       ],
-      "in_site_links": 59,
+      "in_site_links": 62,
       "robots_meta": [],
       "description": [
         "Convierte tu texto en letras bonitas y chidas para copiar y pegar. Compara cursivas, góticas y negritas para Instagram, TikTok, WhatsApp y Free Fire."
@@ -303,6 +303,27 @@
       "sitemap_listed": true
     },
     {
+      "route": "/letras-cholas",
+      "title": "Letras Cholas para Copiar y Pegar | Abecedario y Números",
+      "h1_count": 1,
+      "h1": [
+        "Letras Cholas para Copiar y Pegar"
+      ],
+      "schema_count": 3,
+      "schema_sha256": "f981493435b867de646245c3fe08721512aa31c9a42044a0fd111b32bd99ea52",
+      "canonical": [
+        "https://conversordeletrasbonitas.org/letras-cholas"
+      ],
+      "in_site_links": 36,
+      "robots_meta": [],
+      "description": [
+        "Compara letras de inspiración chola y gótica, consulta el abecedario y los números, copia variantes Unicode y prepara diseños gráficos en PNG o SVG."
+      ],
+      "html_lang": "es",
+      "hreflang": [],
+      "sitemap_listed": true
+    },
+    {
       "route": "/letras-cursivas",
       "title": "Conversor de Letras Cursivas - Generador de Escritura Elegante",
       "h1_count": 1,
@@ -318,6 +339,27 @@
       "robots_meta": [],
       "description": [
         "Transforma textos a manuscrita con el mejor conversor de letras cursivas. Ideal para nombres, tatuajes y biografías elegantes."
+      ],
+      "html_lang": "es",
+      "hreflang": [],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/letras-decoradas",
+      "title": "Decorador de Texto | Letras Decoradas para Copiar y Pegar",
+      "h1_count": 1,
+      "h1": [
+        "Decorador de Texto y Letras Decoradas"
+      ],
+      "schema_count": 3,
+      "schema_sha256": "43e7afef5ddf5d28fbccf2cadd96a920c23c9fc18682dd7efa8305cf40423dc8",
+      "canonical": [
+        "https://conversordeletrasbonitas.org/letras-decoradas"
+      ],
+      "in_site_links": 35,
+      "robots_meta": [],
+      "description": [
+        "Decora nombres y textos con marcos editables, dos estilos de letra y símbolos. Elige una composición por línea o un marco completo y copia tu texto."
       ],
       "html_lang": "es",
       "hreflang": [],
@@ -423,6 +465,27 @@
       "robots_meta": [],
       "description": [
         "Generador de letras gigantes hechas con símbolos. Crea carteles ASCII grandes para copiar y pegar en comentarios de Facebook o YouTube."
+      ],
+      "html_lang": "es",
+      "hreflang": [],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/letras-negritas",
+      "title": "Letras Negritas para Copiar y Pegar | Texto en Negrita",
+      "h1_count": 1,
+      "h1": [
+        "Letras Negritas para Copiar y Pegar"
+      ],
+      "schema_count": 3,
+      "schema_sha256": "0dcf967587679af16b3c40bd0d24ecc22e93d8ac13b8c71a7cea3a907bad3a2f",
+      "canonical": [
+        "https://conversordeletrasbonitas.org/letras-negritas"
+      ],
+      "in_site_links": 36,
+      "robots_meta": [],
+      "description": [
+        "Convierte texto a negrita Unicode con o sin serif y en cursiva. Resalta solo una parte del mensaje, compara cuatro estilos y conserva el original."
       ],
       "html_lang": "es",
       "hreflang": [],
@@ -730,11 +793,11 @@
         "Símbolos para Copiar y Pegar"
       ],
       "schema_count": 3,
-      "schema_sha256": "1b607ddde2b17f80efdebf823d4c85482d7c87af19bf7960aaa425b2f719d9cb",
+      "schema_sha256": "cdef3c758901a9f0508ff3cf93673248f9daedcb25fe44bbb64f289d4bbd6708",
       "canonical": [
         "https://conversordeletrasbonitas.org/simbolos"
       ],
-      "in_site_links": 31,
+      "in_site_links": 33,
       "robots_meta": [],
       "description": [
         "Busca símbolos Unicode por nombre, categoría o código. Copia estrellas, coronas, flechas y otros caracteres o crea una combinación con tus favoritos."

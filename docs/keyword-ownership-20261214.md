@@ -134,3 +134,8 @@ The preceding 39-route map is preserved as history. Append the following three c
 | /letras-negritas | Unicode bold and partial-message emphasis |
 
 Existing /letras-cursivas also owns the cursive alphabet; /letras-graffiti retains tags and bubble lettering. /simbolos owns aesthetic/pretty **symbols** and character selection; /letras-aesthetic retains themed **text** compositions. /letras-facebook remains platform-specific. /letras-tatuajes retains phrases; /letras-tattoo initials and dates. Historical competitor ranking observations are not actual query-to-URL attribution or evidence of ranking recovery. See docs/competitor-expansion-20261214.md for the source intent map. No new route for lettering (external portfolio site), seasonal fonts or individual characters.
+
+
+### Final expansion validation
+
+PR72 merged as 3cbc4a49387c2c010b660769ecb748d318776093. All 42 pages and 31 tools implemented; 168 render checks and 36 interaction workflows passed in run 49228123900. Prior production release 18985e294e64 verified with 45/45 HTTP checks, including all three new URLs. Exact static baseline from run 49227885114 covers 43 HTML files including the intentionally noindexed 404. No additional routes approved or proposed here. Current GSC actual query-to-URL attribution, index counts and ranking recovery remain separate, unverified outcomes.
