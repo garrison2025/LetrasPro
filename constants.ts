@@ -7,7 +7,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     title: 'Conversor de Letras Bonitas y Chidas - Copiar y Pegar',
     heading: 'Conversor de Letras Bonitas',
     description: 'Convierte tu texto en letras bonitas y chidas para copiar y pegar. Compara cursivas, góticas y negritas para Instagram, TikTok, WhatsApp y Free Fire.',
-    content: 'Si buscas destacar en redes sociales, nuestro conversor de letras bonitas (y chidas) es la herramienta definitiva. A diferencia de otros sitios, este generador de fuentes utiliza Unicode para transformar tu nick o biografía en más de 140 estilos únicos. Ya sea que busques letras para Instagram, nicks para Free Fire o estados de WhatsApp, aquí encontrarás tipografías legibles y estéticas. Deja de usar fuentes aburridas; usa nuestro conversor para crear letras perronas y comparar estilos antes de publicar.',
+    content: 'Con el conversor de letras bonitas y chidas puedes comparar caracteres Unicode decorativos para copiar y pegar en nombres, biografías y mensajes. Escribe tu texto, elige un estilo y comprueba cómo quedan las tildes, la ñ y los símbolos. Para Instagram, Free Fire o WhatsApp, conserva una versión normal y prueba el resultado en el campo de destino. El conversor no instala fuentes ni valida los nombres de otras aplicaciones.',
     filter: (f) => f.pages.includes('home'),
     whyFeatures: [
       { title: 'Letras Chidas y Bonitas', description: 'Una colección de fuentes estéticas, cursivas y símbolos para comparar y copiar.', icon: 'star' },
@@ -22,7 +22,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     ],
     faqs: [
       { question: '¿Qué es un conversor de letras chidas?', answer: 'Es una herramienta que transforma texto normal en símbolos Unicode que parecen fuentes tipográficas únicas y estéticas.' },
-      { question: '¿Sirve para Nicks de Free Fire?', answer: '¡Sí! Muchos de nuestros estilos (como góticas y con símbolos) son perfectos para crear nicks veteranos y perrones.' },
+      { question: '¿Sirve para Nicks de Free Fire?', answer: 'Puedes preparar nicks veteranos y perrones con letras góticas y símbolos. Comprueba la aceptación en la vista previa del juego antes de confirmar el cambio.' },
       { question: '¿Puedo usar estas letras en Instagram?', answer: 'Puedes probarlas en tu biografía (bio), historias, comentarios y captions. La aceptación y el aspecto varían según el campo, la aplicación y el dispositivo.' }
     ],
     recommendations: [
@@ -37,11 +37,11 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     heading: 'Letras para Instagram',
     description: 'Generador de letras bonitas para Instagram. Copia y pega fuentes aesthetic, cursivas y símbolos en tu biografía, fotos y comentarios.',
     filter: (f) => f.tags?.includes('Instagram') || f.category === 'aesthetic' || f.category === 'script' || f.category === 'serif' || f.category === 'decorative',
-    content: 'Tu biografía de Instagram es tu carta de presentación digital. Usar la fuente predeterminada es aburrido y no destaca. Con nuestro generador de letras para Instagram, puedes transformar tu nombre y biografía con estilos aesthetic, cursivas elegantes o negritas que captan la atención al instante. Estas fuentes son perfectas para resaltar palabras clave en tus captions (descripciones) o para darle un toque único a tus Stories sin necesidad de usar la herramienta de texto de la app.',
+    content: 'Usa el generador de letras para Instagram para comparar estilos aesthetic, cursivas y negritas en el nombre visible, la biografía y las descripciones. Convierte solo una frase breve y conserva los datos importantes en texto normal. La vista previa no valida la biografía ni cambia la fuente del editor de Stories. Pega el resultado en un borrador y revisa cómo se ve antes de guardar.',
     whyFeatures: [
       { title: 'Biografías Aesthetic', description: 'Compara un nombre decorativo con una biografía legible y datos de contacto en texto normal.', icon: 'star' },
-      { title: 'Comentarios Destacados', description: 'Haz que tus comentarios resalten entre miles usando negritas o estilos burbuja.', icon: 'message-circle' },
-      { title: 'Stories Originales', description: 'Pega textos con diseños que no están disponibles en el editor nativo de Instagram.', icon: 'smartphone' }
+      { title: 'Comentarios Destacados', description: 'Prueba negritas Unicode o estilos burbuja en una frase corta; comprueba su lectura.', icon: 'message-circle' },
+      { title: 'Stories Originales', description: 'Compara texto decorativo copiable con las opciones del editor de Stories.', icon: 'smartphone' }
     ],
     howToSteps: [
       'Escribe tu nombre o la frase para tu biografía.',
@@ -65,7 +65,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     heading: 'Nicks para Free Fire',
     description: 'Crea nicks para Free Fire que den miedo. Generador de letras insanas, símbolos de armas, coronas y estilos veteranos para tu nombre.',
     filter: (f) => f.tags?.includes('Free Fire') || f.category === 'gothic' || f.category === 'gaming' || f.tags?.includes('Miedo') || f.category === 'graffiti',
-    content: 'En el campo de batalla, tu nombre lo es todo. Nuestro generador de nicks para Free Fire está diseñado para jugadores que quieren imponer respeto. Ofrecemos estilos de letras "insanas", góticas y veteranas que usan los pro players. Además, puedes combinar tu nick con símbolos de armas (M4, AK), coronas de rey, o caras de miedo. No uses un nombre simple; crea una identidad visual que tus enemigos recuerden cuando vean la killcam.',
+    content: 'Prepara nicks para Free Fire con letras insanas, góticas, veteranas y marcos de símbolos. Compara el mismo nombre con y sin decoración para detectar caracteres difíciles de leer. El generador no está conectado al juego ni consulta la disponibilidad del nick. Revisa el nombre completo en la vista previa de Free Fire antes de confirmar un cambio.',
     whyFeatures: [
       { title: 'Estilos Insanos', description: 'Fuentes agresivas y góticas ideales para clanes competitivos.', icon: 'skull' },
       { title: 'Símbolos de Armas', description: 'Complementa tu nick con símbolos de rifles, espadas y escudos.', icon: 'crosshair' },
@@ -79,10 +79,10 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     ],
     faqs: [
       { question: '¿Cómo hacer un nick invisible?', answer: 'Usa nuestra herramienta de "Texto Invisible" en el menú para copiar el espacio en blanco (U+3164).' },
-      { question: '¿Qué símbolos permite Free Fire?', answer: 'Soporta la mayoría de Unicode, pero recomendamos usar los de nuestra lista verificada para evitar errores.' }
+      { question: '¿Qué símbolos permite Free Fire?', answer: 'No existe una lista de símbolos certificados por LetrasPro. Prueba primero una versión breve del nick; si el juego la rechaza, elimina el marco o cambia los caracteres.' }
     ],
     recommendations: [
-      { title: 'Nick Invisible', path: '/texto-invisible', description: 'Oculta tu nombre en partida.', color: 'from-gray-700 to-black' },
+      { title: 'Nick Invisible', path: '/texto-invisible', description: 'Compara espacios Unicode antes de probarlos.', color: 'from-gray-700 to-black' },
       { title: 'Texto Glitch', path: '/texto-glitch', description: 'Nicks de terror y malditos.', color: 'from-red-600 to-red-900' },
       { title: 'Letras Góticas', path: '/letras-goticas', description: 'Estilo clásico veterano.', color: 'from-purple-600 to-indigo-900' },
     ]
@@ -107,7 +107,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     ],
     faqs: [
       { question: '¿El destinatario necesita instalar algo?', answer: 'No necesita instalar una fuente adicional. El aspecto de los caracteres Unicode puede variar según su teléfono y aplicación; algunos símbolos pueden no mostrarse.' },
-      { question: '¿Cómo escribir en azul en WhatsApp?', answer: 'Busca el estilo "Letras Azules" (Regional) en nuestro generador.' }
+      { question: '¿Cómo escribir en azul en WhatsApp?', answer: 'El estilo Letras Azules usa símbolos indicadores regionales de Unicode, no un control de color de WhatsApp. Pueden verse como letras, banderas u otros glifos según el dispositivo. No garantiza texto azul.' }
     ],
     recommendations: [
       { title: 'Repetidor de Texto', path: '/repetidor-de-texto', description: 'Haz bromas infinitas.', color: 'from-green-500 to-teal-600' },
@@ -134,7 +134,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
       'Ve a "Editar perfil" en TikTok y pega tu nuevo diseño.'
     ],
     faqs: [
-      { question: '¿TikTok permite cambiar la fuente del nombre?', answer: 'Sí, puedes usar caracteres Unicode en tu nombre de perfil y descripción.' },
+      { question: '¿TikTok permite cambiar la fuente del nombre?', answer: 'Puedes probar caracteres decorativos en el nombre visible y la descripción. El nombre de usuario @ tiene reglas distintas; el conversor no comprueba la aceptación de ninguno de esos campos.' },
       { question: '¿Qué estilo es el más viral?', answer: 'Puedes comparar "Small Caps" (Minúsculas pequeñas) y "Serif Italic", pero ninguna fuente garantiza viralidad. Elige según la legibilidad del nombre.' }
     ],
     recommendations: [
@@ -149,7 +149,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     heading: 'Fuentes para Discord',
     description: 'Generador de letras para Discord. Personaliza tu nick del servidor, roles y mensajes con fuentes góticas, glitch y raras.',
     filter: (f) => f.category === 'gothic' || f.category === 'block' || f.tags?.includes('Glitch') || f.category === 'vaporwave' || f.category === 'gaming',
-    content: 'Discord permite mucho formato con Markdown, pero está limitado a negritas y cursivas básicas. Con nuestro generador de fuentes para Discord, puedes usar estilos que Markdown no soporta, como letras góticas, texto glitch (Zalgo) o fuentes de ancho completo (Vaporwave). Esto es ideal para personalizar tu Nickname en cada servidor, crear nombres de Roles llamativos si eres administrador, o enviar mensajes que nadie pueda ignorar en el chat general.',
+    content: 'Discord ofrece formato nativo mediante Markdown, incluidos encabezados, listas y bloques de código. Este generador prepara caracteres Unicode de aspecto gótico, glitch y vaporwave, que no equivalen a ese formato. Distingue entre mensajes, nombres de usuario, apodos, roles y canales; comprueba las reglas y permisos del campo de destino.',
     whyFeatures: [
       { title: 'Nicks por Servidor', description: 'Ponte un nombre diferente y estilizado en cada comunidad.', icon: 'users' },
       { title: 'Nombres de Roles', description: 'Admin, Mods y VIPs lucen mejor con fuentes decoradas y símbolos.', icon: 'shield' },
@@ -163,7 +163,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     ],
     faqs: [
       { question: '¿Funciona en los canales de texto?', answer: 'Prueba una muestra en el campo de destino. Los mensajes, los nombres de canal y los apodos tienen reglas distintas; la aceptación depende también de los permisos y las reglas del servidor.' },
-      { question: '¿Puedo usarlo para nombres de canales?', answer: 'Sí, pero recomendamos usar fuentes legibles y minúsculas para los canales.' }
+      { question: '¿Puedo usarlo para nombres de canales?', answer: 'Puedes preparar una propuesta de nombre, pero el campo de canal puede restringir o transformar caracteres. Comprueba el resultado con los permisos correspondientes.' }
     ],
     recommendations: [
       { title: 'Texto Zalgo/Glitch', path: '/texto-glitch', description: 'Para servidores dark.', color: 'from-red-600 to-black' },
@@ -177,9 +177,9 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     heading: 'Conversor de Letras Cursivas',
     description: 'Transforma textos a manuscrita con el mejor conversor de letras cursivas. Ideal para nombres, tatuajes y biografías elegantes.',
     filter: (f) => f.pages.includes('cursivas') || f.category === 'script',
-    content: 'La elegancia nunca pasa de moda. Nuestro conversor de letras cursivas es perfecto para quienes buscan un toque sofisticado y "aesthetic". Este generador se especializa en replicar trazos humanos, firmas y caligrafía antigua. Es la herramienta favorita para crear nombres para invitaciones, tatuajes delicados o biografías de Instagram con clase. Ofrecemos variantes negritas, finas y decoradas (estilo coquette) para que tus palabras fluyan con naturalidad.',
+    content: 'El conversor de letras cursivas ofrece caracteres Unicode de aspecto manuscrito, fino, negrita y coquette para comparar nombres y frases. Comprueba María, José y la ñ antes de copiar. No reproduce trazos de una persona ni crea archivos de fuentes. Para invitaciones o una composición de tatuaje, conserva el texto original y revisa el diseño final.',
     whyFeatures: [
-      { title: 'Estilos Manuscritos Reales', description: 'Desde trazos finos hasta pinceladas gruesas, simula la escritura a mano real.', icon: 'palette' },
+      { title: 'Estilos de aspecto manuscrito', description: 'Compara caracteres de aspecto fino y grueso, sin simular una firma personal.', icon: 'palette' },
       { title: 'Ideal para Nombres', description: 'Crea diseños de nombres hermosos para perfiles o bocetos de tatuajes.', icon: 'eye' },
       { title: 'Variedad Coquette', description: 'Incluimos estilos con lazos y decoraciones tiernas muy en tendencia.', icon: 'pen-tool' }
     ],
@@ -219,7 +219,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
       'Muestra el diseño a tu tatuador como referencia.'
     ],
     faqs: [
-      { question: '¿Son precisas estas fuentes para tatuar?', answer: 'Son referencias excelentes. Tu tatuador podrá usarlas para crear la plantilla final.' },
+      { question: '¿Son precisas estas fuentes para tatuar?', answer: 'Son referencias visuales, no plantillas a escala. El tatuador debe revisar cada letra, tamaño y espaciado antes de dibujar la plantilla.' },
       { question: '¿Qué estilos de tatuaje tienen?', answer: 'Tenemos Chicano, Blackwork, Minimalista, Tradicional y Gótico.' }
     ],
     recommendations: [
@@ -234,11 +234,11 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     heading: 'Conversor de Letras Góticas',
     description: 'Crea nicks oscuros y perrones. Estilos Fraktur, Medieval y Blackletter ideales para Free Fire y perfiles Dark.',
     filter: (f) => f.pages.includes('goticas') || f.category === 'gothic',
-    content: 'Impon respeto en el lobby con nuestro conversor de letras góticas. El estilo gótico (o Blackletter) evoca poder, antigüedad y misterio. Es la opción #1 para crear Nicks de Free Fire, PUBG o COD Mobile que intimiden. Este generador incluye variantes Fraktur bold, outline y estilos con decoraciones de "barrio". Los clanes competitivos usan estas letras para unificar sus nombres y destacar en la tabla de clasificación con un look agresivo y veterano.',
+    content: 'Compara letras góticas y estilos Blackletter, Fraktur y variantes decoradas para nombres, nicks de Free Fire o referencias de tatuajes. Revisa las letras de formas parecidas y el resultado en el campo de destino. No hay una clasificación certificada de los estilos más usados por jugadores profesionales, ni una garantía de compatibilidad con los juegos.',
     whyFeatures: [
       { title: 'Nicks para Free Fire', description: 'Crea nombres veteranos que imponen respeto en el juego.', icon: 'zap' },
       { title: 'Estilos Dark y Únicos', description: 'Fuentes medievales, vampíricas y oscuras para perfiles alternativos.', icon: 'moon' },
-      { title: 'Compatibilidad Gamer', description: 'Caracteres probados en los chats y perfiles de los juegos más populares.', icon: 'gamepad' }
+      { title: 'Comprobar en el juego', description: 'Pega una muestra en el campo real antes de confirmar el nombre.', icon: 'gamepad' }
     ],
     howToSteps: [
       'Ingresa tu Nick o Tag de Clan en el conversor.',
@@ -247,7 +247,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
       'Combínalo con símbolos para un efecto más "Pro".'
     ],
     faqs: [
-      { question: '¿Sirven estas letras para Free Fire?', answer: 'Sí, son las más usadas por jugadores profesionales y veteranos para sus nicks.' },
+      { question: '¿Sirven estas letras para Free Fire?', answer: 'Puedes comparar estilos góticos para nicks de Free Fire. La herramienta no mide qué estilos usan otros jugadores ni comprueba qué caracteres acepta el juego.' },
       { question: '¿Qué es el estilo Fraktur?', answer: 'Es un tipo de letra gótica alemana muy popular por su estética densa y antigua.' }
     ],
     recommendations: [
@@ -275,7 +275,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
       'Pégalo en comentarios o estados para llamar la atención.'
     ],
     faqs: [
-      { question: '¿Se leen bien estas letras?', answer: 'Sí, las letras burbuja son muy legibles y llamativas en fondo blanco o negro.' },
+      { question: '¿Se leen bien estas letras?', answer: 'Depende del tamaño, el contraste y la fuente del dispositivo. Prueba una palabra corta en el fondo donde quieras mostrarla y conserva el original si cuesta leerla.' },
       { question: '¿Es gratis usar estos estilos?', answer: 'Totalmente, disfruta de todos los estilos urbanos sin costo.' }
     ],
     recommendations: [
@@ -304,7 +304,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     ],
     faqs: [
       { question: '¿Por qué usar letras diferentes en Amino?', answer: 'Ayuda a que tus publicaciones destaquen en el feed y sean más fáciles de leer.' },
-      { question: '¿Funciona en Android e iOS?', answer: 'Sí, está optimizado para ambos sistemas operativos.' }
+      { question: '¿Funciona en Android e iOS?', answer: 'El conversor se ejecuta en el navegador. La visualización en Android e iOS depende de las fuentes y de la aplicación; revisa el texto en el dispositivo de destino.' }
     ],
     recommendations: [
       { title: 'Texto Invisible', path: '/texto-invisible', description: 'Espacios para maquetar.', color: 'from-slate-400 to-slate-600' },
@@ -320,8 +320,8 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     content: 'Las opciones de formato dependen del campo de Facebook. Nuestro conversor de letras para Facebook genera caracteres Unicode con aspecto de negrita para que puedas probar títulos, listas y frases destacadas. No modifica las opciones nativas ni predice la distribución de una publicación. Esta herramienta es vital para Community Managers, vendedores y grupos que quieren destacar sus anuncios y estados. Usa estilos legibles y profesionales.',
     filter: (f) => f.pages.includes('facebook'),
     whyFeatures: [
-      { title: 'Más Alcance y Clics', description: 'Compara títulos breves y legibles; el estilo por sí solo no garantiza más alcance ni clics.', icon: 'trending-up' },
-      { title: 'Negritas Reales', description: 'Consigue el efecto negrita (bold) en tus estados y comentarios.', icon: 'bold' },
+      { title: 'Títulos fáciles de leer', description: 'Compara títulos breves y legibles; el estilo por sí solo no garantiza más alcance ni clics.', icon: 'trending-up' },
+      { title: 'Negritas Unicode', description: 'Compara letras de aspecto negrita, distintas del formato nativo.', icon: 'bold' },
       { title: 'Uso Responsable', description: 'Prueba el texto antes de publicar y respeta las reglas del perfil o grupo.', icon: 'shield' }
     ],
     howToSteps: [
@@ -332,7 +332,7 @@ export const PAGE_CONFIGS: Record<string, PageConfig> = {
     ],
     faqs: [
       { question: '¿Me pueden banear por usar esto?', answer: 'El conversor genera texto Unicode, pero no controla la moderación de Facebook. Respeta las reglas de la plataforma y del grupo; ninguna letra evita los filtros de spam ni garantiza la aceptación de un nombre.' },
-      { question: '¿Se ve en celulares?', answer: 'Sí, el texto es visible en la app móvil, Lite y escritorio.' }
+      { question: '¿Se ve en celulares?', answer: 'El aspecto depende de las fuentes de cada dispositivo y de la aplicación. Revisa el texto en móvil y escritorio; algunos caracteres pueden no mostrarse.' }
     ],
     recommendations: [
       { title: 'Letras Grandes', path: '/letras-grandes', description: 'Carteles para comentarios.', color: 'from-blue-600 to-blue-800' },
