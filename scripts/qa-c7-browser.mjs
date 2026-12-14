@@ -10,7 +10,8 @@ await fs.mkdir(out, { recursive: true });
 const report = { routes: [], interactions: [], domains: [], notes: [
   'Local built site, not production; third-party ad and analytics requests blocked for deterministic app checks.',
   'Clipboard uses Chromium browser permission on localhost. Platform acceptance is not tested.',
-  'Domain checks are read-only and advisory; preview hosts need not redirect.'
+  'Domain checks are read-only and advisory; preview hosts need not redirect.',
+  'SEO/GEO evidence is initial HTML and computed examples, not indexing or ranking measurements.'
 ] };
 const sitemap = await fs.readFile('dist/sitemap.xml', 'utf8');
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
@@ -49,6 +50,7 @@ try {
         if(item.overflow>1) item.overflowElements=await page.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(el=>{const r=el.getBoundingClientRect();return r.right>innerWidth+2&&r.width>0&&!el.closest('.lp-article-table,.overflow-x-auto,[role=region]');}).slice(0,12).map(el=>({tag:el.tagName,className:typeof el.className==='string'?el.className.slice(0,120):'',right:Math.round(el.getBoundingClientRect().right)})));
         item.logoDecoded=await page.locator('.lp-brand-logo').first().evaluate(img=>img.complete&&img.naturalWidth>0);
         item.firstResultTop=await page.evaluate(()=>{const el=document.querySelector('.lp-font-card');return el?Math.round(el.getBoundingClientRect().top):null;});
+        item.comparisonRows=await page.locator('[data-comparison-row]').count();
         item.pass=item.status===200&&item.h1===1&&item.overflow<=1&&!item.errors.length&&item.logoDecoded;
         if((screenshotRoutes.has(route)&&viewport.width!==320)||!item.pass) {
           const filename=(route==='/'?'home':route.slice(1).replaceAll('/','-'))+'-'+viewport.width+'.png';

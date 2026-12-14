@@ -1,0 +1,11 @@
+// Only existing, locally implemented tool capabilities. No compatibility or rating claims.
+export const UTILITY_ENTITIES: Record<string, {name:string; features:string[]}> = {
+  '/repetidor-de-texto': {name:'Repetidor de texto',features:['Repetir texto','Separador personalizado','Copiar el resultado']},
+  '/texto-glitch': {name:'Generador de texto glitch',features:['Marcas combinantes','Ajustar intensidad superior, media e inferior','Copiar el resultado']},
+  '/texto-invisible': {name:'Texto invisible',features:['Cuatro caracteres Unicode diferentes','Cantidad de 1 a 100','Copia manual']},
+  '/texto-al-reves': {name:'Texto al revés',features:['Invertir el texto','Voltear caracteres','Copiar el resultado']},
+  '/letras-grandes': {name:'Letras grandes',features:['Arte de texto','Vista previa','Copiar el resultado']},
+  '/moldes-de-letras-para-imprimir': {name:'Moldes de letras para imprimir',features:['Vista previa A4','Exportar PNG y SVG','Imprimir']},
+  '/generador-de-firmas-bonitas': {name:'Generador de firmas bonitas',features:['Editar firma artística','Ajustar tamaño','Exportar PNG y SVG']},
+  '/generador-de-texto-curvo': {name:'Generador de texto curvo',features:['Ajustar curvatura','Vista previa','Exportar PNG y SVG']},
+};

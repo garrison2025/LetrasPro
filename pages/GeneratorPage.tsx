@@ -124,6 +124,28 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
     && font.map.A && font.map.A !== 'A' && /\p{L}/u.test(font.map.A)) || FONTS.find(config.filter), [config.filter]);
 
   const availableStyles = useMemo(() => FONTS.filter(config.filter), [config.filter]);
+  // Three actual distinct outputs, using this route's own available styles.
+  // Keep this evidence independent of user input, favorites and search filters.
+  const comparisonExamples = useMemo(() => {
+    const input = usageGuide?.example;
+    if (!input) return [];
+    const rows: {id:string; name:string; output:string; graphemes:number; units:number}[] = [];
+    const seen = new Set<string>([input.normalize('NFC')]);
+    const seenCategories = new Set<string>();
+    const candidates = exampleFont ? [exampleFont, ...availableStyles] : availableStyles;
+    for (const distinctCategory of [true, false]) {
+      for (const font of candidates) {
+        if (distinctCategory && seenCategories.has(font.category)) continue;
+        const output = convertText(input, font.map, font.category === 'vaporwave');
+        const normalized = output.normalize('NFC');
+        if (seen.has(normalized)) continue;
+        seen.add(normalized); seenCategories.add(font.category);
+        rows.push({id:font.id,name:font.name,output,graphemes:splitCharacters(output).length,units:output.length});
+        if (rows.length === 3) return rows;
+      }
+    }
+    return rows;
+  }, [usageGuide, exampleFont, availableStyles]);
   const visibleReviewDate = new Intl.DateTimeFormat('es', { dateStyle: 'long', timeZone: 'UTC' })
     .format(new Date(`${lastModified}T00:00:00Z`));
   const pageTitle = config.title;
@@ -148,8 +170,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
       "price": "0",
       "priceCurrency": "USD"
     },
-    "featureList": config.whyFeatures.map(f => f.title).join(', '),
-    "screenshot": ogImage
+    "featureList": ["Convertir texto Unicode", "Comparar estilos", "Copiar texto", "Descargar una imagen PNG"]
   };
 
   // Breadcrumb Structured Data (JSON-LD)
@@ -161,7 +182,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
         "@type": "ListItem",
         "position": 1,
         "name": "Inicio",
-        "item": baseUrl
+        "item": `${baseUrl}/`
       },
       {
         "@type": "ListItem",
@@ -451,7 +472,7 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               mainEntity: { '@id': `${canonicalUrl}#application` },
             },
             webAppSchema, 
-            breadcrumbSchema, 
+            ...(config.path === '/' ? [] : [breadcrumbSchema]), 
             faqSchema, 
             howToSchema
           ].filter(Boolean))}
@@ -813,6 +834,18 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               <dt className="text-sm font-semibold text-slate-600 dark:text-slate-300">Resultado con {exampleFont.name}</dt>
               <dd data-conversion-example className="text-lg text-slate-900 dark:text-white break-words mt-2">{convertText(usageGuide.example, exampleFont.map, exampleFont.category === 'vaporwave')}</dd>
             </dl>}
+            {comparisonExamples.length > 0 && <div className="mb-4" data-generated-comparison={comparisonExamples.length}>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Compara resultados del mismo texto</h3>
+              <p className="text-sm text-slate-700 dark:text-slate-200 mb-3">Texto original: <strong>{usageGuide.example}</strong>. Las siguientes muestras las calcula el conversor de esta página, sin marcos añadidos desde el editor. Las unidades UTF-16 no son necesariamente el límite que aplica otra plataforma.</p>
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Comparación de conversiones">
+                <table className="w-full text-left text-sm text-slate-700 dark:text-slate-200">
+                  <caption className="text-left font-semibold mb-2">Resultados Unicode, grupos visibles y unidades UTF-16</caption>
+                  <thead><tr><th scope="col" className="p-2">Estilo</th><th scope="col" className="p-2">Resultado</th><th scope="col" className="p-2">Grupos</th><th scope="col" className="p-2">UTF-16</th></tr></thead>
+                  <tbody>{comparisonExamples.map(row => <tr key={row.id} data-comparison-row={row.id}><th scope="row" className="p-2">{row.name}</th><td className="p-2 break-all">{row.output}</td><td className="p-2 tabular-nums">{row.graphemes}</td><td className="p-2 tabular-nums">{row.units}</td></tr>)}</tbody>
+                </table>
+              </div>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-3">Un carácter de apariencia decorativa puede tener más de una unidad de almacenamiento. Algunos alfabetos empleados en estos estilos se codificaron para notación matemática, no como fuentes de uso general. Para información importante, accesibilidad o búsqueda, conserva una versión normal. Consulta las <a href="https://www.unicode.org/faq/ligature_digraph.html" className="underline text-primary-700 dark:text-primary-300">recomendaciones del Consorcio Unicode sobre formas de presentación</a>.</p>
+            </div>}
             <p className="text-slate-600 dark:text-slate-300">{usageGuide.guidance}</p>
             {relatedArticle && <p className="mt-3 text-slate-700 dark:text-slate-200">
               En nuestra guía explicamos <Link to={`/blog/${relatedArticle.slug}`} className="font-semibold underline underline-offset-4">{relatedArticle.label}</Link>.
