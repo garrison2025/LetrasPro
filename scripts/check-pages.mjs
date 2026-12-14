@@ -144,6 +144,8 @@ for (const url of urls) {
     assert.match(html, /data-generated-comparison="[1-3]"/, `Real generated comparison: ${route}`);
     assert.equal(html.includes('data-general-usage-tips="true"'), route === '/', `General tips are homepage-only: ${route}`);
     assert.match(html, /id="note-text"/, `Local notes remain available: ${route}`);
+    assert.equal(html.includes('data-nick-ideas="true"'), route === '/nicks-para-free-fire', `Ready nick ideas scoped to Free Fire: ${route}`);
+    if (route === '/nicks-para-free-fire') assert.equal((html.match(/data-ready-nick=/g)||[]).length,6,'Six real initial nick ideas');
     assert.ok((html.match(/data-comparison-row=/g) || []).length >= 1, `Visible conversion rows: ${route}`);
     assert.ok(html.includes('href="https://www.unicode.org/faq/ligature_digraph.html"'), `Unicode presentation guidance: ${route}`);
     if (application.dateModified) assert.equal(application.dateModified, sitemapDates.get(route), `WebApplication date matches sitemap: ${route}`);

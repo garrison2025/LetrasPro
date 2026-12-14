@@ -721,3 +721,20 @@ test('Discord native Markdown uses its own delimiters and preserves original tex
   const renderer=await mount(React.createElement(MemoryRouter,{initialEntries:['/letras-para-discord']},React.createElement(GeneratorRoute)));
   try{const output=()=>renderer.root.findByProps({id:'native-format-result'});await act(async()=>renderer.root.findByProps({'aria-label':'Texto para convertir'}).props.onChange({target:{value:'  Hola ñ  \nLuna'}}));assert.equal(output().props.value,'  **Hola ñ**  \n**Luna**');await act(async()=>button(renderer,'Spoiler').props.onClick());assert.equal(output().props.value,'  ||Hola ñ||  \n||Luna||');await act(async()=>button(renderer,'Bloque de código').props.onClick());assert.equal(output().props.value,'```\n  Hola ñ  \nLuna\n```');await act(async()=>navigate('/letras-para-whatsapp'));assert.equal(output().props.value,'  *Hola ñ*  \n*Luna*');}finally{await act(async()=>renderer.unmount());}
 });
+
+
+test('Free Fire ready ideas are scoped, themed and contain exact visible values', async()=>{
+ const props={input:'',styles:FONTS};
+ const nick=await mount(React.createElement(ProfileWorkbench,{...props,route:'/nicks-para-free-fire'}));
+ const ig=await mount(React.createElement(ProfileWorkbench,{...props,route:'/letras-para-instagram'}));
+ const rows=()=>nick.root.findAll(node=>node.type==='p'&&typeof node.props['data-ready-nick']==='string');
+ try{
+  assert.equal(rows().length,6);
+  assert.equal(ig.root.findAll(node=>node.props['data-nick-ideas']===true||node.props['data-nick-ideas']==='true').length,0);
+  await act(async()=>nick.root.findByProps({id:'nick-idea-theme'}).props.onChange({target:{value:'dark'}}));
+  assert.deepEqual(rows().map(row=>row.props['data-ready-nick']),['Niebla','Cuervo','Umbral','Eclipse']);
+  assert.equal(rows()[0].children.join(''),'༺ Niebla ༻');
+  await act(async()=>nick.root.findByProps({id:'nick-idea-theme'}).props.onChange({target:{value:'minimal'}}));
+  assert.deepEqual(rows().map(row=>row.children.join('')),['Nexo','Aura','Vértice','Pulso']);
+ }finally{await act(async()=>nick.unmount());await act(async()=>ig.unmount());}
+});

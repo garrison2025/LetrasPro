@@ -5,6 +5,7 @@ import { applyDecoration, DECORATORS } from '../services/decorators';
 import { splitCharacters, truncateText } from '../services/text';
 import { useClipboard } from '../hooks/useClipboard';
 import Toast from './Toast';
+import { NICK_THEMES } from '../data/nickIdeas';
 
 export default function ProfileWorkbench({ route, input, styles }: { route:string; input:string; styles:FontStyle[] }) {
   const gaming=route==='/nicks-para-free-fire';
@@ -14,6 +15,7 @@ export default function ProfileWorkbench({ route, input, styles }: { route:strin
   const [separator,setSeparator]=useState('none');
   const [styleId,setStyleId]=useState('');
   const [clanPosition,setClanPosition]=useState('before');
+  const [nickTheme,setNickTheme]=useState('all');
   const {copy,toastProps}=useClipboard('¡Composición copiada!');
   const original=truncateText(name.trim(),80);
   const available=useMemo(()=> {
@@ -40,7 +42,8 @@ export default function ProfileWorkbench({ route, input, styles }: { route:strin
     }
     return rows.slice(0,18);
   },[gaming,original,extra,clanPosition,available]);
-  return <details className="lp-profile-workbench">
+  const ideas=nickTheme==='all'?NICK_THEMES.map(theme=>({theme,base:theme.names[0]})):NICK_THEMES.filter(theme=>theme.id===nickTheme).flatMap(theme=>theme.names.map(base=>({theme,base})));
+  return <><details className="lp-profile-workbench">
     <summary>{gaming?'Diseñador de nicks y clanes':'Editor de biografía por líneas'}</summary>
     <p>{gaming?'Combina tu nombre con un clan opcional y compara estilos y marcos. No consulta disponibilidad ni valida caracteres en el juego.':'Decora solo el nombre y deja la actividad y el contacto en texto normal. Ningún dato de ejemplo se añade automáticamente.'}</p>
     <label htmlFor="profile-workbench-name">{gaming?'Nick':'Nombre visible'}</label>
@@ -58,6 +61,14 @@ export default function ProfileWorkbench({ route, input, styles }: { route:strin
       <p>{splitCharacters(result).length} grupos visibles · {result.length} unidades UTF-16.{route==='/letras-para-instagram'?' Referencia: 150 para la biografía.':''} Comprueba el texto guardado en la aplicación.</p>
       <button type="button" disabled={!result} onClick={()=>void copy(result)}>Copiar biografía</button>
     </>}
+  </details>
+  {gaming&&<details className="lp-profile-workbench" open data-nick-ideas="true">
+    <summary>Nombres para Free Fire listos para copiar</summary>
+    <p>Elige una idea original por tema o úsala como base de tu composición. No comprobamos si el nick está disponible ni si el juego admite todos los símbolos.</p>
+    <label htmlFor="nick-idea-theme">Tema del nombre</label>
+    <select id="nick-idea-theme" value={nickTheme} onChange={event=>setNickTheme(event.target.value)}><option value="all">Todos · una idea por tema</option>{NICK_THEMES.map(theme=><option key={theme.id} value={theme.id}>{theme.label}</option>)}</select>
+    <div className="lp-profile-variants">{ideas.map(({theme,base})=>{const value=applyDecoration(base,theme.frame);return <div key={theme.id+base} className="lp-profile-variant"><div><small>{theme.label}</small><p data-ready-nick={base}>{value}</p><small>{splitCharacters(value).length} grupos · {value.length} UTF-16</small></div><div><button type="button" aria-label={'Copiar nombre '+base} onClick={()=>void copy(value)}>Copiar</button><button type="button" aria-label={'Editar nombre '+base} onClick={()=>{setName(base);const field=document.getElementById('profile-workbench-name');const details=field?.closest('details');if(details)details.open=true;field?.focus();}}>Editar</button></div></div>;})}</div>
+  </details>}
     <Toast {...toastProps}/>
-  </details>;
+  </>;
 }
