@@ -593,7 +593,8 @@ const GeneratorPage: React.FC<GeneratorPageProps> = ({ config }) => {
               <p>{platform.hint} Los estilos convertidos pueden tener otra longitud.</p>
             </div>}
             {['/letras-para-instagram','/letras-para-tiktok','/nicks-para-free-fire'].includes(config.path) && <ProfileWorkbench key={config.path} route={config.path} input={inputText} styles={availableStyles} />}
-            {config.path === '/letras-para-whatsapp' && <NativeMessageFormat text={inputText} />}
+            {config.path === '/letras-para-whatsapp' && <NativeMessageFormat key="whatsapp" text={inputText} />}
+            {config.path === '/letras-para-discord' && <details className="lp-profile-workbench"><summary>Editor Markdown para Discord</summary><NativeMessageFormat key="discord" platform="Discord" text={inputText}/></details>}
             {config.path === '/nicks-para-free-fire' && <div className="lp-nick-frames" role="group" aria-label="Marcos rápidos para nick">
               <span>Marcos rápidos para tu nick</span>
               {['none','wings-1','stars','sword'].map(id => {

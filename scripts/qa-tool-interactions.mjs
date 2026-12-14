@@ -55,6 +55,14 @@ export async function auditTools(browser, origin, out) {
         await favorite.click();
         assert.equal(await favorite.getAttribute('aria-pressed'),previous==='true'?'false':'true');
         await favorite.click();
+        if(route==='/letras-para-discord'){
+          await page.locator('details').filter({has:page.getByText('Editor Markdown para Discord',{exact:true})}).locator('summary').click();
+          await input.fill('Hola ñ\nLuna');
+          await page.locator('.lp-native-format').getByRole('button',{name:'Spoiler',exact:true}).click();
+          await copy(page.getByRole('button',{name:'Copiar formato nativo',exact:true}),'||Hola ñ||\n||Luna||');
+          await page.locator('.lp-native-format').getByRole('button',{name:'Bloque de código',exact:true}).click();
+          assert.equal(await page.locator('#native-format-result').inputValue(),'```\nHola ñ\nLuna\n```');
+        }
         if(route==='/letras-para-whatsapp'){
           await input.fill('  Hola ñ  \n\n Mundo ');
           await page.locator('.lp-native-format').getByRole('button',{name:'Numeración',exact:true}).click();
@@ -121,7 +129,10 @@ export async function auditTools(browser, origin, out) {
       }
       await page.waitForTimeout(250);
       await copy(page.getByRole('button',{name:'Copiar Texto Maldito',exact:true}),'Noche ñ');
-      return {zeroLevelsPreserveText:true};
+      await page.locator('#clean-zalgo-input').fill('H\u0338o\u0352la ñ 👩‍💻');
+      assert.equal(await page.locator('#clean-zalgo-result').inputValue(),'Hola ñ 👩‍💻');
+      await copy(page.getByRole('button',{name:'Copiar texto limpio',exact:true}),'Hola ñ 👩‍💻');
+      return {zeroLevelsPreserveText:true,cleanupCopied:true};
     });
     await run('/texto-al-reves','Reverse accents and emoji, copy exact output',async()=>{
       await page.getByLabel('Texto a invertir').fill('A😊ñ');

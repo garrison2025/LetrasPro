@@ -14,7 +14,7 @@ function moduleURL(file) {
 const { splitCharacters, truncateText, MAX_OUTPUT_LENGTH } = await import(textURL);
 const { flipText } = await import(moduleURL('../services/flipMaps.ts'));
 const { generateBigText } = await import(moduleURL('../services/bigFonts.ts'));
-const { generateZalgo } = await import(moduleURL('../services/zalgo.ts'));
+const { generateZalgo, cleanZalgo } = await import(moduleURL('../services/zalgo.ts'));
 const { repeatText } = await import(moduleURL('../services/repeater.ts'));
 const { copyText } = await import(moduleURL('../services/clipboard.ts'));
 
@@ -128,4 +128,12 @@ test('copy waits for completion and safely reports rejected or unavailable clipb
     if (navigatorDescriptor) Object.defineProperty(globalThis, 'navigator', navigatorDescriptor);
     else delete globalThis.navigator;
   }
+});
+
+
+test('Zalgo cleanup preserves composed Spanish letters, emoji and original line breaks',()=>{
+  assert.equal(cleanZalgo('H\u0338o\u0352la ñ á ü 👩‍💻\nFin\u0334'),'Hola ñ á ü 👩‍💻\nFin');
+  assert.equal(cleanZalgo('n\u0303 u\u0308'),'ñ ü');
+  assert.equal(cleanZalgo(''),'');
+  assert.equal(cleanZalgo('❤️ 🇪🇸'),'❤️ 🇪🇸');
 });
