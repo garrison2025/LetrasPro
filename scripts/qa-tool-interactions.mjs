@@ -79,7 +79,7 @@ export async function auditTools(browser, origin, out) {
           await copy(page.getByRole('button',{name:'Copiar formato nativo',exact:true}),'1.   Hola ñ  \n\n2.  Mundo ');
         }
         if(['/letras-para-instagram','/letras-para-tiktok','/nicks-para-free-fire'].includes(route)){
-          const panel=page.locator('.lp-profile-workbench');
+          const panel=page.locator('details.lp-profile-workbench').filter({has:page.locator('#profile-workbench-name')});
           assert.equal(await panel.getAttribute('open'),null);
           await panel.locator('summary').click();
           await panel.locator('#profile-workbench-name').fill('Luna');
@@ -103,6 +103,15 @@ export async function auditTools(browser, origin, out) {
           await panel.locator('summary').click();
         }
         if(route==='/nicks-para-free-fire'){
+          const crownPanel=page.locator('details.lp-profile-workbench').filter({has:page.locator('#crown-nick')});
+          await crownPanel.locator('summary').click();
+          await crownPanel.getByRole('button',{name:'Usar texto del conversor',exact:true}).click();
+          assert.equal(await crownPanel.locator('#crown-nick').inputValue(),'Luna ñ 73');
+          await crownPanel.locator('#crown-clan').fill('ab');
+          await crownPanel.getByLabel('Clan en superíndice').check();
+          await copy(crownPanel.getByRole('button',{name:'Copiar nick con corona',exact:true}),'♛ ᵃᵇ Luna ñ 73 ♛');
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+          await crownPanel.locator('summary').click();
           await page.getByRole('button',{name:'Estrellas',exact:true}).click();
           assert.equal(await page.locator('#lp-decoration').inputValue(),'stars');
         }
