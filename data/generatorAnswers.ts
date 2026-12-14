@@ -3,7 +3,7 @@ export const GENERATOR_ANSWERS: Record<string, { question: string; answer: strin
   '/': {
     question: '¿Qué obtengo al convertir mi texto?',
     summary: 'Convierte texto en caracteres Unicode decorativos para copiar; no instala fuentes.',
-    answer: 'El conversor devuelve texto con caracteres Unicode decorativos que puedes copiar y pegar. No instala una fuente ni cambia la tipografía de toda una aplicación. Escribe una frase, elige un estilo y comprueba el resultado en el lugar donde vas a publicarlo.',
+    answer: 'El conversor devuelve texto con caracteres Unicode decorativos que puedes copiar y pegar. También puedes preparar nombres personalizados con nombre, apellido e iniciales. No instala una fuente ni cambia la tipografía de toda una aplicación. Elige un estilo y comprueba el resultado en el lugar donde vas a publicarlo.',
   },
   '/letras-para-instagram': {
     question: '¿Cómo preparo letras para mi perfil de Instagram?',
@@ -33,7 +33,7 @@ export const GENERATOR_ANSWERS: Record<string, { question: string; answer: strin
   '/letras-cursivas': {
     question: '¿Estas letras cursivas son un archivo de fuente?',
     summary: 'Genera caracteres de aspecto cursivo para copiar; no entrega una fuente instalable.',
-    answer: 'No. El resultado es texto Unicode que puedes copiar, con letras de aspecto cursivo cuando existe una equivalencia en el estilo elegido. Para maquetar un documento con una tipografía completa necesitas seleccionar una fuente en tu editor; este conversor no entrega archivos TTF u OTF.',
+    answer: 'No. El resultado del conversor es texto Unicode que puedes copiar, con letras de aspecto cursivo cuando existe una equivalencia. El taller de diseño de esta página permite exportar contornos SVG o una imagen PNG con tipografías locales. No entrega archivos TTF u OTF.',
   },
   '/letras-tatuajes': {
     question: '¿El resultado está listo para tatuar?',
@@ -52,8 +52,8 @@ export const GENERATOR_ANSWERS: Record<string, { question: string; answer: strin
   },
   '/letras-graffiti': {
     question: '¿Obtengo texto graffiti o un diseño vectorial?',
-    summary: 'Genera texto con estilos graffiti para copiar o descargar como imagen PNG.',
-    answer: 'La conversión produce texto copiable con estilos de bloques, burbujas y símbolos. La descarga de una tarjeta produce una imagen PNG, no un archivo vectorial ni una fuente instalable. Para imprimir, revisa la imagen al tamaño final y prepara el diseño en un editor si necesitas más resolución.',
+    summary: 'Genera letras graffiti para copiar o utiliza el taller de diseño para exportar PNG y SVG.',
+    answer: 'La conversión produce texto copiable con estilos de bloques, burbujas y símbolos. Una tarjeta se descarga como imagen PNG. El taller de diseño usa tipografías locales y permite exportar contornos SVG o PNG; no entrega una fuente instalable. Para imprimir, revisa el tamaño y los trazos del diseño final.',
   },
   '/letras-amino': {
     question: '¿Cómo preparo un título decorado para Amino?',
