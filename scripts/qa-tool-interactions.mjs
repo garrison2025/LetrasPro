@@ -55,6 +55,14 @@ export async function auditTools(browser, origin, out) {
         await favorite.click();
         assert.equal(await favorite.getAttribute('aria-pressed'),previous==='true'?'false':'true');
         await favorite.click();
+        if(['/letras-tatuajes','/letras-tattoo','/letras-cursivas','/letras-graffiti','/letras-goticas'].includes(route)){
+          const panel=page.locator('.lp-outline-studio');assert.equal(await panel.getAttribute('open'),null);await panel.locator('summary').click();
+          await panel.locator('#outline-studio-text').fill('Luna');await panel.locator('.lp-outline-preview svg path').first().waitFor({timeout:15000});
+          const preview=panel.locator('.lp-outline-preview svg');assert.equal(await preview.locator('text').count(),0);assert.ok(await preview.locator('path').count()>0);
+          const pending=page.waitForEvent('download',{timeout:15000});await panel.getByRole('button',{name:'Descargar diseño SVG',exact:true}).click();const file=path.join(out,'outline-'+route.slice(1)+'.svg');await (await pending).saveAs(file);const vector=await fs.readFile(file,'utf8');assert.ok(vector.includes('<path d=')&&!vector.includes('<text')&&!vector.includes('font-family')&&vector.includes('<title>Luna</title>'));
+          if(route==='/letras-tatuajes'){const pngPending=page.waitForEvent('download',{timeout:15000});await panel.getByRole('button',{name:'Descargar diseño PNG',exact:true}).click();const pngFile=path.join(out,'outline-tattoo.png');await(await pngPending).saveAs(pngFile);const bytes=await fs.readFile(pngFile);assert.equal(bytes.readUInt32BE(16),2400);assert.equal(bytes.readUInt32BE(20),1200);await panel.locator('#outline-studio-text').fill('Luna 👩‍💻');await panel.getByRole('alert').waitFor();assert.equal(await panel.getByRole('button',{name:'Descargar diseño SVG',exact:true}).isDisabled(),true);}
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await panel.locator('summary').click();
+        }
         if(route==='/letras-para-discord'){
           await page.locator('details').filter({has:page.getByText('Editor Markdown para Discord',{exact:true})}).locator('summary').click();
           await input.fill('Hola ñ\nLuna');
